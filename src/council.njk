@@ -101,22 +101,29 @@ permalink: /council/
   <h2 id="meet-h">Meetings and how to take part</h2>
   <div class="rule" aria-hidden="true"></div>
 
-  {% if council.meeting.confirmed %}
-  <p class="meeting-line">Next meeting: <strong>{{ council.meeting.when }}</strong>{% if council.meeting.venue %}, {{ council.meeting.venue }}{% endif %} <span class="mono">· {{ council.meeting.note }}</span></p>
+  {# NEXT MEETING (30 Nov 2026). Read from the dated meetings in
+     events.json (`series: "lcc-meeting"`), the same ones What's on lists,
+     so this line moves on by itself the day after each meeting. A date
+     typed here went stale. The dates are the Secretary's own. #}
+  {% set nextMeeting = events.items | upcoming | inSeries("lcc-meeting") | first %}
+  {% if nextMeeting %}
+  <p class="meeting-line">Next meeting: <strong>{{ nextMeeting.date | dateLong }}</strong>, <span class="mono">{{ nextMeeting.time }}</span>, {{ nextMeeting.venue }} <span class="mono">· {{ council.meeting.note }}</span>{% if council.meeting.venueNote %}
+  <br>{{ council.meeting.venueNote }}{% endif %}</p>
   {% else %}
   <p class="meeting-line">The next meeting date is being confirmed with the
-  Community Council — it will appear here and on the front page.{% if council.meeting.venueNote %}
+  Community Council.{% if council.meeting.venueNote %}
   {{ council.meeting.venueNote }}{% endif %}</p>
   {% endif %}
 
   <ul class="fact-list">
     <li>Meetings are open to the public — anyone can come along, listen, and
     raise a point.</li>
-    <li>Something for the agenda? Ask for it to be raised{% if council.ccContact %} —
-    <a href="mailto:{{ council.ccContact }}">{{ council.ccContact }}</a>{% else %} —
-    contact details will appear here once confirmed{% endif %}.</li>
-    {% if council.ccFacebook %}<li>Largs Community Council is on Facebook:
-    <a href="{{ council.ccFacebook }}">facebook.com/LargsCC</a>.</li>{% endif %}
+    {# How to reach them is the Secretary's own answer (30 Nov 2026): the
+       Facebook page or the email address, "either is fine". #}
+    <li>Something for the agenda, or a question for the Community Council?
+    Get in touch{% if council.ccContact %} by email at
+    <a href="mailto:{{ council.ccContact }}">{{ council.ccContact }}</a>{% endif %}{% if council.ccContact and council.ccFacebook %} or{% endif %}{% if council.ccFacebook %} through its Facebook page,
+    <a href="{{ council.ccFacebook }}">facebook.com/LargsCC</a>{% endif %}.</li>
     <li>Community councils run on volunteers and almost always have room for
     more. If you can give an evening a month, you'd be welcome — ask at any
     meeting.</li>

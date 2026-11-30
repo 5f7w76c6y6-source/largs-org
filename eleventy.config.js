@@ -240,6 +240,9 @@ module.exports = function (eleventyConfig) {
     return (items || []).filter((w) => w.what === "Road closure" && w.from >= today && w.from <= limit);
   });
 
+  // inSeries: the dated items of one run of meetings. Used after `upcoming`
+  // by the Council page for its "next meeting" line.
+  eleventyConfig.addFilter("inSeries", (items, name) => (items || []).filter((e) => e.series === name));
   const SERIES_SHOWN = 3;
   eleventyConfig.addFilter("upcoming", (items) => {
     const p = ukParts(new Date(), { year: "numeric", month: "2-digit", day: "2-digit" });
