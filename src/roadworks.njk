@@ -22,6 +22,11 @@ views:
     path: /roadworks/starting-soon/
     pageTitle: "Roadworks starting soon in Largs"
     description: "Roadworks due to start on Largs streets in the next fortnight, on a map, from the Scottish Road Works Register."
+  - key: ahead
+    label: Coming up
+    path: /roadworks/coming-up/
+    pageTitle: "Road closures coming up near Largs: A78, Haylie Brae road and A737"
+    description: "Roadworks and road closures registered to start in the next three months on the A78 from Greenock to Ardrossan, the Haylie Brae road (A760) and the A737, from the Scottish Road Works Register."
   - key: a760
     label: Haylie Brae road (A760)
     path: /roadworks/a760/
@@ -53,7 +58,12 @@ eleventyComputed:
    map and counts; the Largs list and counts above are not changed by it. #}
 {% set rt = rw.a760 %}
 {% set isRoute = view.key == "a760" %}
-{% set shown = (rt.items if rt else []) if isRoute else (rw.items | filterWorks(view.key, rw.dataDate)) %}
+{# The Coming up view (30 Nov 2026) is a list of its own, from rw.ahead: no
+   map and none of the Largs rows. See coming-up-list.njk. #}
+{% set isAhead = view.key == "ahead" %}
+{% set aheadCount = (rw.ahead.items | aheadNow | length) if rw.ahead else 0 %}
+{% set shownMain = (rt.items if rt else []) if isRoute else (rw.items | filterWorks(view.key, rw.dataDate)) %}
+{% set shown = [] if isAhead else shownMain %}
 {% set countAll = rw.items | length %}
 {% set countActive = rw.items | filterWorks("active", rw.dataDate) | length %}
 {% set countSoon = rw.items | filterWorks("soon", rw.dataDate) | length %}
@@ -77,6 +87,13 @@ eleventyComputed:
 {% include "planned-notice.njk" %}
 {% include "trunk-notice.njk" %}
 <section class="board wrap" aria-labelledby="page-title">
+  {# On this page (30 Nov 2026): the main view is long, and the map is what
+     many come for. Plain anchors, no script. #}
+  {% if view.key == "all" %}
+  <nav class="page-jumps" aria-label="On this page">On this page:
+    {% if today.journeys and today.journeys.ok %}<a href="#jt-h">Journey times</a> · {% endif %}<a href="#road-camera">Road camera</a>{% if rw.ok and rw.ahead %} · <a href="#coming-up">Road closures coming up</a>{% endif %} · <a href="#works-map">Map of works in Largs</a>
+  </nav>
+  {% endif %}
   {# The one part of this page that changes through the day, so it comes
      first. On the main view and the Haylie Brae road view; the two filter
      views are lists and stay lists. #}
@@ -91,19 +108,22 @@ eleventyComputed:
     <img class="cam-art" src="/assets/img/webcam.png" alt="" width="720" height="420" loading="lazy" decoding="async">
     <span class="cam-text">
       <span class="cam-kicker">Road camera</span>
-      <a href="{{ site.links.nacRoadCams }}" target="_blank" rel="noopener">A760 road camera at Catburn (between Muirhead and Camphill reservoirs) →</a>
-      <span class="cam-src">North Ayrshire Council’s pictures of the Haylie Brae road, one each way, refreshed about every 15 minutes.</span>
+      {# 30 Nov 2026 (Ian): the name people use comes first and in bold; where
+         the camera stands is the ordinary line beneath. #}
+      <a class="cam-link" href="{{ site.links.nacRoadCams }}" target="_blank" rel="noopener">Haylie Brae road camera →</a>
+      <span class="cam-src">On the A760 at Catburn, between Muirhead and Camphill reservoirs. North Ayrshire Council’s pictures, one each way, refreshed about every 15 minutes.</span>
     </span>
   </p>
   {% endif %}
-  {% if view.key == "all" %}{% include "coming-up-list.njk" %}{% endif %}
+  {% if view.key == "all" %}{% include "coming-up-short.njk" %}{% endif %}
   <div class="kicker">
     {% if rw.ok %}
     <span class="stamp">Register data to {{ rw.dataDate | dom }} {{ rw.dataDate | monthShort }} · refreshed overnight</span>
     {% endif %}
   </div>
 
-  {% if isRoute %}
+  {% if isAhead %}
+  {% elif isRoute %}
   <p class="page-intro">Works registered on the Haylie Brae road — the A760 —
   from Largs over the hill, through Kilbirnie and Lochwinnoch, to the A737 at
   Roadhead. <strong>Red</strong> is under way now; <strong>amber</strong> is
@@ -134,7 +154,7 @@ eleventyComputed:
     <span><span class="swatch planned"></span>{{ rt.plannedCount }} planned</span>
     <span>tap a dot for details</span>
   </p>
-  {% else %}
+  {% elif not isAhead %}
   <p class="works-legend"><span>tap a dot for details</span></p>
   {% endif %}
 
@@ -142,6 +162,7 @@ eleventyComputed:
     <a href="/roadworks/"{% if view.key == "all" %} aria-current="page"{% endif %}>All works <span class="n">{{ countAll }}</span></a>
     <a href="/roadworks/under-way/"{% if view.key == "active" %} aria-current="page"{% endif %}>Under way <span class="n">{{ countActive }}</span></a>
     <a href="/roadworks/starting-soon/"{% if view.key == "soon" %} aria-current="page"{% endif %}>Starting soon <span class="n">{{ countSoon }}</span></a>
+    {% if rw.ahead %}<a href="/roadworks/coming-up/"{% if isAhead %} aria-current="page"{% endif %}>Coming up <span class="n">{{ aheadCount }}</span></a>{% endif %}
     {% if rt %}<a href="/roadworks/a760/"{% if isRoute %} aria-current="page"{% endif %}>Haylie Brae road (A760) <span class="n">{{ rt.items | length }}</span></a>{% endif %}
   </nav>
 
@@ -149,6 +170,7 @@ eleventyComputed:
   <p class="note">Works registered as starting within a fortnight of {{ rw.dataDate | dom }} {{ rw.dataDate | monthShort }}.{% if countNoStart %} {{ countNoStart }} planned {% if countNoStart == 1 %}work has{% else %}works have{% endif %} no start date registered and {% if countNoStart == 1 %}is{% else %}are{% endif %} only shown under all works.{% endif %}</p>
   {% endif %}
 
+  {% if isAhead %}{% include "coming-up-list.njk" %}{% else %}
   <div id="works-map" role="application" aria-label="Map of road works {% if isRoute %}on the A760 between Largs and the A737{% else %}in Largs{% endif %}. The same information is listed below."></div>
 
   {# The register's work-type labels are load-bearing jargon — each names a
@@ -224,6 +246,7 @@ eleventyComputed:
     </div>
   </article>
   {% endfor %}
+  {% endif %}{# not isAhead #}
 
   <p class="note">Source: Scottish Road Works Register open data (OGL v3),
   updated each night. Positions are as registered by the works promoter and
@@ -247,7 +270,7 @@ eleventyComputed:
   {% endif %}
 </section>
 
-{% if rw.ok %}
+{% if rw.ok and not isAhead %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>

@@ -1030,7 +1030,7 @@ const SRWR_DISRUPT_CACHE_FILE = path.join(
   ".cache",
   "srwr-disruptions-state.json"
 );
-const SRWR_DISRUPT_SCHEMA = 8; // 8: routeText drops a bracketed town prefix and all trailing counties (27 Nov 2026) // 7: adds `ahead`, the look-ahead on the roads out of Largs (27 Nov 2026) // 6: adds the a760 list (10 Nov 2026)
+const SRWR_DISRUPT_SCHEMA = 9; // 9: routeText cuts typed grid coordinates and quietens words left in capitals (30 Nov 2026) // 8: routeText drops a bracketed town prefix and all trailing counties (27 Nov 2026) // 7: adds `ahead`, the look-ahead on the roads out of Largs (27 Nov 2026) // 6: adds the a760 list (10 Nov 2026)
 
 /* ---- The Haylie Brae road (A760), Largs to the A737 at Roadhead ----
  * Locals ask "is the Haylie Brae road open?", and the Largs box above
@@ -1232,6 +1232,19 @@ function routeText(text, titleCase) {
   t = t.replace(/\b[A-Z]{1,2}\d{1,2}[A-Z]?\s*\d[A-Z]{2}\b/gi, "").replace(/^[A-Za-z]{3,5}\s*-\s*(?=A\d)/, "")
     .replace(/^\(\s*[A-Za-z .'-]{3,30}\)\s*[-:,]?\s*/, "").replace(/\s+/g, " ").trim();
   for (let i = 0; i < 4; i++) t = t.replace(/[,\s]+(Inverclyde|North Ayrshire|Renfrewshire|Scotland|United Kingdom|UK)[,\s]*$/i, "").trim();
+  // Seen live, 30 Nov 2026: "... , United Kingdom START POINT 219838 , 648401
+  // END POINT 219833 , 648486". Typed grid coordinates say nothing to a
+  // reader; nor do the county and country stranded in front of them.
+  t = t.replace(/\s*\bSTART POINT\b[\s\S]*$/i, "").replace(/(?:,\s*)+$/, "").trim();
+  for (let i = 0; i < 4; i++) t = t.replace(/[,\s]+(Inverclyde|North Ayrshire|Renfrewshire|Scotland|United Kingdom|UK)[,\s]*$/i, "").trim();
+  // "Outside Garthland Lodge TO ... Nature Centre LOCHWINNOCH": single words
+  // left in capitals in an otherwise quiet place name.
+  // Only in a mostly lower-case name: a name wholly in capitals is quietened as a whole, below.
+  const caps0 = t.replace(/[^A-Z]/g, "").length, letters0 = t.replace(/[^A-Za-z]/g, "").length;
+  if (titleCase && !(letters0 > 6 && caps0 / letters0 > 0.6)) {
+    t = t.replace(/\b(TO|OF|AT|AND|FROM|WITH|ON|THE|IN)\b/g, (w, p, off) => (off === 0 ? w : w.toLowerCase()))
+      .replace(/\b[A-Z]{5,}\b/g, (w) => w[0] + w.slice(1).toLowerCase());
+  }
   if (!t) return "";
   const letters = t.replace(/[^A-Za-z]/g, "");
   const upper = letters.replace(/[^A-Z]/g, "");

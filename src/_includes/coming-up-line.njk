@@ -11,7 +11,7 @@
     <span class="power-notice-badge">Coming up</span>
     <span class="power-notice-text">
       {% for w in aheadSoon %}{% if loop.index0 < 2 %}<strong>{{ w.title }}</strong> — a road closure is registered {% if w.from == w.until %}for {{ w.from | dom }} {{ w.from | monthShort }}{% else %}from {{ w.from | dom }} {{ w.from | monthShort }} to {{ w.until | dom }} {{ w.until | monthShort }}{% endif %}. {% endif %}{% endfor %}
-      {% if (aheadSoon | length) > 2 %}{{ (aheadSoon | length) - 2 }} more on Roadworks. {% endif %}The register gives dates, not hours · <a href="/roadworks/#coming-up">Roadworks →</a>
+      {% if (aheadSoon | length) > 2 %}{{ (aheadSoon | length) - 2 }} more on Roadworks. {% endif %}The register gives dates, not hours · <a href="/roadworks/coming-up/">Roadworks →</a>
     </span>
     <span class="power-notice-src">Scottish Road Works Register · data to {{ today.roadworks.dataDate | dom }} {{ today.roadworks.dataDate | monthShort }} · not a live reading</span>
   </div>

@@ -1,0 +1,27 @@
+{# ROAD CLOSURES COMING UP, the short form (30 Nov 2026). The full list of
+   works coming up on the roads out of Largs went in above the map on 27
+   November and, even folded, put three screens between the top of this
+   page and the map (Ian: "you've got to scroll five times on the laptop").
+   The full list now has its own view, /roadworks/coming-up/; the main view
+   keeps only this: the road closures, one line each, and a link.
+
+   Same data and the same honesty as the full list: the register's dates,
+   its own word for how firm the booking is, and no hours. #}
+{% set ahead = today.roadworks.ahead %}
+{% if today.roadworks.ok and ahead %}
+{% set aheadAll = ahead.items | aheadNow %}
+{% set aheadClosed = aheadAll | aheadClosures %}
+<section class="coming-short" id="coming-up" aria-labelledby="coming-short-h">
+  <h2 id="coming-short-h">Road closures coming up</h2>
+  {% if aheadClosed | length %}
+  <ul class="coming-short-list">
+    {% for w in aheadClosed %}{% if loop.index0 < 6 %}
+    <li><span class="coming-short-date">{{ w.from | dom }} {{ w.from | monthShort }}</span> <strong>{{ w.title }}</strong> <span class="coming-short-meta">· {% if w.from == w.until %}one day{% else %}to {{ w.until | dom }} {{ w.until | monthShort }}{% if w.untilYear %} {{ w.untilYear }}{% endif %}{% endif %}{% if w.status %} · {{ w.status }}{% endif %}</span></li>
+    {% endif %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="coming-short-none">No road closures are registered to start in the next three months on the A78, the Haylie Brae road or the A737.</p>
+  {% endif %}
+  <p class="coming-short-foot">{% if (aheadClosed | length) > 6 %}And {{ (aheadClosed | length) - 6 }} more closures. {% endif %}Registered dates, not hours, and a booking can move. <a href="/roadworks/coming-up/">All {{ aheadAll | length }} works coming up on the roads out of Largs →</a></p>
+</section>
+{% endif %}

@@ -224,16 +224,8 @@ module.exports = function (eleventyConfig) {
     return (items || []).filter((w) => w.from >= today);
   });
   eleventyConfig.addFilter("aheadInGroup", (items, key) => (items || []).filter((w) => w.group === key));
-  // Shown at once: closures and convoy working, and the next two others.
-  eleventyConfig.addFilter("aheadSplit", (rows) => {
-    const big = (w) => w.what === "Road closure" || w.what === "Convoy working";
-    const others = (rows || []).filter((w) => !big(w));
-    const first = new Set(others.slice(0, 2));
-    return {
-      lead: (rows || []).filter((w) => big(w) || first.has(w)),
-      rest: others.slice(2),
-    };
-  });
+  // The road closures among them, for the short block on the main view.
+  eleventyConfig.addFilter("aheadClosures", (rows) => (rows || []).filter((w) => w.what === "Road closure"));
   eleventyConfig.addFilter("aheadClosuresSoon", (items) => {
     const today = largsToday();
     const limit = new Date(Date.parse(today + "T12:00:00Z") + 7 * 86400000).toISOString().slice(0, 10);

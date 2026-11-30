@@ -13,10 +13,10 @@
    gives dates and not hours, and says how firm a booking is; both are
    said on the page. `aheadNow` drops a row on the day after it starts.
 
-   LENGTH. Three months of three roads was twenty-seven rows on the first
-   day, seven phone screens above the Largs list. So each road shows its
-   road closures and convoy working, and the next two of anything else;
-   the remainder open under one line (`aheadSplit`), no script needed.
+   ITS OWN VIEW (30 Nov 2026). On the main Roadworks view this list sat
+   above the map and, even folded, pushed it three screens down. It is now
+   the whole of /roadworks/coming-up/, unfolded; the main view carries
+   coming-up-short.njk, the closures only.
 
    A full closure whose nights and hours matter (A78, November 2026) is
    still a hand-kept notice in planned.json, from the operator's own
@@ -52,14 +52,7 @@
   {% set groupRows = aheadItems | aheadInGroup(g.key) %}
   <h3 class="coming-up-group">{{ g.label }} · {{ g.roads }}</h3>
   {% if groupRows | length == 0 %}<p class="note coming-up-none">Nothing registered to start in the next three months.</p>{% endif %}
-  {% set split = groupRows | aheadSplit %}
-  {% for w in split.lead %}{{ aheadRow(w) }}{% endfor %}
-  {% if split.rest | length %}
-  <details class="coming-up-more">
-    <summary>{{ split.rest | length }} more on this road: lights, lane closures and the like</summary>
-    {% for w in split.rest %}{{ aheadRow(w) }}{% endfor %}
-  </details>
-  {% endif %}
+  {% for w in groupRows %}{{ aheadRow(w) }}{% endfor %}
   {% endfor %}
   <p class="note">Register data to {{ today.roadworks.dataDate | dom }} {{ today.roadworks.dataDate | monthShort }} · refreshed overnight · “advance planning” and “proposed” are the register’s own words for a booking that is not yet confirmed.</p>
 </section>

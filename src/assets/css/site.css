@@ -2112,3 +2112,21 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .road-answer-also{margin:6px 0 0;color:var(--muted)}
 .road-answer-others{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--sand);font-size:.95rem}
 .road-answer-others li{margin:2px 0}
+
+/* The Haylie Brae road camera link, in bold (30 Nov 2026). */
+.cam-row .cam-link{font-weight:700}
+
+/* ROADWORKS LAYOUT (30 Nov 2026): jump links, the short closures block,
+   and the folded note under the journey times. */
+.page-jumps{font-family:"Spline Sans Mono",monospace;font-size:.78rem;color:var(--muted);margin:2px 0 14px;line-height:1.9}
+.page-jumps a{color:var(--teal)}
+.coming-short{margin:20px 0 26px}
+.coming-short h2{font-size:1.35rem;margin-bottom:6px}
+.coming-short-list{list-style:none;margin:0;padding:0;max-width:78ch}
+.coming-short-list li{padding:7px 0;border-bottom:1px solid var(--sand)}
+.coming-short-date{display:inline-block;min-width:4.6em;font-family:"Spline Sans Mono",monospace;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.coming-short-meta{color:var(--muted)}
+.coming-short-none,.coming-short-foot{color:var(--muted);font-size:.92rem;margin:8px 0 0;max-width:78ch}
+.jt-how{margin:10px 0 0}
+.jt-how summary{cursor:pointer;color:var(--teal);font-size:.9rem}
+.jt-how .jt-foot{margin-top:6px}

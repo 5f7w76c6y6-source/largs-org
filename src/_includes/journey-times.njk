@@ -37,11 +37,17 @@
   <p class="jt-stale" hidden>No current journey times. The last figures were
   measured at {{ jt.measuredAt | hhmm }} and are too old to rely on; the page
   is rebuilt every 15 minutes.</p>
-  <p class="jt-foot">By car on the A78 and A737, measured by Traffic Scotland
-  every five minutes. Haylie Brae to the town centre is the A78 from the foot of
-  the brae to Main Street. Roadhead Roundabout is where the Haylie Brae road
-  meets the A737.{% if jt.missing | length %} Not shown: {{ jt.missing | join(" and ") }}
-  — part of that road is not reporting.{% endif %}</p>
+  {# 30 Nov 2026: what is missing stays in view; how the figures are made
+     folds under one line, because it is the same every visit. #}
+  {% if jt.missing | length %}<p class="jt-foot">Not shown: {{ jt.missing | join(" and ") }}
+  — part of that road is not reporting.</p>{% endif %}
+  <details class="jt-how">
+    <summary>How these are measured</summary>
+    <p class="jt-foot">By car on the A78 and A737, measured by Traffic Scotland
+    every five minutes. Haylie Brae to the town centre is the A78 from the foot of
+    the brae to Main Street. Roadhead Roundabout is where the Haylie Brae road
+    meets the A737.</p>
+  </details>
 </div>
 {# HOW OLD (19 Nov 2026). This page is built, then read some time later --
    minutes usually, hours if the build ever stops. Only the reader's
