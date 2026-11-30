@@ -39,13 +39,18 @@
   <p class="road-answer-line"><strong>Traffic Scotland reports it closed.</strong> {{ raNorthClosed[0].text }}{% if raNorthClosed[0].whenValue %} <span class="road-answer-src">· {{ raNorthClosed[0].whenLabel }} <span class="mono">{{ raNorthClosed[0].whenValue }}</span></span>{% endif %} <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
   {% elif raNorth | length %}
   <p class="road-answer-line"><strong>No closure is reported, but there is an incident.</strong> {{ raNorth[0].text }} <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
+  {% elif raPlanned | length %}
+  {# 30 Nov 2026: a planned closure leads. The feed is unplanned events
+     only, so "no closure is reported" in bold would read as "open" inside
+     the planned hours. The notice below has the days and hours. #}
+  <p class="road-answer-line"><strong>A planned closure is in force on set days and hours: see the notice directly below.</strong> Apart from that, Traffic Scotland has no closures or incidents on the A78 between Largs and Greenock <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
   {% else %}
   <p class="road-answer-line"><strong>No closure is reported.</strong> Traffic Scotland has no closures or incidents on the A78 between Largs and Greenock <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
   {% endif %}
   </div>
   <p class="road-answer-line road-answer-stale" hidden><strong>This was last checked at <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span>, more than 40 minutes ago.</strong> See <a href="https://www.traffic.gov.scot/traffic-information/incidents">Traffic Scotland’s own page →</a></p>
   {% endif %}
-  {% if raPlanned | length %}<p class="road-answer-also">A planned closure is in force on set days and hours: see the notice below.</p>{% endif %}
+  {% if raPlanned | length and (not raOk or raNorth | length) %}<p class="road-answer-also">A planned closure is also in force on set days and hours: see the notice below.</p>{% endif %}
   <ul class="road-answer-others">
     <li><strong>South to Fairlie and Ardrossan (A78):</strong> {% if not raOk %}not read just now{% elif raSouthClosed | length %}Traffic Scotland reports a closure, below{% elif raSouth | length %}an incident is reported, below{% else %}no closure reported{% endif %}.</li>
     <li><strong>Haylie Brae road to Kilbirnie (A760):</strong> not covered by Traffic Scotland. See the <a href="#road-camera">road camera</a> and the <a href="/roadworks/a760/">works on that road</a>.</li>
