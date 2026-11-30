@@ -2097,3 +2097,18 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .coming-up-more{margin:8px 0 0}
 .coming-up-more summary{cursor:pointer;color:var(--teal);font-weight:600;padding:8px 0}
 .work-main h4{font-size:1.02rem;font-weight:700;color:var(--slate)}
+
+/* THE ANSWER FIRST (30 Nov 2026): "Is the Largs to Greenock road open
+   today?" at the top of Roadworks. See src/_includes/road-answer.njk.
+   Teal edge when nothing is reported, amber for an incident, red for a
+   closure; the words say the same, so colour is never the only signal. */
+.road-answer{margin:14px 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--sand);border-left:6px solid var(--teal);border-radius:12px}
+.road-answer.is-incident{border-left-color:var(--warn)}
+.road-answer.is-closed{border-left-color:var(--red)}
+.road-answer h2{font-size:1.3rem;margin:0 0 6px}
+.road-answer-line{font-size:1.08rem;max-width:70ch;margin:0}
+.road-answer-line[hidden],.road-answer-fresh[hidden]{display:none}
+.road-answer-src{color:var(--muted);white-space:nowrap}
+.road-answer-also{margin:6px 0 0;color:var(--muted)}
+.road-answer-others{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--sand);font-size:.95rem}
+.road-answer-others li{margin:2px 0}

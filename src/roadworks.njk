@@ -73,6 +73,7 @@ eleventyComputed:
 {# Live incidents on the A78 and A737, every one of them (trunkAll). #}
 {% set trunkAll = true %}
 {# The planned daily closure first: it is the one a driver can plan round. #}
+{% if view.key == "all" %}{% include "road-answer.njk" %}{% endif %}
 {% include "planned-notice.njk" %}
 {% include "trunk-notice.njk" %}
 <section class="board wrap" aria-labelledby="page-title">
@@ -86,7 +87,7 @@ eleventyComputed:
      request first. Opens the council's own page, as the harbour camera
      does. #}
   {% if view.key == "all" or isRoute %}
-  <p class="cam-row">
+  <p class="cam-row" id="road-camera">
     <img class="cam-art" src="/assets/img/webcam.png" alt="" width="720" height="420" loading="lazy" decoding="async">
     <span class="cam-text">
       <span class="cam-kicker">Road camera</span>

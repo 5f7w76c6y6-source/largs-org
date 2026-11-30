@@ -43,7 +43,8 @@
   </div>
   {% endfor %}
 </div>
-{% elif trunkAll and today.trunk and today.trunk.ok and view and (view.key == "all" or isRoute) %}
+{# 30 Nov 2026: on the main Roadworks view the answer box (road-answer.njk) says this, so the sentence stays on the Haylie Brae road view only. #}
+{% elif trunkAll and today.trunk and today.trunk.ok and view and isRoute %}
 <div class="wrap">
   <p class="trunk-clear" role="status" data-checked="{{ today.trunk.checkedAt }}">
     {# 25 Nov 2026: with a planned closure live (planned.json), "no

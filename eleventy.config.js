@@ -243,6 +243,18 @@ module.exports = function (eleventyConfig) {
   // inSeries: the dated items of one run of meetings. Used after `upcoming`
   // by the Council page for its "next meeting" line.
   eleventyConfig.addFilter("inSeries", (items, name) => (items || []).filter((e) => e.series === name));
+  // trunkStretch (30 Nov 2026): Traffic Scotland's A78 events north or south
+  // of Largs Main Street (55.796), for the answer box on Roadworks. An item's
+  // `place` is the span of latitudes its sentence names, `lat` the feed's
+  // own wider span. An event that straddles the town counts both ways, and
+  // so does one with no position: better said twice than left out.
+  eleventyConfig.addFilter("trunkStretch", (items, which) => (items || []).filter((t) => {
+    if (t.road !== "A78") return false;
+    const span = [].concat(t.place || t.lat || []).map(Number).filter(Boolean);
+    if (!span.length) return true;
+    return which === "north" ? Math.max(...span) > 55.796 : Math.min(...span) < 55.796;
+  }));
+
   const SERIES_SHOWN = 3;
   eleventyConfig.addFilter("upcoming", (items) => {
     const p = ukParts(new Date(), { year: "numeric", month: "2-digit", day: "2-digit" });
