@@ -2130,3 +2130,16 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .jt-how{margin:10px 0 0}
 .jt-how summary{cursor:pointer;color:var(--teal);font-size:.9rem}
 .jt-how .jt-foot{margin-top:6px}
+
+/* NOTICE CLAMP (30 Nov 2026). A long alert on the front page shows three
+   lines of the agency's wording and "Read more"; at every width, no
+   script needed. The script only removes "Read more" where three lines
+   already show it all (.is-whole). */
+.notice-clamp{display:block;cursor:pointer;margin:3px 0 4px}
+.notice-clamp .clamp-toggle:not(:checked) ~ .clamp-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notice-clamp .clamp-more{display:block;font-weight:700;font-size:.9rem;color:var(--teal);margin-top:2px}
+.notice-clamp .clamp-more::after{content:"Read more \25BE"}
+.notice-clamp .clamp-toggle:checked ~ .clamp-more::after{content:"Show less \25B4"}
+.notice-clamp .clamp-toggle:focus-visible ~ .clamp-more{outline:2px solid var(--teal);outline-offset:2px}
+.notice-clamp.is-whole{cursor:auto}
+.notice-clamp.is-whole .clamp-more{display:none}

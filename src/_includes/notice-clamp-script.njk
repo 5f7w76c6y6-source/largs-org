@@ -1,0 +1,22 @@
+{# NOTICE CLAMP (30 Nov 2026, Ian). A long alert on the front page is cut to
+   three lines with "Read more"; the cutting is CSS and works without this
+   script. All this does is take "Read more" away where the three lines
+   already show the whole text (a wide screen), so the reader is never
+   offered more when there is none. #}
+<script>
+(function () {
+  var all = document.querySelectorAll(".notice-clamp");
+  if (!all.length) return;
+  function check() {
+    for (var i = 0; i < all.length; i++) {
+      var box = all[i].querySelector(".clamp-toggle");
+      var text = all[i].querySelector(".clamp-text");
+      if (!box || !text || box.checked) continue;
+      all[i].classList.toggle("is-whole", text.scrollHeight <= text.clientHeight + 1);
+    }
+  }
+  check();
+  window.addEventListener("resize", check);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+})();
+</script>
