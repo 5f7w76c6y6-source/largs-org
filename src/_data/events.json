@@ -613,10 +613,10 @@
     },
     {
       "date": "2026-12-11",
-      "title": "Celebrating Memories",
+      "title": "Celebrating Christmas",
       "venue": "Cameron Centre, 17–19 Lade Street",
-      "time": "10:30–12:00",
-      "blurb": "A morning of memories and music with Lawrence Lindsay, for people living with dementia, their families and friends. Run by Dementia Friendly Largs & District; refreshments included. To book, call Lawrence on 07766 710702.",
+      "time": "10:30–12:30",
+      "blurb": "A Christmas reminiscing morning with Lawrence Lindsay, for people living with dementia, their families and friends: a chance to sing and share memories in the countdown to Christmas. Run by Dementia Friendly Largs & District, and their last session at the Cameron Centre this year. To book, call Lawrence on 07766 710702.",
       "image": "/assets/img/ev-dfl-memories.jpg"
     },
     {
@@ -682,7 +682,7 @@
     },
     {
       "date": "2027-01-06",
-      "title": "Dementia Wellbeing Café — New Year musical afternoon",
+      "title": "The Happy Cafe — New Year musical afternoon",
       "venue": "Largs Bowling Club, Douglas Street",
       "time": "13:00–15:00",
       "image": "/assets/img/ev-ailn-dementia-cafe.jpg",
@@ -835,6 +835,22 @@
       "image": "/assets/img/ev-oir-quiz-poster.jpg",
       "blurb": "OIR Largs’s annual quiz. OIR say: “Big John T is back with his annual quiz and it’s going to be a bumper. He might even be sporting a new jacket. Pencils sharpened and at the ready.” Teams of about six. £2 per person, which includes tea or coffee and perhaps a gift. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "url": "https://oirlargs.org.uk"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Movie Memories film club",
+      "venue": "Largs Library, 26 Allanpark Street",
+      "time": "14:15–16:30",
+      "blurb": "A classic film in a friendly, supportive setting for people living with dementia and their carers, run by Dementia Friendly Largs & District with the library. The title is a surprise; the clue is \"It is going to be a White Christmas\". Refreshments provided. To book, call Largs Library on 01475 673309.",
+      "image": "/assets/img/ev-dfl-movie.jpg"
+    },
+    {
+      "date": "2027-03-03",
+      "title": "Celebrating Memories at The Happy Cafe",
+      "venue": "Largs Bowling Club, Douglas Street",
+      "time": "13:00–15:00",
+      "image": "/assets/img/ev-dfl-memories.jpg",
+      "blurb": "Lawrence Lindsay’s Celebrating Memories sessions, held at the Cameron Centre until December 2026, move to The Happy Cafe on Wednesday afternoons, and this is the first. Memories and music for people living with dementia, their families and friends, with Dementia Friendly Largs & District."
     }
   ],
   "regulars": [
@@ -1581,12 +1597,12 @@
       ]
     },
     {
-      "title": "Dementia Wellbeing Café",
+      "title": "The Happy Cafe",
       "weekday": "wednesday",
       "time": "13:00–15:00",
       "venue": "Largs Bowling Club, Douglas Street",
       "image": "/assets/img/ev-ailn-dementia-cafe.jpg",
-      "blurb": "A warm welcome for people living with dementia, their families, carers and friends: relax, connect and share in a friendly, supportive setting. Run by Ayrshire Independent Living Network with Meeting Centres Scotland, supported by the National Lottery Community Fund. No café on 23 or 30 December; it reopens on 6 January. A free, volunteer-run transport service to and from the café is planned, and AILN hope to start it in December. They are looking for volunteer drivers, café helpers and befrienders: drop in on a Wednesday afternoon, email befriending@ailn.org or call 07771 453192.",
+      "blurb": "The dementia wellbeing café at the Bowling Club, named The Happy Cafe by a vote of its guests in November 2026. A warm welcome for people living with dementia, their families, carers and friends: relax, connect and share in a friendly, supportive setting. Run by Ayrshire Independent Living Network with Meeting Centres Scotland, supported by the National Lottery Community Fund. No café on 23 or 30 December; it reopens on 6 January. A free, volunteer-run transport service to and from the café is planned, and AILN hope to start it in December. They are looking for volunteer drivers, café helpers and befrienders: drop in on a Wednesday afternoon, email befriending@ailn.org or call 07771 453192.",
       "contact": {
         "label": "Email befriending@ailn.org",
         "url": "mailto:befriending@ailn.org"
