@@ -851,6 +851,25 @@
       "time": "13:00–15:00",
       "image": "/assets/img/ev-dfl-memories.jpg",
       "blurb": "Lawrence Lindsay’s Celebrating Memories sessions, held at the Cameron Centre until December 2026, move to The Happy Cafe on Wednesday afternoons, and this is the first. Memories and music for people living with dementia, their families and friends, with Dementia Friendly Largs & District."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Winter Night Market",
+      "venue": "Kelburn Estate",
+      "time": "17:00–21:00",
+      "blurb": "Wild Ivy’s winter night market at Kelburn: thirty stalls of handcrafted goods and produce, with barista coffee, hot drinks and cake. Dog friendly. Free parking.",
+      "url": "https://wildivymarkets.co.uk",
+      "image": "/assets/img/ev-kelburn-winter.jpg"
+    },
+    {
+      "date": "2026-12-05",
+      "until": "2026-12-06",
+      "title": "Winter Weekend Market",
+      "venue": "Kelburn Estate",
+      "time": "Sat 5 & Sun 6 Dec, 11:00–16:00",
+      "blurb": "Wild Ivy’s winter weekend market at Kelburn: thirty stalls of handcrafted goods and produce, alpaca meet and greet sessions, street food, barista coffee, hot drinks and cake. Dog friendly.",
+      "url": "https://wildivymarkets.co.uk",
+      "image": "/assets/img/ev-kelburn-winter.jpg"
     }
   ],
   "regulars": [
