@@ -556,10 +556,17 @@
           }
         },
         {
-          "name": "Deli Il Cardo",
-          "kind": "Café or restaurant",
+          "name": "Deli il Cardo",
+          "kind": "Deli",
+          "blurb": "Deli on Main Street, also known as the Thistle Deli, serving filled panini, baguettes and ciabattas and homemade soup, and making its own arancini. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "116 Main Street, KA30 8JN",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 648980",
+          "logo": "/assets/img/logo-deli-il-cardo.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=100046888785709"
+          }
         },
         {
           "name": "Drouthy Neebors",
