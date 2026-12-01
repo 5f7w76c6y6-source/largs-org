@@ -682,9 +682,17 @@
         },
         {
           "name": "Room",
-          "kind": "Pub or bar",
+          "kind": "Bar & restaurant",
+          "blurb": "Bar and restaurant on Gallowgate Street, with a terrace outside. They describe the menu as Scottish and Mexican, with a children’s menu, and say they cater for vegan and gluten-free diners. Their website gives the opening hours as Monday to Saturday from 10am and Sunday from 11am, until late, with takeaway from 5pm to 8pm every day. It also lists live music on Friday and Saturday nights from 9pm, with a DJ after, and on Sunday afternoons from 3pm to 5pm.",
+          "checked": "2026-12-01",
           "where": "48-52 Gallowgate Street, KA30 8LX",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 675767",
+          "url": "https://www.roomatlargs.com",
+          "logo": "/assets/img/logo-room.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/roomlargs"
+          }
         },
         {
           "name": "Routenburn Golf Club",
