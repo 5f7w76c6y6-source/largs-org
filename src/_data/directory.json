@@ -582,12 +582,6 @@
           }
         },
         {
-          "name": "Fu Hey",
-          "kind": "Takeaway",
-          "where": "17 Nelson Street, KA30 8LN",
-          "note": "On the public food premises register. Details not yet checked by this site."
-        },
-        {
           "name": "Great Fortune Dumplings",
           "kind": "Takeaway",
           "where": "39 Nelson Street, KA30 8LN",
@@ -601,9 +595,16 @@
         },
         {
           "name": "Indigo Eats",
-          "kind": "Café or restaurant",
+          "kind": "Café & restaurant",
+          "blurb": "Licensed café and restaurant on Gallowgate Street; dogs are welcome. The menu runs from breakfast, sandwiches and jacket potatoes to burgers, pasta, steaks and fish. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "68 Gallowgate Street, KA30 8LZ",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "07754 363203",
+          "logo": "/assets/img/logo-indigo-eats.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61555216657915"
+          }
         },
         {
           "name": "Kohinoor",
