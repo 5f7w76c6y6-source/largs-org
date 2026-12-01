@@ -602,6 +602,18 @@
           }
         },
         {
+          "name": "JG Sharps",
+          "kind": "Traditional pub",
+          "blurb": "Traditional pub on the corner of Nelson Street, with live music and a kitchen serving food. Their Facebook page carries the menus and says when the kitchen’s hours change.",
+          "checked": "2026-12-01",
+          "where": "34-36 Nelson Street, KA30 8LW",
+          "logo": "/assets/img/logo-jg-sharps.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/p/JG-Sharps-Largs-61588570122515/"
+          }
+        },
+        {
           "name": "Kohinoor",
           "kind": "Indian restaurant",
           "blurb": "Indian restaurant and takeaway on Main Street — Punjabi cooking, with set meals for one to four alongside the full menu. Sit in, collect or have it delivered; orders and table bookings on their website or by phone. Open from 4pm Tuesday to Sunday, until 10pm (10.30pm on Friday and Saturday).",
@@ -712,12 +724,6 @@
           "name": "Shanghai Takeaway",
           "kind": "Takeaway",
           "where": "33 Boyd Street, KA30 8LE",
-          "note": "On the public food premises register. Details not yet checked by this site."
-        },
-        {
-          "name": "Sharps",
-          "kind": "Pub or bar",
-          "where": "34-36 Nelson Street, KA30 8LW",
           "note": "On the public food premises register. Details not yet checked by this site."
         },
         {
