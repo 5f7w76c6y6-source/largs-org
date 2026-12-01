@@ -825,10 +825,17 @@
           }
         },
         {
-          "name": "Thirty Three",
-          "kind": "Café or restaurant",
-          "where": "33 Main Street, KA30 8AE",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "name": "Thirty3",
+          "kind": "Restaurant & bar",
+          "blurb": "Restaurant, bar and event space on Main Street, which also takes bookings for private occasions. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
+          "where": "33-43 Main Street, KA30 8AE",
+          "phone": "01475 602380",
+          "logo": "/assets/img/logo-thirty3.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/thirty3largs"
+          }
         },
         {
           "name": "Tinto Tapas Bar",
