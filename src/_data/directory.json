@@ -721,10 +721,18 @@
           }
         },
         {
-          "name": "Tha Tien",
-          "kind": "Café or restaurant",
+          "name": "Tha Tien Thai",
+          "kind": "Thai restaurant",
+          "blurb": "Thai restaurant on Bath Street, to eat in or take away. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "14 Bath Street, KA30 8BL",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 602299",
+          "url": "https://thatienthai.co.uk",
+          "logo": "/assets/img/logo-tha-tien-thai.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61563610771113"
+          }
         },
         {
           "name": "The Bagel Basket",
