@@ -665,9 +665,16 @@
         },
         {
           "name": "Potters",
-          "kind": "Pub or bar",
+          "kind": "Pool & snooker bar",
+          "blurb": "Pool and snooker bar on Gallowgate Street, with a jukebox. In their words there is “no need to be a member to play a game or sit by the bar”.",
+          "checked": "2026-12-01",
           "where": "86 Gallowgate Street, KA30 8LZ",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 687377",
+          "logo": "/assets/img/logo-potters.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/pottersbarlargs"
+          }
         },
         {
           "name": "Riviera",
