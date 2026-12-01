@@ -522,10 +522,18 @@
           }
         },
         {
-          "name": "Bake N Bite",
+          "name": "Bake ’N’ Bite",
           "kind": "Takeaway",
+          "blurb": "Hot and cold food takeaway and coffee on Moorburn Road. Collect in the shop or have it delivered; orders can be placed on their website or app, or by phone. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "49 Moorburn Road, KA30 9DD",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 689888",
+          "url": "https://bakenbitelargsonline.com",
+          "logo": "/assets/img/logo-bake-n-bite.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61577898405944"
+          }
         },
         {
           "name": "Benedictine Monastery Tearoom",
