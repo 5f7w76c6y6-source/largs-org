@@ -9,6 +9,7 @@ pagination:
 permalink: "{{ view.path }}"
 eleventyComputed:
   title: "{{ view.label }} · Fuel prices around Largs"
+  pageTitle: "{% if view.label == 'Unleaded' %}Petrol prices near Largs today: unleaded at every forecourt{% else %}{{ view.label }} prices near Largs today, at every forecourt{% endif %}"
   heading: Filling up around Largs
   subtitle: Every forecourt within driving distance of Largs, with the price each one last reported.
 ---

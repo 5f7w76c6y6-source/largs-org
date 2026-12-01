@@ -9,6 +9,7 @@ pagination:
 permalink: "/directory/{{ cat.slug }}/"
 eleventyComputed:
   title: "{{ cat.label | safe }} · Largs"
+  pageTitle: "{{ cat.label | safe }} in Largs · town directory"
   heading: "{{ cat.label | safe }}"
   subtitle: "{{ cat.blurb | safe }}"
 ---
