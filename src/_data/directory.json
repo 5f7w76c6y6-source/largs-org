@@ -570,9 +570,16 @@
         },
         {
           "name": "Drouthy Neebors",
-          "kind": "Pub or bar",
+          "kind": "Pub",
+          "blurb": "Pub on Main Street, a Belhaven house. Its own description is a family-friendly pub, restaurant and sports bar.",
+          "checked": "2026-12-01",
           "where": "80 Main Street, KA30 8AL",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 676089",
+          "logo": "/assets/img/logo-drouthy-neebors.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/Drouthylargs"
+          }
         },
         {
           "name": "Fu Hey",
