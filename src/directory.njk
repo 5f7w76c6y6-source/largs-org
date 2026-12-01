@@ -52,6 +52,14 @@ eleventyComputed:
   <p class="page-intro">Listed in alphabetical order.</p>
   {% endif %}
 
+  {# 1 Dec 2026: Food & drink carries entries taken from the public food
+     premises register, each marked "not yet checked" in its note. This
+     line says what that means; the credit the licence asks for is below
+     the list. See _registerNote in directory.json. #}
+  {% if cat.slug == "food-and-drink" %}
+  <p class="page-intro">Where an entry says “not yet checked”, the name and address come from Food Standards Scotland’s public register of food premises and nothing else is known to this site yet. Details are added as each place is checked or gets in touch.</p>
+  {% endif %}
+
   <div class="directory-list">
     {% for item in cat.entries %}
     <div class="directory-item">
@@ -144,6 +152,9 @@ eleventyComputed:
   anything else about you.</p>
   {% endif %}
 
+  {% if cat.slug == "food-and-drink" %}
+  <p class="directory-note">Names and addresses of places not yet checked are from Food Standards Scotland’s Food Hygiene Information Scheme data for North Ayrshire. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+  {% endif %}
   <div class="rule" aria-hidden="true"></div>
   <h2>Who have we missed?</h2>
   <p>If that's your logo above and you'd rather we didn't use it, just say and
