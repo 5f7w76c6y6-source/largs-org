@@ -776,9 +776,16 @@
         },
         {
           "name": "The George",
-          "kind": "Pub or bar",
+          "kind": "Pub",
+          "blurb": "Free house on Main Street, locally owned and managed, serving food as well as drink, with live music on some nights. Opening hours and what’s on are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "17-19 Main Street, KA30 8AA",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 689778",
+          "logo": "/assets/img/logo-the-george.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/thegeorgelargs"
+          }
         },
         {
           "name": "The Moorings",
