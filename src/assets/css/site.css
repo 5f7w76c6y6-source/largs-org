@@ -2137,6 +2137,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    already show it all (.is-whole). */
 .notice-clamp{display:block;cursor:pointer;margin:3px 0 4px}
 .notice-clamp .clamp-toggle:not(:checked) ~ .clamp-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:700px){.notice-clamp .clamp-toggle:not(:checked) ~ .clamp-text{-webkit-line-clamp:2}}
 .notice-clamp .clamp-more{display:block;font-weight:700;font-size:.9rem;color:var(--teal);margin-top:2px}
 .notice-clamp .clamp-more::after{content:"Read more \25BE"}
 .notice-clamp .clamp-toggle:checked ~ .clamp-more::after{content:"Show less \25B4"}
