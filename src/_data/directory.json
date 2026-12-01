@@ -509,9 +509,17 @@
       "entries": [
         {
           "name": "Allegria Italian Eatery",
-          "kind": "Café or restaurant",
+          "kind": "Italian restaurant",
+          "blurb": "Italian restaurant on Gallowgate Street, by the seafront: pizza, pasta, focaccia, and fish and meat dishes, with a children’s menu for 12 and under and a set lunch from Sunday to Friday, 12pm–3pm (not on bank holidays). They cater for vegetarian, vegan and gluten-free diets and have a separate gluten-free menu in the restaurant. Open seven days, 12pm–10pm. Tables can be booked on their website.",
+          "checked": "2026-12-01",
           "where": "86 Gallowgate Street, KA30 8LZ",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 910081",
+          "url": "https://allegriaeatery.co.uk",
+          "logo": "/assets/img/logo-allegria.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/allegriaitalianeatery"
+          }
         },
         {
           "name": "Bake N Bite",
