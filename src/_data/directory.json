@@ -536,12 +536,6 @@
           }
         },
         {
-          "name": "Benedictine Monastery Tearoom",
-          "kind": "Café or restaurant",
-          "where": "3-5 Mackerston Place, KA30 8BY",
-          "note": "On the public food premises register. Details not yet checked by this site."
-        },
-        {
           "name": "Blue Lagoon",
           "kind": "Fish and chip shop",
           "blurb": "Fish and chip shop on Main Street, to sit in or take away. One of the Blue Lagoon shops, a family business that opened its first in Glasgow in 1975. Open 11am–10pm, and until 10.30pm on Friday and Saturday. Card payment taken; accessible toilet.",
@@ -582,16 +576,17 @@
           }
         },
         {
-          "name": "Great Fortune Dumplings",
-          "kind": "Takeaway",
-          "where": "39 Nelson Street, KA30 8LN",
-          "note": "On the public food premises register. Details not yet checked by this site."
-        },
-        {
           "name": "Gypsy Cream",
-          "kind": "Café or restaurant",
+          "kind": "Tea room",
+          "blurb": "Tea room on Frazer Street serving soups, sandwiches and home baking, to sit in or collect. It won a Good Food Award in 2019. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "6 Frazer Street, KA30 9HP",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 687258",
+          "logo": "/assets/img/logo-gypsy-cream.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/Gypsycreamcafe"
+          }
         },
         {
           "name": "Indigo Eats",
