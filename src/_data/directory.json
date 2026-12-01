@@ -640,9 +640,16 @@
         },
         {
           "name": "Perk",
-          "kind": "Café or restaurant",
-          "where": "57-59 Main Street, KA30 8AQ",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "kind": "Café & restaurant",
+          "blurb": "Café and restaurant on Main Street serving breakfast, brunch and lunch, with coffee and other drinks. Vegan and gluten-free options are available, and dogs are welcome. Open seven days, 9am–5pm.",
+          "checked": "2026-12-01",
+          "where": "59 Main Street, KA30 8AQ",
+          "url": "https://perklargs.co.uk",
+          "logo": "/assets/img/logo-perk.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61565688126892"
+          }
         },
         {
           "name": "Pomodoro",
