@@ -617,9 +617,17 @@
         },
         {
           "name": "Nico’s Pizzeria",
-          "kind": "Takeaway",
+          "kind": "Pizza takeaway",
+          "blurb": "Pizza takeaway and delivery on Main Street. Orders can be placed on their website or app, or by phone. Their website gives the Largs opening times as Tuesday to Sunday, 4pm–10pm.",
+          "checked": "2026-12-01",
           "where": "128b Main Street, KA30 8JN",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 689429",
+          "url": "https://nicospizzeriascotland.com",
+          "logo": "/assets/img/logo-nicos.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=100057244282951"
+          }
         },
         {
           "name": "Perk",
