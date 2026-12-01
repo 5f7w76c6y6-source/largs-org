@@ -859,9 +859,17 @@
         },
         {
           "name": "Tinto Tapas Bar",
-          "kind": "Café or restaurant",
+          "kind": "Spanish tapas restaurant",
+          "blurb": "Spanish tapas restaurant on Boyd Street, one of four Tinto Tapas Bars; the others are in Glasgow, East Kilbride and Uddingston. There is a children’s menu. Tables can be booked on their website.",
+          "checked": "2026-12-01",
           "where": "1 Boyd Street, KA30 8LD",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 672268",
+          "url": "https://tintotapasbar.co.uk/largs/",
+          "logo": "/assets/img/logo-tinto.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/TintoTapasLargs/"
+          }
         },
         {
           "name": "Ye Olde Anchor Inn",
