@@ -668,10 +668,17 @@
           }
         },
         {
-          "name": "Riviera",
-          "kind": "Café or restaurant",
-          "where": "The Promenade, KA30 8BG",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "name": "Riviera Coffee",
+          "kind": "Coffee shop",
+          "blurb": "Coffee shop on the Promenade, dog friendly and fully licensed. A notice pinned on their Facebook page gives the café’s hours as 9am–5pm, with the kitchen open until 4:15pm, and says hours may differ depending on how busy it is.",
+          "checked": "2026-12-01",
+          "where": "6 The Promenade, KA30 8BJ",
+          "phone": "01475 910393",
+          "logo": "/assets/img/logo-riviera.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/rivieralargs"
+          }
         },
         {
           "name": "Room",
