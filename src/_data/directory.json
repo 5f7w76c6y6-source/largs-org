@@ -736,9 +736,16 @@
         },
         {
           "name": "The Bagel Basket",
-          "kind": "Café or restaurant",
-          "where": "29 Main Street, KA30 8AE",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "kind": "Coffee shop",
+          "blurb": "Coffee shop on Main Street, to sit in, with seating outside, or to collect. Opening hours are on their Facebook page.",
+          "checked": "2026-12-01",
+          "where": "25-31 Main Street, KA30 8AE",
+          "phone": "01475 649030",
+          "logo": "/assets/img/logo-bagel-basket.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/TheBagelBasket"
+          }
         },
         {
           "name": "The Fish Works",
