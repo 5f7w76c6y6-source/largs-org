@@ -653,9 +653,15 @@
         },
         {
           "name": "Pomodoro",
-          "kind": "Takeaway",
+          "kind": "Pizzeria",
+          "blurb": "Pizzeria on Gallowgate Street, with pizza and pasta on the menu. Opening hours and specials are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "16 Gallowgate Street, KA30 8LX",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "logo": "/assets/img/logo-pomodoro.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61579665269963"
+          }
         },
         {
           "name": "Potters",
