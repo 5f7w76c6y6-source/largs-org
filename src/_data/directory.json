@@ -543,9 +543,17 @@
         },
         {
           "name": "Blue Lagoon",
-          "kind": "Café or restaurant",
+          "kind": "Fish and chip shop",
+          "blurb": "Fish and chip shop on Main Street, to sit in or take away. One of the Blue Lagoon shops, a family business that opened its first in Glasgow in 1975. Open 11am–10pm, and until 10.30pm on Friday and Saturday. Card payment taken; accessible toilet.",
+          "checked": "2026-12-01",
           "where": "68-70 Main Street, KA30 8AL",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 670 655",
+          "url": "https://bluelagoonfishandchips.co.uk",
+          "logo": "/assets/img/logo-blue-lagoon.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/bluelagoonfishandchips/"
+          }
         },
         {
           "name": "Deli Il Cardo",
