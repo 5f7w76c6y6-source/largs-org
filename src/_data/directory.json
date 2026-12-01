@@ -628,6 +628,19 @@
           }
         },
         {
+          "name": "Nardini at the Moorings",
+          "kind": "Café & ice cream",
+          "blurb": "Nardini café and ice cream in the Moorings building on Main Street, with tables inside and out. Sit in or take away.",
+          "checked": "2026-12-01",
+          "where": "2-4 Main Street, KA30 8AB",
+          "phone": "01475 689313",
+          "logo": "/assets/img/logo-nardini-moorings.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/NardiniAtTheMoorings/"
+          }
+        },
+        {
           "name": "Nico’s Pizzeria",
           "kind": "Pizza takeaway",
           "blurb": "Pizza takeaway and delivery on Main Street. Orders can be placed on their website or app, or by phone. Their website gives the Largs opening times as Tuesday to Sunday, 4pm–10pm.",
@@ -792,12 +805,6 @@
             "label": "Their Facebook page",
             "url": "https://www.facebook.com/thegeorgelargs"
           }
-        },
-        {
-          "name": "The Moorings",
-          "kind": "Café or restaurant",
-          "where": "2-4 Main Street, KA30 8AB",
-          "note": "On the public food premises register. Details not yet checked by this site."
         },
         {
           "name": "The Old Salt",
