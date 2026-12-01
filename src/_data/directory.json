@@ -873,9 +873,16 @@
         },
         {
           "name": "Ye Olde Anchor Inn",
-          "kind": "Pub or bar",
+          "kind": "Pub",
+          "blurb": "Pub on Gallowgate Street. They put on live bands, including over the Largs Live weekend; details are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "36 Gallowgate Street, KA30 8LX",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 673257",
+          "logo": "/assets/img/logo-anchor-inn.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/p/Ye-Olde-Anchor-Inn-100044743406262/"
+          }
         }
       ],
       "asks": [
