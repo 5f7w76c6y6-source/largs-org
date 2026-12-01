@@ -734,10 +734,17 @@
           }
         },
         {
-          "name": "Shanghai Takeaway",
-          "kind": "Takeaway",
+          "name": "Shanghai Chinese Takeaway",
+          "kind": "Chinese takeaway",
+          "blurb": "Family-run Chinese takeaway on Boyd Street. Orders are taken by phone, for delivery or collection.",
+          "checked": "2026-12-01",
           "where": "33 Boyd Street, KA30 8LE",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "phone": "01475 670100",
+          "logo": "/assets/img/logo-shanghai.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61555215046253"
+          }
         },
         {
           "name": "Soups 'N' Scoops",
