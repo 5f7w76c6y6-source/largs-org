@@ -33,6 +33,44 @@ const PERIODS = [
     detail: "winter timetable",
     hours: "first 06:35, last 20:10 from Largs (Sun from 08:15)",
     source: "CalMac winter 2026/27 timetable (PDF of 2 Nov 2026): Largs departures mostly 34–40 minutes apart, one 60-minute gap after 13:40; no sailings 25 Dec and 1 Jan; Sunday timetable on 26 Dec and 2 Jan.",
+    // THE FERRY PAGE (/ferry/). Every time below is read off CalMac's
+    // winter 2026/27 timetable PDF ("Last Updated: 12/11/2026"), checked
+    // 1 Dec 2026. Nothing is interpolated. When CalMac reissue the PDF,
+    // re-read all of it and change `checked`. A period without `times`
+    // makes the page say its copy has run out and link to CalMac.
+    name: "Winter 2026/27",
+    pdf: "https://www.calmac.co.uk/media/h4bnukbk/wtt-07-largs-cumbrae-12-11.pdf",
+    pdfUpdated: "2026-11-12",
+    checked: "2026-12-01",
+    // Not stated by CalMac; every row of the PDF arrives ten minutes after it leaves.
+    crossing: 10,
+    times: {
+      weekday: {
+        largs: ["06:35","07:09","07:43","08:17","09:00","09:40","10:20","11:00","11:40","12:20","13:00","13:40","14:40","15:19","15:53","16:27","17:01","17:35","18:10","18:50","19:30","20:10"],
+        slip:  ["06:52","07:26","08:00","08:34","09:20","10:00","10:40","11:20","12:00","12:40","13:20","14:00","15:00","15:36","16:10","16:44","17:18","17:52","18:30","19:10","19:50","20:30"],
+      },
+      sunday: {
+        largs: ["08:15","09:00","09:40","10:20","11:00","11:40","12:20","13:00","13:40","14:40","15:19","15:53","16:27","17:01","17:35","18:10","18:50","19:30","20:10"],
+        slip:  ["08:35","09:20","10:00","10:40","11:20","12:00","12:40","13:20","14:00","15:00","15:36","16:10","16:44","17:18","17:52","18:30","19:10","19:50","20:30"],
+      },
+    },
+    noService: ["2026-12-25", "2027-01-01"],
+    sundayOn: ["2026-12-26", "2027-01-02"],
+    reducedVehicles: ["2026-12-03", "2027-01-15", "2027-02-04", "2027-03-09"],
+    fares: {
+      validUntil: "2027-03-25",
+      people: [
+        ["Adult", "£2.30", "£4.60"],
+        ["Child", "£1.15", "£2.30"],
+        ["Adult with SPT concession card", "£1.15", "£2.30"],
+        ["Pedal cycle", "Free", "Free"],
+      ],
+      vehicles: [
+        ["Car", "£8.70", "£17.40"],
+        ["Motorcycle", "£4.35", "£8.70"],
+        ["Motorhome or caravan under 6 m", "£8.70", "£17.40"],
+      ],
+    },
   },
 ];
 
