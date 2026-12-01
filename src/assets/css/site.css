@@ -2168,3 +2168,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fy-days{margin:6px 0 0;padding-left:1.1em;max-width:78ch}
 .fy-days li{margin:4px 0}
 .fy-src{color:var(--muted);font-size:.9rem;max-width:78ch;margin:18px 0 0}
+
+/* Ferry tile (1 Dec 2026): the two links on lines of their own, the first
+   one the way onward and so a little bolder. */
+.tile .ferry-links a{display:block;margin-top:3px}
+.tile .ferry-links a:first-child{font-weight:700}

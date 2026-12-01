@@ -241,7 +241,13 @@ hideHeading: true
   <h2 class="tile-group">The water, the sky and a puzzle</h2>
   <div class="tiles tiles-row tiles-four">
 
-    <div class="tile">
+    {# THE NEXT BOAT (1 Dec 2026). The tile leads with the next sailing from
+       Largs, worked out by the script below from the timetable in
+       ferry.cjs and the Largs clock, so it is right between builds. It is
+       the timetable, not a reading of the boat: the line under it says so and the
+       status link is CalMac's. Without JavaScript, or with no timetable
+       held, the frequency line below stands as before. #}
+    <div class="tile" id="ferry-tile"{% if ferry.ok and ferry.times %} data-ferry='{{ { "weekday": ferry.times.weekday.largs, "sunday": ferry.times.sunday.largs, "noService": ferry.noService, "sundayOn": ferry.sundayOn } | dump }}'{% endif %}>
       <div class="label">Cumbrae ferry</div>
       <img class="tile-hero" src="{{ "/assets/img/ferry-2.png" | fx }}"
            alt="Silhouette of a Clyde ferry under way" width="720" height="420"
@@ -252,9 +258,48 @@ hideHeading: true
          carrying an old figure (3 Nov 2026: the hand-written "every 20 min"
          had outlived the summer timetable by two weeks). Add each new
          timetable there as CalMac publishes it. #}
-      <div class="figure compact">{{ ferry.figure }}</div>
-      <div class="sub">Largs to Cumbrae Slip · {{ ferry.detail }} · <a href="/ferry/">times and fares →</a> · <a href="{{ site.links.calmacStatus }}">live status →</a></div>
+      <div class="figure compact ferry-fig">{{ ferry.figure }}</div>
+      <div class="sub ferry-sub">Largs to Cumbrae Slip · {{ ferry.detail }}</div>
+      <div class="sub ferry-links"><a href="/ferry/">all times and fares →</a><a href="{{ site.links.calmacStatus }}">CalMac live status →</a></div>
     </div>
+    <script>
+    (function () {
+      var el = document.getElementById("ferry-tile");
+      if (!el || !el.getAttribute("data-ferry")) return;
+      var d;
+      try { d = JSON.parse(el.getAttribute("data-ferry")); } catch (e) { return; }
+      var fig = el.querySelector(".ferry-fig"), sub = el.querySelector(".ferry-sub");
+      function shift(iso, n) { var x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+      function setFor(day) {
+        if (d.noService.indexOf(day) !== -1) return null;
+        var sun = new Date(day + "T12:00:00Z").getUTCDay() === 0 || d.sundayOn.indexOf(day) !== -1;
+        return sun ? d.sunday : d.weekday;
+      }
+      function tick() {
+        var time, day;
+        try {
+          var n = new Date();
+          time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
+          day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(n);
+        } catch (e) { return; }
+        if (!/^\d\d:\d\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
+        var today = setFor(day), tomorrow = setFor(shift(day, 1));
+        var left = (today || []).filter(function (t) { return t >= time; });
+        if (left.length) {
+          fig.classList.remove("compact");
+          fig.textContent = "Next " + left[0];
+          sub.textContent = left.length === 1 ? "From Largs \u00b7 timetable \u00b7 the last boat today"
+            : "From Largs \u00b7 timetable \u00b7 last boat " + today[today.length - 1];
+        } else {
+          fig.classList.add("compact");
+          fig.textContent = today ? "No more boats today" : "No ferry today";
+          sub.textContent = tomorrow ? "From Largs \u00b7 first tomorrow " + tomorrow[0] : "No ferry tomorrow";
+        }
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
+    </script>
 
     {% set ev = today.tides.events or [] %}
     {% set tidesOk = today.tides.ok and (ev | length) >= 3 %}
