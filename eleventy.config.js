@@ -469,6 +469,24 @@ module.exports = function (eleventyConfig) {
       .slice(0, 1);
   });
 
+  // plannedInForce(closures) -> the same list without any OVERNIGHT closure
+  // (planned.json, `nights`) whose last night has already ended, by the
+  // Largs clock at build time. `expires` is a calendar day, so on the
+  // morning after the last night the closure was still "current" and the
+  // Roadworks answer box said it was in force (seen 1 Dec 2026, six hours
+  // after the road reopened). The notice itself hides by script at the
+  // same moment; this is the build-time half.
+  eleventyConfig.addFilter("plannedInForce", (items) => {
+    const p = ukParts(new Date(), { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const now = `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+    return (items || []).filter((c) => {
+      if (!Array.isArray(c.nights) || !c.nights.length || !c.closeTo) return true;
+      const last = new Date([...c.nights].sort().pop() + "T12:00:00Z");
+      last.setUTCDate(last.getUTCDate() + 1);
+      return now < `${last.toISOString().slice(0, 10)} ${c.closeTo}`;
+    });
+  });
+
   // monthsBetween("2025-11-20", "2026-06-18") -> 6
   // Whole months between two ISO dates, used to decide whether an item's
   // last mention is far enough behind the newest minutes to warrant the

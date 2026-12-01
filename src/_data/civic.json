@@ -25,6 +25,15 @@
       "label": "Buses",
       "starts": "2026-11-08",
       "expires": "2026-11-27"
+    },
+    {
+      "id": "storm-boelo-grant-2026",
+      "text": "Flooded in Storm Boelo? The council is paying grants of £500 to households and £2,500 to businesses in Largs.",
+      "detail": "For homes and businesses that floodwater got into. North Ayrshire Council’s scheme; you apply on its website.",
+      "href": "/floods/#storm-boelo-grant",
+      "label": "Who can apply",
+      "starts": "2026-12-01",
+      "expires": "2027-01-31"
     }
   ]
 }

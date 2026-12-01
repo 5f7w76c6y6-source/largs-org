@@ -2143,3 +2143,6 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .notice-clamp .clamp-toggle:focus-visible ~ .clamp-more{outline:2px solid var(--teal);outline-offset:2px}
 .notice-clamp.is-whole{cursor:auto}
 .notice-clamp.is-whole .clamp-more{display:none}
+
+/* Roadworks answer: the main sentence runs the width of the box (1 Dec 2026). */
+.road-answer .road-answer-line{max-width:none}

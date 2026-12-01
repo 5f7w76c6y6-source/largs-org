@@ -21,7 +21,9 @@
 
    The Haylie Brae road is not a trunk road and Traffic Scotland does not
    cover it; the box says so and points to the camera and the A760 works. #}
-{% set raPlanned = planned.closures | currentNotices %}
+{# 1 Dec 2026: an overnight closure stops counting once its last night has
+   ended (plannedInForce), not at the end of its expiry day. #}
+{% set raPlanned = planned.closures | currentNotices | plannedInForce %}
 {% set raOk = today.trunk and today.trunk.ok %}
 {% set raItems = today.trunk.items if raOk else [] %}
 {% set raNorth = raItems | trunkStretch("north") %}
