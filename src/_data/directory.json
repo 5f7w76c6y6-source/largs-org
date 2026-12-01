@@ -795,9 +795,15 @@
         },
         {
           "name": "The Old Salt",
-          "kind": "Pub or bar",
+          "kind": "Bar",
+          "blurb": "Bar on Main Street, formerly Macauley’s, refurbished and under new management. Karaoke on Thursdays and live entertainment at weekends; the dates are on their Facebook page.",
+          "checked": "2026-12-01",
           "where": "85 Main Street, KA30 8AJ",
-          "note": "On the public food premises register. Details not yet checked by this site."
+          "logo": "/assets/img/logo-old-salt.png",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/profile.php?id=61588790964398"
+          }
         },
         {
           "name": "The Paddle Steamer",
