@@ -129,21 +129,32 @@ hideHeading: true
        Festive weeks assert no colour: ink bin, no labels. #}
     <div class="tile">
       <div class="label">Bins this week</div>
-      {% if bins.current.note %}
+      {# 2 Dec 2026: three states. A week in which a collection day moves
+         asserts no colour here ("Dates move"). A week with no brown at all
+         shows the one coloured bin. Otherwise the pair, with brown labelled
+         as half the town: the council's new calendars no longer carry the
+         letters 3A and 3B, so the tile no longer names them. #}
+      {% if bins.current.moved %}
       <img class="tile-hero" src="/assets/img/bins-ink.png"
            alt="Silhouette of a dustbin" width="560" height="420"
            loading="lazy" decoding="async">
       <div class="figure">Dates move</div>
       <div class="sub">Festive collections this week · <a href="/bins/">bin days →</a></div>
+      {% elif bins.current.brownNone %}
+      <img class="tile-hero bin-solo" src="/assets/img/bin-{{ bins.current.colour }}.png"
+           alt="A {{ bins.current.name | lower }} dustbin at the kerb: {{ bins.current.name | lower }} for every street this week, and no brown bins"
+           width="385" height="480" loading="lazy" decoding="async">
+      <div class="figure">{{ bins.current.name }}</div>
+      <div class="sub">No brown bins this week · <a href="/bins/">bin days →</a></div>
       {% else %}
       <img class="tile-hero" src="{{ ("/assets/img/bins-" + bins.current.colour + "-brown.png") | fx }}"
-           alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for {{ bins.current.brownCalendar }} streets only"
+           alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for half the town"
            width="720" height="420" loading="lazy" decoding="async">
       <div class="bin-labels" aria-hidden="true">
-        <span class="bin-label at-brown">{{ bins.current.brownCalendar }} only</span>
+        <span class="bin-label at-brown">half only</span>
       </div>
       <div class="figure">{{ bins.current.name }}</div>
-      <div class="sub">Not sure which calendar? · <a href="/bins/">bin days →</a></div>
+      <div class="sub">Is brown yours this week? · <a href="/bins/#brown-h">bin days →</a></div>
       {% endif %}
     </div>
 

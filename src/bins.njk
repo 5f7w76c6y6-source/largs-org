@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: Bin days
 # What a search result and the browser tab show (21 Nov 2026).
 pageTitle: "Largs bin collection days: which bin goes out this week?"
-description: "Which bin goes out this week in Largs: this week's colour, the brown bin weeks for calendars 3A and 3B, and the collections ahead, checked against North Ayrshire Council's calendars."
+description: "Which bin goes out this week in Largs: this week's colour, the brown bin weeks for each half of the town, and the collections ahead, checked against North Ayrshire Council's calendars."
 heading: Bin days
 headerArt: bins
 subtitle: Which colour goes out this week — the same answer for the whole town.
@@ -20,9 +20,8 @@ permalink: /bins/
 <section class="wrap council-page" aria-labelledby="thisweek-h">
   <h2 id="thisweek-h" class="visually-hidden">This week</h2>
 
-  {% if bins.current.note %}
-  <p class="sample-note">{{ bins.current.note }}</p>
-  {% else %}
+  {# From 2 Dec 2026 a week with a note keeps its colour: the note sits
+     under the panel. Brown is "half the town", not a calendar letter. #}
   <div class="bin-now">
     <img class="bin-pic bin-pic-lg" src="/assets/img/bin-{{ bins.current.name | lower }}.png"
          alt="" width="385" height="480" decoding="async">
@@ -30,11 +29,11 @@ permalink: /bins/
       <div class="bin-now-label">This week in Largs</div>
       <div class="bin-now-colour">{{ bins.current.name }} bin</div>
       <div class="bin-now-sub">{{ bins.current.holds }} · week beginning Monday {{ bins.current.startLong }}</div>
-      <div class="bin-now-brown">Brown bin this week for
-      {{ bins.current.brownCalendar }} streets — {{ bins.current.brownCalendarNext }}
-      streets have it next week.</div>
+      <div class="bin-now-brown">{% if bins.current.brownNone %}No brown bins this week.{% else %}Brown bin this week for half the town. <a href="#brown-h">Is it yours?</a>{% endif %}</div>
     </div>
   </div>
+  {% if bins.current.note %}
+  <p class="sample-note">{{ bins.current.note }}</p>
   {% endif %}
 
   <p class="note">Your collection day depends on your street — somewhere between
@@ -49,7 +48,7 @@ permalink: /bins/
            alt="" width="385" height="480" loading="lazy" decoding="async">
       <span class="bin-ahead-colour">{{ w.name }}</span>
       <span class="bin-ahead-when">week of {{ w.startShort }}</span>
-      <span class="bin-ahead-brown">brown: {{ w.brownCalendar }} streets</span>
+      {% if w.brownNone and not w.note %}<span class="bin-ahead-brown">no brown bins</span>{% endif %}
       {% if w.note %}<span class="bin-ahead-note">{{ w.note }}</span>{% endif %}
     </li>
     {% endfor %}
@@ -57,28 +56,60 @@ permalink: /bins/
 </section>
 
 <section class="wrap council-page" aria-labelledby="brown-h">
-  <h2 id="brown-h">The brown bin, and which calendar you are on</h2>
+  <h2 id="brown-h">The brown bin, and which half of town you are in</h2>
   <div class="rule" aria-hidden="true"></div>
 
-  <p class="page-intro">Largs is covered by two of the council's collection
-  calendars, <strong>3A</strong> and <strong>3B</strong>. For the grey, blue and
-  purple bins the two are identical — the same colour in the same week, every
-  week of the year. The only difference between them is the brown bin, which is
-  fortnightly and falls a week apart: when 3A puts brown out, 3B does not, and
-  the week after they swap.</p>
+  <p class="page-intro">The brown bin goes out every two weeks, and Largs is
+  split in two for it: when one half of the town has brown, the other half has
+  it the week after. The grey, blue and purple bins are the same for everyone.</p>
 
-  <p class="note">So there is one thing worth checking once. Look your address up
-  on the council's checker, see which week your brown bin falls in, and match it
-  against the panel above — that tells you whether you are 3A or 3B, and it stays
-  the same from then on. Brown often lands on a different day from your coloured
-  bin: a Monday street might have brown on the Wednesday, a Friday street on the
-  Tuesday.</p>
+  <p class="note">To see which half you are in, find your own brown bin dates
+  on the council’s calendar for your address and see which of these two lists
+  they are in. It stays the same from then on.</p>
 
-  <p class="note">Brown also stops entirely over the festive fortnight, in
-  different weeks for each calendar, while the coloured bins keep running. The
-  council announce those dates each December.</p>
+  <div class="brown-lists">
+    {% for l in bins.brownLists %}
+    <div class="brown-list{% if l.thisWeek %} is-now{% endif %}">
+      <h3>{% if l.last %}If your brown bin went out in the week of {{ l.last.startShort }}{% else %}One half of the town{% endif %}</h3>
+      <p>Your next brown weeks begin on:</p>
+      <ul>
+        {% for w in l.next %}<li>Monday {{ w.startShort }}{% if loop.first and l.thisWeek %} <strong>(this week)</strong>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="note">Brown often lands on a different day from your coloured bin:
+  a Monday street might have brown on the Wednesday. Your day is on the
+  council’s calendar for your address.</p>
+
+  {% if bins.festiveBrown %}<p class="note">{{ bins.festiveBrown }}</p>{% endif %}
 
   <a class="more" href="{{ bins.checkerUrl }}">Check your address on the council's checker →</a>
+</section>
+
+<section class="wrap council-page" aria-labelledby="phone-h">
+  <h2 id="phone-h">Put your bin days in your phone</h2>
+  <div class="rule" aria-hidden="true"></div>
+
+  {# 2 Dec 2026: the council's file for a Friday address in Largs was read
+     line by line before this was written. This site makes no calendar file
+     of its own: it does not know each street's day, and a file on a phone
+     cannot be corrected afterwards. #}
+  <p class="page-intro">The council makes a calendar file for every address.
+  On its bin collection days page, enter your postcode and download the
+  calendar for your phone. Opening the file adds your own collection days to
+  your phone’s calendar, brown bin included, with a reminder at 7pm the
+  evening before.</p>
+
+  <p class="note">The file runs to the end of November 2027 and already has
+  this winter’s festive changes in it. It is a copy made on the day you
+  download it, not a live link: if the council changes a date later, your
+  phone will not know. Its last entry is a reminder to download the next
+  year’s.</p>
+
+  <a class="more" href="https://www.north-ayrshire.gov.uk/bins-litter-and-recycling/bin-collection-days">Get your calendar from the council →</a>
 </section>
 
 <section class="wrap council-page" aria-labelledby="which-h">
@@ -113,13 +144,14 @@ permalink: /bins/
   <h2 id="how-h">How this page works</h2>
   <div class="rule" aria-hidden="true"></div>
 
-  <p class="note">The rotation was checked against eight addresses across Largs,
-  one on every collection weekday from Routenburn Road to Bowen Craig, and then
-  against a full year of the council's own printed calendars 3A and 3B. Their
-  coloured weeks are identical throughout — no week of the year carries two
-  coloured bins, and the sequence runs unbroken through the festive weeks, when
-  only the days move. This page counts the weeks forward from that verified
-  point. It is not a live feed from the council, so around Christmas and New
-  Year treat the council's own page as the answer. Last checked
+  <p class="note">The rotation was first checked against eight addresses across
+  Largs, one on every collection weekday, and against a full year of the
+  council’s calendars. It was checked again against the council’s new calendars
+  for December 2026 to November 2027, for addresses on Hill Street, Moorburn
+  Road and Routenburn Road: the coloured weeks are identical in all of them,
+  every week of the year, and the brown bin alternates between two halves of
+  the town. This page counts the weeks forward from that verified point. It is
+  not a live feed from the council, so if the two ever disagree, the council’s
+  calendar for your address is the answer. Last checked
   {{ bins.verified | dateLong }}.</p>
 </section>

@@ -55,15 +55,49 @@ const CONFIG = {
   brownAnchorWeek: "2026-08-10",
   brownCalendars: { 1: "3A", 2: "3B" },
 
-  // Date this cycle was last checked against the council's own checker.
-  verified: "2026-08-09",
+  // Date this cycle was last checked against the council's own calendars.
+  // 2 Dec 2026: the council's NEW calendars (December 2026 to November 2027)
+  // for 104 Hill Street (Fri), 52 Moorburn Road (Wed) and 11 and 5 Routenburn
+  // Road (Mon). All 52 weeks of each agree with the count below, colours and
+  // brown. The new calendars are headed with an address and no longer carry
+  // the names 3A and 3B, so the site no longer shows them: brown is "half
+  // the town" and the Bins page lists each half's weeks. Internally half 1
+  // is the old 3A (Hill Street, Routenburn) and half 2 the old 3B (Moorburn).
+  verified: "2026-12-02",
 
   // Weeks where the computed answer must not be shown. `weekStart` is a
   // Monday; `note` replaces the normal wording for that week.
   // Example:
   //   { weekStart: "2026-12-21", note: "Festive collections — dates move this
   //     week. Check the council's own page." }
-  overrides: [],
+  //
+  // FESTIVE 2026/27, from the footnotes printed on all four calendars:
+  // "Collections on 25 December move to 27 December. Collections on 1 January
+  // move to 3 January." and "Brown bin collections stop after 24 December and
+  // restart on 11 January." Both moved days are Fridays; the Monday and
+  // Wednesday calendars show their rounds on the usual days.
+  // A note no longer hides the colour (it is verified for these weeks); it is
+  // printed under it. Remember the page looks a week ahead at weekends, so on
+  // 26 and 27 December it is showing the week of the 28th: that note has to
+  // carry the Sunday 27th collection too.
+  overrides: [
+    { weekStart: "2026-12-21", note: "Festive week. Friday 25 December’s collection moves to Sunday 27 December; the council’s calendars show the other days as normal. Brown bins are collected up to Thursday 24 December and then stop until the week of 11 January." },
+    { weekStart: "2026-12-28", note: "Festive week. Friday 25 December’s collection is on Sunday 27 December, and Friday 1 January’s moves to Sunday 3 January; the council’s calendars show the other days as normal. No brown bins in the week of 28 December." },
+    { weekStart: "2027-01-04", note: "No brown bins in the week of 4 January. They start again in the week of Monday 11 January, and a real Christmas tree can go out with the brown bin then." },
+  ],
+
+  // Weeks (Mondays) with no brown collection anywhere in the town.
+  noBrownWeeks: ["2026-12-28", "2027-01-04"],
+
+  // Weeks in which a collection DAY moves. The front-page tile shows no
+  // colour for these and says "Dates move"; the Bins page has the detail.
+  movedWeeks: ["2026-12-21", "2026-12-28"],
+
+  // A paragraph for the brown section, shown until `until` and then dropped.
+  festiveBrown: {
+    until: "2027-01-31",
+    text: "This winter the brown bin stops after Thursday 24 December 2026 and starts again on Monday 11 January 2027. A real Christmas tree can go out with the brown bin in the second half of January: the council’s calendar marks the week for your street.",
+  },
 
   checkerUrl: "https://www.maps.north-ayrshire.gov.uk/Sites/BinCollections/",
   councilUrl: "https://www.north-ayrshire.gov.uk/bins-litter-and-recycling/bin-collection-days",
@@ -182,11 +216,38 @@ module.exports = function () {
       brownCalendar: CONFIG.brownCalendars[brownOffset === 0 ? 1 : 2],
       brownCalendarNext: CONFIG.brownCalendars[brownOffset === 0 ? 2 : 1],
       note: overrides.get(ymd(monday)) || "",
+      brownNone: CONFIG.noBrownWeeks.includes(ymd(monday)),
+      moved: CONFIG.movedWeeks.includes(ymd(monday)),
     };
   };
 
-  const thisMonday = currentBinWeek(londonToday());
+  // BINS_TODAY=YYYY-MM-DD previews another day (a festive week, say) without
+  // waiting for it. Anything else in that variable is ignored.
+  const pretend = /^\d{4}-\d\d-\d\d$/.test(process.env.BINS_TODAY || "") ? process.env.BINS_TODAY : null;
+  const todayYmd = pretend || londonToday();
+  const thisMonday = currentBinWeek(todayYmd);
   const weeks = [0, 1, 2, 3].map((n) => weekFor(addDays(thisMonday, n * 7)));
+
+  // The brown bin without the letters: for each half of the town, the last
+  // week it went out and the next four. A resident finds their own brown
+  // dates in one list or the other, once.
+  const brownWeek = (half, monday) => {
+    const w = weekFor(monday);
+    return w.brownHalf === half && !w.brownNone;
+  };
+  const brownLists = [1, 2].map((half) => {
+    const next = [];
+    for (let n = 0; next.length < 4 && n < 16; n += 1) {
+      const m = addDays(thisMonday, n * 7);
+      if (brownWeek(half, m)) next.push({ weekStart: ymd(m), startShort: shortDate(m) });
+    }
+    let last = null;
+    for (let n = 1; !last && n < 16; n += 1) {
+      const m = addDays(thisMonday, -n * 7);
+      if (brownWeek(half, m)) last = { weekStart: ymd(m), startShort: shortDate(m) };
+    }
+    return { half, thisWeek: brownWeek(half, thisMonday), last, next };
+  });
 
   return {
     verified: CONFIG.verified,
@@ -198,5 +259,8 @@ module.exports = function () {
     brownCalendars: CONFIG.brownCalendars,
     current: weeks[0],
     ahead: weeks.slice(1),
+    brownLists,
+    festiveBrown: todayYmd <= CONFIG.festiveBrown.until ? CONFIG.festiveBrown.text : "",
+    pretend,
   };
 };

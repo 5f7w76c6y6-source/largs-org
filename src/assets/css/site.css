@@ -2212,3 +2212,17 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .tile .train-links a:first-child{font-weight:700}
 .tile .train-fig.is-off{color:var(--red)}
 .tile .train-badge[hidden]{display:none}
+
+/* ==== BROWN BIN LISTS (2 Dec 2026) ===================================
+   The Bins page names no calendar letters now: two lists of brown weeks,
+   one for each half of the town. The half that has brown this week is
+   outlined. .bin-solo is the front-page tile in a week with no brown. */
+.brown-lists{display:grid;grid-template-columns:1fr;gap:12px;max-width:70ch;margin:12px 0 14px}
+@media (min-width:620px){.brown-lists{grid-template-columns:1fr 1fr}}
+.brown-list{background:var(--card);border:1px solid var(--sand);border-radius:10px;padding:14px 16px 12px}
+.brown-list.is-now{border-color:#7A4A21}
+.brown-list h3{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:1rem;line-height:1.3;color:var(--slate);margin:0 0 6px}
+.brown-list p{font-size:.93rem;color:var(--muted);margin:0 0 4px}
+.brown-list ul{list-style:none;margin:0;padding:0}
+.brown-list li{padding:3px 0;font-size:.98rem}
+.tile .tile-hero.bin-solo{width:auto;height:118px}
