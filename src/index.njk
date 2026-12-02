@@ -274,45 +274,48 @@ hideHeading: true
       <div class="figure compact ferry-fig">{{ ferry.figure }}</div>
       <div class="sub ferry-sub">Largs to Cumbrae Slip · {{ ferry.detail }}</div>
       <div class="sub ferry-links"><a href="/ferry/">all times and fares →</a><a href="{{ site.links.calmacStatus }}">CalMac live status →</a></div>
-    </div>
-    <script>
-    (function () {
-      var el = document.getElementById("ferry-tile");
-      if (!el || !el.getAttribute("data-ferry")) return;
-      var d;
-      try { d = JSON.parse(el.getAttribute("data-ferry")); } catch (e) { return; }
-      var fig = el.querySelector(".ferry-fig"), sub = el.querySelector(".ferry-sub");
-      function shift(iso, n) { var x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
-      function setFor(day) {
-        if (d.noService.indexOf(day) !== -1) return null;
-        var sun = new Date(day + "T12:00:00Z").getUTCDay() === 0 || d.sundayOn.indexOf(day) !== -1;
-        return sun ? d.sunday : d.weekday;
-      }
-      function tick() {
-        var time, day;
-        try {
-          var n = new Date();
-          time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
-          day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(n);
-        } catch (e) { return; }
-        if (!/^\d\d:\d\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
-        var today = setFor(day), tomorrow = setFor(shift(day, 1));
-        var left = (today || []).filter(function (t) { return t >= time; });
-        if (left.length) {
-          fig.classList.remove("compact");
-          fig.textContent = "Next " + left[0];
-          sub.textContent = left.length === 1 ? "From Largs \u00b7 timetable \u00b7 the last boat today"
-            : "From Largs \u00b7 timetable \u00b7 last boat " + today[today.length - 1];
-        } else {
-          fig.classList.add("compact");
-          fig.textContent = today ? "No more boats today" : "No ferry today";
-          sub.textContent = tomorrow ? "From Largs \u00b7 first tomorrow " + tomorrow[0] : "No ferry tomorrow";
+      {# The script sits inside the tile so that it does not count as a tile
+         in the grid (2 Dec 2026: as a sibling it made five children, and the
+         "odd last tile runs full width" rule stretched Games on a phone). #}
+      <script>
+      (function () {
+        var el = document.getElementById("ferry-tile");
+        if (!el || !el.getAttribute("data-ferry")) return;
+        var d;
+        try { d = JSON.parse(el.getAttribute("data-ferry")); } catch (e) { return; }
+        var fig = el.querySelector(".ferry-fig"), sub = el.querySelector(".ferry-sub");
+        function shift(iso, n) { var x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+        function setFor(day) {
+          if (d.noService.indexOf(day) !== -1) return null;
+          var sun = new Date(day + "T12:00:00Z").getUTCDay() === 0 || d.sundayOn.indexOf(day) !== -1;
+          return sun ? d.sunday : d.weekday;
         }
-      }
-      tick();
-      setInterval(tick, 30000);
-    })();
-    </script>
+        function tick() {
+          var time, day;
+          try {
+            var n = new Date();
+            time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
+            day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(n);
+          } catch (e) { return; }
+          if (!/^\d\d:\d\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
+          var today = setFor(day), tomorrow = setFor(shift(day, 1));
+          var left = (today || []).filter(function (t) { return t >= time; });
+          if (left.length) {
+            fig.classList.remove("compact");
+            fig.textContent = "Next " + left[0];
+            sub.textContent = left.length === 1 ? "From Largs \u00b7 timetable \u00b7 the last boat today"
+              : "From Largs \u00b7 timetable \u00b7 last boat " + today[today.length - 1];
+          } else {
+            fig.classList.add("compact");
+            fig.textContent = today ? "No more boats today" : "No ferry today";
+            sub.textContent = tomorrow ? "From Largs \u00b7 first tomorrow " + tomorrow[0] : "No ferry tomorrow";
+          }
+        }
+        tick();
+        setInterval(tick, 30000);
+      })();
+      </script>
+    </div>
 
     {% set ev = today.tides.events or [] %}
     {% set tidesOk = today.tides.ok and (ev | length) >= 3 %}
