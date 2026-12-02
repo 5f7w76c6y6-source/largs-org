@@ -1,0 +1,108 @@
+---
+layout: layouts/base.njk
+permalink: /trains/
+pageTitle: "Trains from Largs: live departures to Glasgow Central"
+heading: Trains from Largs
+subtitle: The next trains from Largs station, read from National Rail as you look. Whether each is on time, the platform, and when it reaches Glasgow.
+headerArt: /assets/img/train-2.png
+---
+{# THE TRAINS PAGE (2 Dec 2026). National Rail's live departure board for
+   Largs, through the Rail Data Marketplace (licence and findings:
+   claude/rail-data-marketplace-findings-2-december.md in the project).
+
+   NOTHING HERE IS BAKED AT BUILD TIME. A board fifteen minutes old could
+   show a cancelled train as on time, so the reader's browser asks
+   /api/trains (functions/api/trains.js, which holds the key and caches the
+   answer for a minute) when the page opens and every minute after. With
+   JavaScript off, or the feed down, the page says only what it can stand
+   behind -- "usually hourly" -- and links to National Rail.
+
+   The ferry sailings that National Rail's board also lists are left out
+   on purpose; see the function's header. Red is for a cancelled train
+   only. The credit to National Rail is a condition of the licence. #}
+<section class="board wrap" aria-labelledby="page-title">
+  <div class="tr" id="tr" data-api="/api/trains">
+    <div class="jt-head">
+      <h2 id="tr-h">Next trains</h2>
+      <span class="jt-stamp" id="tr-stamp">National Rail live board</span>
+    </div>
+    <div id="tr-msgs"></div>
+    <ol class="tr-list" id="tr-list">
+      <li class="tr-none">Trains usually leave Largs for Glasgow Central once an hour. The live board has not loaded here: <a href="{{ site.links.rail }}">National Rail →</a></li>
+    </ol>
+    <div id="tr-buses"></div>
+    <p class="fy-warn">This is National Rail’s live board for Largs station, covering the next two hours. It is read when you open the page and again every minute. The screens at the station are the authority. For later trains, other stations and tickets: <a href="{{ site.links.rail }}">National Rail →</a></p>
+  </div>
+
+  <h2 class="dk-h">Going further</h2>
+  <p class="page-intro">Over to Millport? <a href="/ferry/">Cumbrae ferry times and fares →</a><br>Around town or along the coast? <a href="/buses/">Buses from every stop in Largs →</a></p>
+
+  <p class="fy-src">Train times from National Rail, supplied through the Rail Data Marketplace. They can be wrong, or slow to change when things go wrong on the line.</p>
+
+  <script>
+  (function () {
+    var el = document.getElementById("tr");
+    if (!el || !window.fetch) return;
+    var list = document.getElementById("tr-list"), stamp = document.getElementById("tr-stamp"),
+        msgs = document.getElementById("tr-msgs"), buses = document.getElementById("tr-buses");
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function clock(iso) {
+      try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); } catch (e) { return ""; }
+    }
+    function status(s) {
+      if (s.cancelled) return ["is-off", "Cancelled"];
+      if (s.expected === "On time") return ["", "On time"];
+      if (/^\d\d:\d\d$/.test(s.expected || "")) return ["is-late", "Expected " + s.expected];
+      return ["is-late", s.expected || "No report"];
+    }
+    function row(s) {
+      var st = status(s), bits = ["to " + esc(s.to)];
+      if (s.platform) bits.push("platform " + esc(s.platform));
+      if (s.coaches) bits.push(esc(s.coaches) + " coaches");
+      var h = '<li class="tr-row ' + st[0] + '"><div class="tr-time">' + esc(s.time) + '</div><div class="tr-main">' +
+              '<div class="tr-status">' + esc(st[1]) + '</div><div class="tr-to">' + bits.join(" · ") + '</div>';
+      if (s.reason) h += '<div class="tr-why">' + esc(s.reason) + '</div>';
+      if (s.arrive && !s.cancelled) h += '<div class="tr-arr">Arrives ' + esc(s.to) + " " + esc(s.arrive.time) +
+              (/^\d\d:\d\d$/.test(s.arrive.expected || "") ? ", expected " + esc(s.arrive.expected) : "") + '</div>';
+      if (s.calls && s.calls.length) {
+        h += '<details class="tr-calls"><summary>All ' + s.calls.length + ' stops</summary><ol>';
+        for (var i = 0; i < s.calls.length; i++) {
+          var c = s.calls[i];
+          h += '<li><span>' + esc(c.time) + '</span> ' + esc(c.name) + (c.cancelled ? ' <em>cancelled</em>' : c.expected && c.expected !== "On time" ? ' <em>' + esc(/^\d\d:\d\d$/.test(c.expected) ? "expected " + c.expected : c.expected.toLowerCase()) + '</em>' : '') + '</li>';
+        }
+        h += '</ol></details>';
+      }
+      return h + '</div></li>';
+    }
+    function draw(d) {
+      if (!d || !d.ok) return;
+      var open = {}, det = list.querySelectorAll("details[open]");
+      for (var k = 0; k < det.length; k++) open[det[k].parentNode.parentNode.querySelector(".tr-time").textContent] = 1;
+      var h = "";
+      for (var i = 0; i < d.trains.length; i++) h += row(d.trains[i]);
+      list.innerHTML = h || '<li class="tr-none">No train is due to leave Largs in the next two hours.</li>';
+      var rows = list.querySelectorAll(".tr-row");
+      for (var j = 0; j < rows.length; j++) if (open[rows[j].querySelector(".tr-time").textContent]) { var x = rows[j].querySelector("details"); if (x) x.open = true; }
+      var m = "";
+      for (var a = 0; a < (d.messages || []).length; a++) m += '<p class="tr-msg">' + esc(d.messages[a]) + '</p>';
+      msgs.innerHTML = m;
+      var b = "";
+      if (d.buses && d.buses.length) {
+        b = '<h3 class="tr-sub">Replacement buses</h3><ol class="tr-list">';
+        for (var q = 0; q < d.buses.length; q++) b += row(d.buses[q]);
+        b += '</ol>';
+      }
+      buses.innerHTML = b;
+      stamp.textContent = "National Rail live board · read " + clock(d.generatedAt);
+    }
+    var shown = false;
+    function failed() { if (shown && stamp.textContent.indexOf("could not refresh") === -1) stamp.textContent += " \u00b7 could not refresh"; }
+    function load() {
+      fetch(el.getAttribute("data-api"), { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok) { draw(d); shown = true; } else failed(); }).catch(failed);
+    }
+    load();
+    setInterval(function () { if (!document.hidden) load(); }, 60000);
+  })();
+  </script>
+</section>

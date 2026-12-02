@@ -182,30 +182,41 @@ hideHeading: true
       <div class="sub">Glasgow, Greenock, Paisley and every stop in town · <a href="/buses/">next buses →</a></div>
     </div>
 
-    <div class="tile">
-      <div class="label">Trains to Glasgow</div>
+    {# LIVE FROM 2 Dec 2026. The tile is built saying "Usually hourly" (the
+       figure it could always stand behind; see the notes of 30 Aug 2026 in
+       the history of this file) and the reader's browser then asks
+       /api/trains for National Rail's board and shows the next train. The
+       "live" badge appears only once a board has arrived. The script sits
+       inside the tile so that it does not count as a tile in the grid. #}
+    <div class="tile" id="train-tile" data-api="/api/trains">
+      <div class="label">Trains <span class="badge live train-badge" hidden>live</span></div>
       <img class="tile-hero" src="{{ "/assets/img/train-2.png" | fx }}"
            alt="Silhouette of a steam express locomotive" width="720" height="420"
            loading="lazy" decoding="async">
-      {# CORRECTED 30 Aug 2026, reported by a resident within a day of the site
-         going up. It previously claimed two an hour, which is the
-         GLASGOW-ARDROSSAN CORRIDOR figure — two trains an hour run down the
-         coast and only one carries on to Largs. ScotRail's own timetable gives
-         one train per hour between Glasgow and Largs at core daytime and at
-         both peaks; their route page gives up to 18 a day between 06:35 and
-         22:53, which is hourly and slightly over.
-
-         A qualifier about evenings being thinner was drafted and dropped: the
-         only support was a 2024 newspaper summary, and 18 trains across 16
-         hours argues against it. The tile states the frequency it can stand
-         behind; anyone needing an actual time follows the live departures
-         link, which is authoritative in a way this line can never be.
-
-         This tile and the Cumbrae ferry are the only two on the board carrying
-         a hand-typed claim with no badge and no source. One of the two was
-         wrong. Treat the other as unverified until checked against CalMac. #}
-      <div class="figure compact">Usually hourly</div>
-      <div class="sub">Largs to Glasgow Central · <a href="{{ site.links.rail }}">live departures →</a></div>
+      <div class="figure compact train-fig">Usually hourly</div>
+      <div class="sub train-sub">Largs to Glasgow Central</div>
+      <div class="sub train-links"><a href="/trains/">all departures →</a><a href="{{ site.links.rail }}">National Rail →</a></div>
+      <script>
+    (function () {
+      var el = document.getElementById("train-tile");
+      if (!el || !window.fetch) return;
+      var fig = el.querySelector(".train-fig"), sub = el.querySelector(".train-sub"), badge = el.querySelector(".train-badge");
+      function draw(d) {
+        if (!d || !d.ok || !d.trains) return;
+        var t = d.trains[0], next = d.trains[1];
+        badge.hidden = false;
+        if (!t) { fig.textContent = "None for 2 hours"; fig.className = "figure compact train-fig"; sub.textContent = "Largs to Glasgow Central"; return; }
+        fig.textContent = "Next " + t.time;
+        fig.className = "figure train-fig" + (t.cancelled ? " is-off" : "");
+        var s = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 " + (t.cancelled ? "cancelled" : t.expected === "On time" ? "on time" : /^\d\d:\d\d$/.test(t.expected || "") ? "expected " + t.expected : (t.expected || "no report").toLowerCase());
+        if (next) s += " \u00b7 then " + next.time + (next.cancelled ? " cancelled" : "");
+        sub.textContent = s;
+      }
+      function load() { fetch(el.getAttribute("data-api"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(draw).catch(function () {}); }
+      load();
+      setInterval(function () { if (!document.hidden) load(); }, 60000);
+    })();
+    </script>
     </div>
 
     {# Fuel. A door, not a gauge.

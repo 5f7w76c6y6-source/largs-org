@@ -2182,3 +2182,33 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    .tile-group's, and where the two groups stack they take the tile gap. */
 .tile-group.visually-hidden{margin:-1px}
 @media (max-width:899px){.board-group + .board-group{margin-top:12px}}
+
+/* ==== TRAINS (2 Dec 2026) ======================================
+   /trains/ and the front-page tile. Red is kept for a cancelled train,
+   which is an alert; a late one takes the amber dot the site uses for
+   "slow" elsewhere. */
+.tr-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tr-row{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start;background:var(--card);border:1px solid var(--sand);border-radius:10px;padding:14px 16px 12px}
+.tr-time{font-family:"Marcellus",serif;font-size:2.1rem;line-height:1;color:var(--ink);white-space:nowrap}
+.tr-main{min-width:0}
+.tr-status{font-weight:700;font-size:1.05rem;color:var(--teal)}
+.tr-row.is-late .tr-status{color:var(--ink)}
+.tr-row.is-late .tr-status::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--warn);margin-right:.45em}
+.tr-row.is-off .tr-status{color:var(--red)}
+.tr-row.is-off .tr-time{color:var(--muted);text-decoration:line-through}
+.tr-to,.tr-arr{font-size:.95rem;color:var(--muted)}
+.tr-why{font-size:.95rem;color:var(--ink);margin-top:2px}
+.tr-calls{margin-top:6px}
+.tr-calls summary{cursor:pointer;color:var(--teal);font-size:.9rem}
+.tr-calls ol{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:24px;max-width:520px}
+.tr-calls li{font-size:.9rem;padding:2px 0;break-inside:avoid}
+.tr-calls li span{font-family:"Spline Sans Mono",monospace;font-size:.82rem;margin-right:.5em}
+.tr-calls li em{font-style:normal;color:var(--muted)}
+@media (max-width:480px){.tr-calls ol{columns:1}.tr-time{font-size:1.8rem}}
+.tr-none{background:var(--card);border:1px solid var(--sand);border-radius:10px;padding:14px 16px}
+.tr-msg{background:var(--sky-tint);border-radius:8px;padding:10px 14px;margin:0 0 10px;max-width:none}
+.tr-sub{font-family:"Spline Sans Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:18px 0 10px}
+.tile .train-links a{display:block;margin-top:3px}
+.tile .train-links a:first-child{font-weight:700}
+.tile .train-fig.is-off{color:var(--red)}
+.tile .train-badge[hidden]{display:none}
