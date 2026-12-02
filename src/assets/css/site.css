@@ -2174,3 +2174,11 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    one the way onward and so a little bolder. */
 .tile .ferry-links a{display:block;margin-top:3px}
 .tile .ferry-links a:first-child{font-weight:700}
+
+/* ==== TILE GROUP LABELS (2 Dec 2026) =================================
+   "Getting about" and "The water, the sky and a puzzle" are no longer
+   shown (they carry .visually-hidden in index.njk and remain as headings
+   for screen readers). .visually-hidden's own margin must win over
+   .tile-group's, and where the two groups stack they take the tile gap. */
+.tile-group.visually-hidden{margin:-1px}
+@media (max-width:899px){.board-group + .board-group{margin-top:12px}}
