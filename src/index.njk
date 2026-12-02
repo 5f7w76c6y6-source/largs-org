@@ -150,11 +150,9 @@ hideHeading: true
       <img class="tile-hero" src="{{ ("/assets/img/bins-" + bins.current.colour + "-brown.png") | fx }}"
            alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for half the town"
            width="720" height="420" loading="lazy" decoding="async">
-      <div class="bin-labels" aria-hidden="true">
-        <span class="bin-label at-brown">half only</span>
-      </div>
+      {# No label under the brown bin: "half only" read as "half fill it". #}
       <div class="figure">{{ bins.current.name }}</div>
-      <div class="sub">Is brown yours this week? · <a href="/bins/#brown-h">bin days →</a></div>
+      <div class="sub">Brown too, for half the town · <a href="/bins/#brown-h">is it yours? →</a></div>
       {% endif %}
     </div>
 
