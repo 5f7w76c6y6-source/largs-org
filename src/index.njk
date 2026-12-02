@@ -195,7 +195,7 @@ hideHeading: true
            loading="lazy" decoding="async">
       <div class="figure compact train-fig">Usually hourly</div>
       <div class="sub train-sub">Largs to Glasgow Central</div>
-      <div class="sub train-links"><a href="/trains/">all departures →</a><a href="{{ site.links.rail }}">National Rail →</a></div>
+      <div class="sub train-links"><a href="/trains/">next departures →</a><a href="{{ site.links.rail }}">National Rail →</a></div>
       <script>
     (function () {
       var el = document.getElementById("train-tile");
@@ -205,7 +205,7 @@ hideHeading: true
         if (!d || !d.ok || !d.trains) return;
         var t = d.trains[0], next = d.trains[1];
         badge.hidden = false;
-        if (!t) { fig.textContent = "None for 2 hours"; fig.className = "figure compact train-fig"; sub.textContent = "Largs to Glasgow Central"; return; }
+        if (!t) { fig.textContent = "None for " + (d.hours === 4 ? 4 : 2) + " hours"; fig.className = "figure compact train-fig"; sub.textContent = "Largs to Glasgow Central"; return; }
         fig.textContent = "Next " + t.time;
         fig.className = "figure train-fig" + (t.cancelled ? " is-off" : "");
         var s = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 " + (t.cancelled ? "cancelled" : t.expected === "On time" ? "on time" : /^\d\d:\d\d$/.test(t.expected || "") ? "expected " + t.expected : (t.expected || "no report").toLowerCase());

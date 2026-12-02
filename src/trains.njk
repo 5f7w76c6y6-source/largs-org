@@ -31,7 +31,7 @@ headerArt: /assets/img/train-2.png
       <li class="tr-none">Trains usually leave Largs for Glasgow Central once an hour. The live board has not loaded here: <a href="{{ site.links.rail }}">National Rail →</a></li>
     </ol>
     <div id="tr-buses"></div>
-    <p class="fy-warn">This is National Rail’s live board for Largs station, covering the next two hours. It is read when you open the page and again every minute. The screens at the station are the authority. For later trains, other stations and tickets: <a href="{{ site.links.rail }}">National Rail →</a></p>
+    <p class="fy-warn">This is National Rail’s live board for Largs station, covering about the next four hours, which is as far ahead as it shows. It is read when you open the page and again every minute. The screens at the station are the authority. For later trains, other stations and tickets: <a href="{{ site.links.rail }}">National Rail →</a></p>
   </div>
 
   <h2 class="dk-h">Going further</h2>
@@ -80,7 +80,7 @@ headerArt: /assets/img/train-2.png
       for (var k = 0; k < det.length; k++) open[det[k].parentNode.parentNode.querySelector(".tr-time").textContent] = 1;
       var h = "";
       for (var i = 0; i < d.trains.length; i++) h += row(d.trains[i]);
-      list.innerHTML = h || '<li class="tr-none">No train is due to leave Largs in the next two hours.</li>';
+      list.innerHTML = h || '<li class="tr-none">No train is due to leave Largs in the next ' + (d.hours === 4 ? "four" : "two") + ' hours.</li>';
       var rows = list.querySelectorAll(".tr-row");
       for (var j = 0; j < rows.length; j++) if (open[rows[j].querySelector(".tr-time").textContent]) { var x = rows[j].querySelector("details"); if (x) x.open = true; }
       var m = "";

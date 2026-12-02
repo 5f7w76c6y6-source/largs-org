@@ -18,17 +18,30 @@
  *   ("On time", a time, "Delayed", "Cancelled"), platform, coaches, the
  *   stated reason, calling points, and the station's messages.
  *
- *   NOT the ferry. The board also lists the Cumbrae ferry (it is in the
- *   rail system for rail-and-sail tickets) and marks every sailing "On
- *   time". Nothing says that reflects the boat, so it is left out: the
- *   Ferry page shows CalMac's timetable and links to CalMac's own status.
+ *   NOT the ferry, as far as the pages go. The board also lists the
+ *   Cumbrae ferry (it is in the rail system for rail-and-sail tickets) and
+ *   marks every sailing "On time". Nothing says that reflects the boat, so
+ *   no page shows it: the Ferry page has CalMac's timetable and a link to
+ *   CalMac's own status.
+ *
+ *   `ferryWatch` IS A TEST, NOT A FEATURE (2 Dec 2026). It carries those
+ *   ferry entries so that, on a day CalMac report the Largs route
+ *   disrupted, someone can open /api/trains and see whether National Rail
+ *   changed anything. If it never does, delete the field. Nothing on the
+ *   site may read it until that question is answered.
  *
  * Licence: Rail Delivery Group data sharing agreement for "Live Departure
  * Board", Rail Data Marketplace, subscribed 2 Dec 2026. Free, no fair
  * usage limit, may be distributed; credit National Rail wherever shown.
  */
 
-const URL_ = "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/LAR?numRows=9&timeWindow=119";
+/* FOUR HOURS, IN TWO REQUESTS (2 Dec 2026). The board looks at most 119
+ * minutes ahead per request and can be offset by at most 119 more, so two
+ * requests cover just under four hours and that is as far as this feed
+ * can ever see. If the second fails, the first still stands and the
+ * answer says it covers two hours. */
+const BASE = "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/LAR?numRows=9&timeWindow=119";
+const URLS = [BASE, BASE + "&timeOffset=119"];
 const EDGE_TTL = 60;
 const ERROR_TTL = 30;
 
@@ -57,7 +70,40 @@ function service(s) {
     reason: str(s.cancelReason) || str(s.delayReason),
     arrive: last ? { time: last.time, expected: last.expected } : null,
     calls: cancelled ? [] : calls,
+    id: str(s.serviceID),
   };
+}
+
+async function board(url, key) {
+  const res = await fetch(url, {
+    headers: {
+      "x-apikey": key,
+      "User-Agent": "largs.scot board (+https://largs.scot; hello@largs.scot)",
+      Accept: "application/json",
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status + " from the Rail Data Marketplace");
+  const d = await res.json();
+  if (!d || d.crs !== "LAR" || !str(d.generatedAt)) throw new Error("the reply is not a board for Largs");
+  return d;
+}
+
+// The two boards overlap by a minute or so; a service in both is kept once.
+function merge(boards, field) {
+  const seen = new Set(), out = [];
+  for (const b of boards) {
+    for (const raw of Array.isArray(b[field]) ? b[field] : []) {
+      const s = service(raw);
+      if (!s.time || !s.to) continue;
+      const k = s.id || s.time + "|" + s.to;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      delete s.id;
+      out.push(s);
+    }
+  }
+  return out;
 }
 
 // Station messages arrive as small pieces of HTML. Tags out, the few
@@ -84,27 +130,21 @@ export async function onRequestGet({ request, env }) {
   let out;
   try {
     if (!env.RDM_LDB_KEY) throw new Error("no RDM_LDB_KEY secret on the Pages project");
-    const res = await fetch(URL_, {
-      headers: {
-        "x-apikey": env.RDM_LDB_KEY,
-        "User-Agent": "largs.scot board (+https://largs.scot; hello@largs.scot)",
-        Accept: "application/json",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error("HTTP " + res.status + " from the Rail Data Marketplace");
-    const d = await res.json();
-    if (!d || d.crs !== "LAR" || !str(d.generatedAt)) throw new Error("the reply is not a board for Largs");
-    const list = (v) => (Array.isArray(v) ? v : []).map(service).filter((s) => s.time && s.to);
+    const got = await Promise.allSettled(URLS.map((u) => board(u, env.RDM_LDB_KEY)));
+    if (got[0].status !== "fulfilled") throw got[0].reason;
+    const boards = got.filter((g) => g.status === "fulfilled").map((g) => g.value);
+    const d = boards[0];
     out = {
       ok: true,
       generatedAt: d.generatedAt,
-      trains: list(d.trainServices),
-      buses: list(d.busServices),
+      hours: boards.length === 2 ? 4 : 2,
+      trains: merge(boards, "trainServices"),
+      buses: merge(boards, "busServices"),
       messages: (Array.isArray(d.nrccMessages) ? d.nrccMessages : []).map(message).filter(Boolean),
+      ferryWatch: merge(boards, "ferryServices").map((f) => ({ time: f.time, expected: f.expected, cancelled: f.cancelled, reason: f.reason })),
     };
   } catch (e) {
-    out = { ok: false, generatedAt: null, trains: [], buses: [], messages: [],
+    out = { ok: false, generatedAt: null, hours: 0, trains: [], buses: [], messages: [], ferryWatch: [],
             lastError: { message: String((e && e.message) || e) } };
   }
 
