@@ -1064,6 +1064,19 @@
             "label": "Their Facebook page",
             "url": "https://www.facebook.com/profile.php?id=61592864724675"
           }
+        },
+        {
+          "name": "Largs Thai Massage & Wellness",
+          "blurb": "Traditional Thai massage on Nelson Street, with aromatherapy, deep tissue, sports, hot stone and Thai foot massage among the other treatments. Open Monday to Saturday 9.30am–6.30pm and Sunday 10am–7pm; book online, by phone or by WhatsApp, and gift vouchers are available.",
+          "checked": "2026-12-03",
+          "where": "43 Nelson Street, KA30 9AA",
+          "phone": "07983 730089",
+          "url": "https://book.heygoldie.com/LargsThaiMassage",
+          "logo": "/assets/img/logo-largs-thai-massage.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/LargsThaiMassage/"
+          }
         }
       ]
     },
