@@ -1073,10 +1073,16 @@
           "phone": "07983 730089",
           "url": "https://book.heygoldie.com/LargsThaiMassage",
           "logo": "/assets/img/logo-largs-thai-massage.jpg",
-          "social": {
-            "label": "Their Facebook page",
-            "url": "https://www.facebook.com/LargsThaiMassage/"
-          }
+          "social": [
+            {
+              "label": "Their Facebook page",
+              "url": "https://www.facebook.com/LargsThaiMassage/"
+            },
+            {
+              "label": "Book online",
+              "url": "https://book.heygoldie.com/LargsThaiMassage"
+            }
+          ]
         }
       ]
     },
