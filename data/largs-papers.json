@@ -1,8 +1,24 @@
 {
- "collected": "2026-12-03T05:09:27+00:00",
+ "collected": "2026-12-04T05:09:30+00:00",
  "lookbackDays": 60,
  "method": "whole-word, case-insensitive \"largs\" in the text of the agenda pack; the same number the council's search reports",
  "records": [
+  {
+   "key": "2026-12-10|Integration Joint Board|4011|Agenda Document Pack - Integration Joint Board - 10/12/2026",
+   "committee": "Integration Joint Board",
+   "date": "2026-12-10",
+   "meetingId": "4011",
+   "meetingUrl": "https://north-ayrshire.cmis.uk.com/north-ayrshire/CommitteesMeetings/MeetingsCalendar/tabid/70/ctl/ViewMeetingPublic/mid/397/Meeting/4011/Committee/141/Default.aspx",
+   "title": "Agenda Document Pack - Integration Joint Board - 10/12/2026",
+   "url": "https://north-ayrshire.cmis.uk.com/north-ayrshire/Document.ashx?czJKcaeAi5tUFL1DTL2UE4zNRBcoShgo=P%2fyszqQZaWO%2bU9daNI0ueGcpcdz17WqQs%2bQG9vc2a08uv%2fsA%2bSvm%2bQ%3d%3d&rUzwRPf%2bZ3zd4E7Ikn8Lyw%3d%3d=pwRE6AGJFLDNlh225F5QMaQWCtPHwdhUfCZ%2fLUQzgA2uL5jNRG4jdQ%3d%3d&mCTIbCubSFfXsDGW9IXnlg%3d%3d=hFflUdN3100%3d&kCx1AnS9%2fpWZQ40DXFvdEw%3d%3d=hFflUdN3100%3d&uJovDxwdjMPoYv%2bAJvYtyA%3d%3d=ctNJFf55vVA%3d&FgPlIEJYlotS%2bYGoBi5olA%3d%3d=NHdURQburHA%3d&d9Qjj0ag1Pd993jsyOJqFvmyB7X0CSQK=ctNJFf55vVA%3d&WGewmoAfeNR9xqBux0r1Q8Za60lavYmz=ctNJFf55vVA%3d&WGewmoAfeNQ16B2MHuCpMRKZMwaG1PaO=ctNJFf55vVA%3d",
+   "pack": true,
+   "read": "2026-12-04T05:09:24+00:00",
+   "status": "ok",
+   "bytes": 5041901,
+   "pages": 108,
+   "hits": 0,
+   "pagesWithHits": 0
+  },
   {
    "key": "2026-12-09|North Ayrshire Licensing Board|4041|Agenda - 9 December 2026",
    "committee": "North Ayrshire Licensing Board",
@@ -18,6 +34,22 @@
    "pages": 154,
    "hits": 19,
    "pagesWithHits": 15
+  },
+  {
+   "key": "2026-12-09|Licensing Committee|3946|Agenda Document Pack - Licensing Committee - 09/12/2026",
+   "committee": "Licensing Committee",
+   "date": "2026-12-09",
+   "meetingId": "3946",
+   "meetingUrl": "https://north-ayrshire.cmis.uk.com/north-ayrshire/CommitteesMeetings/MeetingsCalendar/tabid/70/ctl/ViewMeetingPublic/mid/397/Meeting/3946/Committee/142/Default.aspx",
+   "title": "Agenda Document Pack - Licensing Committee - 09/12/2026",
+   "url": "https://north-ayrshire.cmis.uk.com/north-ayrshire/Document.ashx?czJKcaeAi5tUFL1DTL2UE4zNRBcoShgo=71sIylkCB1um9FmipRaw6BlhLK63sqTBE3UqzMpYRRpvY1L1tf3gRQ%3d%3d&rUzwRPf%2bZ3zd4E7Ikn8Lyw%3d%3d=pwRE6AGJFLDNlh225F5QMaQWCtPHwdhUfCZ%2fLUQzgA2uL5jNRG4jdQ%3d%3d&mCTIbCubSFfXsDGW9IXnlg%3d%3d=hFflUdN3100%3d&kCx1AnS9%2fpWZQ40DXFvdEw%3d%3d=hFflUdN3100%3d&uJovDxwdjMPoYv%2bAJvYtyA%3d%3d=ctNJFf55vVA%3d&FgPlIEJYlotS%2bYGoBi5olA%3d%3d=NHdURQburHA%3d&d9Qjj0ag1Pd993jsyOJqFvmyB7X0CSQK=ctNJFf55vVA%3d&WGewmoAfeNR9xqBux0r1Q8Za60lavYmz=ctNJFf55vVA%3d&WGewmoAfeNQ16B2MHuCpMRKZMwaG1PaO=ctNJFf55vVA%3d",
+   "pack": true,
+   "read": "2026-12-04T05:09:21+00:00",
+   "status": "ok",
+   "bytes": 420153,
+   "pages": 14,
+   "hits": 0,
+   "pagesWithHits": 0
   },
   {
    "key": "2026-12-01|Cabinet|3986|Agenda Document Pack - Cabinet - 01/12/2026",
