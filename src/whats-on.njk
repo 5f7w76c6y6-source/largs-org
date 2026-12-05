@@ -73,7 +73,10 @@ subtitle: Events in and around the town, every one checked before it goes up.
        poster's own words are already in the listing, so announcing them
        twice helps nobody. #}
     <div class="event-main">
-      {% if e.image %}<img class="event-img" src="{{ e.image }}" alt="" loading="lazy" decoding="async">{% endif %}
+      {# 5 Dec 2026: the picture opens full size in the overlay (see the foot
+         of this file). `poster` is the full-size file where one is held;
+         otherwise the tap opens the square itself. #}
+      {% if e.image %}<a class="event-poster" href="{{ e.poster or e.image }}" data-poster data-gallery="event-{{ loop.index }}" data-title="{{ e.title }}" data-description="{{ e.venue }} · {{ e.time }}" aria-label="See the picture for {{ e.title }} full size"><img class="event-img" src="{{ e.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
       <div class="event-body">
         <h3>{% if e.cancelled %}<span class="visually-hidden">Cancelled: </span>{% endif %}{{ e.title }}</h3>
         <div class="meta">{% if e.cancelled %}<span class="cancelled-flag">Cancelled</span> · {% elif e.onNow %}<span class="on-now">On now</span> · {% endif %}{{ e.venue | upper }} · {{ e.time | upper }}</div>
@@ -161,3 +164,24 @@ subtitle: Events in and around the town, every one checked before it goes up.
   </ul>
 </section>
 
+
+{# POSTERS OPEN FULL SIZE (5 Dec 2026). GLightbox, the same pinned copy the
+   Photos and Local offers pages use, loaded only here. Each picture is its
+   own "gallery", so one poster opens alone. No fade: the site does not
+   move. If the script does not load, each picture is a plain link. #}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script>
+(function () {
+  if (typeof GLightbox !== "function") return;
+  GLightbox({
+    selector: "[data-poster]",
+    touchNavigation: false,
+    loop: false,
+    zoomable: true,
+    openEffect: "none",
+    closeEffect: "none",
+    slideEffect: "none"
+  });
+})();
+</script>

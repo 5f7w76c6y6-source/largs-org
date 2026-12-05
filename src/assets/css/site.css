@@ -2247,3 +2247,21 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .today-strip:has(.pill-offers) .stamp{flex:1;flex-basis:0}
   .today-strip .pill.pill-offers{order:4;margin-left:auto}
 }
+
+/* ==== POSTERS OPEN FULL SIZE (5 Dec 2026) ============================
+   On What's on each picture is wrapped in a link (.event-poster) that opens
+   it in the overlay. The wrapper takes over the picture's place in the row
+   and, on a phone, its width; the picture then fills the wrapper. The round
+   badge in the corner is the cue that it opens. */
+.event-poster{flex:none;display:block;position:relative;line-height:0;border-radius:8px;cursor:zoom-in}
+.event-poster::after{
+  content:"";position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;
+  background:rgba(23,51,58,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/16px 16px no-repeat;
+}
+.event-poster:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (max-width:600px){
+  .event-poster{width:190px;margin:0 0 10px}
+  .event-poster .event-img{margin:0}
+  .event-list .event-poster,.regular .event-poster{width:75%}
+  .event-list .event-poster .event-img,.regular .event-poster .event-img{width:100%;margin:0}
+}

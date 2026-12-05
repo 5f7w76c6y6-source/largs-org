@@ -35,7 +35,8 @@ subtitle: Offers from businesses in the town directory, each with an end date.
       <div class="offer-row">
         {% if o.poster %}
         <a class="offer-poster" href="{{ o.poster }}" data-offer-poster
-           data-glightbox="title: {{ o.business }}; description: Until {{ o.until | dateLong }}">
+           data-gallery="offer-{{ loop.index }}" data-title="{{ o.business }}"
+           data-description="Until {{ o.until | dateLong }}">
           <img src="{{ o.poster }}" alt="{{ o.business }}’s poster for this offer"
                width="{{ o.posterW }}" height="{{ o.posterH }}" loading="lazy" decoding="async">
           <span>See the poster full size</span>
