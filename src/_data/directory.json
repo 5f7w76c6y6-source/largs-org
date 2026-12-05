@@ -1113,6 +1113,19 @@
           "phone": "01475 308020"
         },
         {
+          "name": "Haylie House Residential Care Home",
+          "blurb": "Residential care home on Irvine Road. It is a registered charity (SC022440), overseen by a board of trustees drawn from local volunteers. A viewing can be arranged, and the waiting list joined, through the website.",
+          "logo": "/assets/img/logo-haylie-house.png",
+          "checked": "2026-12-05",
+          "where": "97 Irvine Road, KA30 8EX",
+          "url": "https://www.hayliehouse.co.uk",
+          "social": {
+            "label": "Facebook page",
+            "url": "https://www.facebook.com/hayliehouselargs"
+          },
+          "phone": "01475 673373"
+        },
+        {
           "name": "Hutton Park Care Home",
           "blurb": "Private care home on Greenock Road, looking out over the Firth of Clyde, offering residential, dementia, respite and palliative care. Caring for people in Largs since 1983; tours can be arranged by phone or through the website.",
           "logo": "/assets/img/logo-hutton-park.png",
