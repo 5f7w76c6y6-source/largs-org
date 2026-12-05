@@ -31,14 +31,19 @@ hideHeading: true
      a line of its own, so the tiles start one line higher. With nothing on
      today there is no strip, and the stamp keeps its old line. #}
   {% set stampText %}{% if today.fetchedAt %}Updated {{ today.fetchedAt | hhmm }} · rebuilt every 15 minutes{% else %}Sample values — run npm run fetch{% endif %}{% endset %}
+  {# LOCAL OFFERS BUTTON (5 Dec 2026): a count only, never a business name;
+     gold, not red (red is for alerts); absent when no offer is live. See
+     src/_data/offers.cjs and site.css, LOCAL OFFERS BUTTON. #}
+  {% set offersLabel %}{{ offers.live.length }} local {% if offers.live.length == 1 %}offer{% else %}offers{% endif %}{% endset %}
   {% if onTodayCount > 0 %}
   <div class="today-strip">
     <span class="count"><strong>{{ onTodayCount }}</strong> {% if onTodayCount == 1 %}event{% else %}events{% endif %} on in Largs today</span>
     <span class="stamp">{{ stampText }}</span>
     <a class="pill" href="#on-today">See what’s on ↓</a>
+    {% if offers.live.length %}<a class="pill pill-offers" href="/offers/">{{ offersLabel }} →</a>{% endif %}
   </div>
   {% else %}
-  <div class="kicker"><span class="stamp">{{ stampText }}</span></div>
+  <div class="kicker{% if offers.live.length %} kicker-offers{% endif %}"><span class="stamp">{{ stampText }}</span>{% if offers.live.length %}<a class="pill-offers pill-alone" href="/offers/">{{ offersLabel }} →</a>{% endif %}</div>
   {% endif %}
   {# SIX AND FOUR (14 Nov 2026, later the same day): Fuel moved up to end
      "Getting about", so the rows hold six and four. Even numbers mean no

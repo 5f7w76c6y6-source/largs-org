@@ -2226,3 +2226,24 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .brown-list ul{list-style:none;margin:0;padding:0}
 .brown-list li{padding:3px 0;font-size:.98rem}
 .tile .tile-hero.bin-solo{width:auto;height:118px}
+
+/* ==== LOCAL OFFERS BUTTON (5 Dec 2026) ===============================
+   The second button in the front-page strip, to /offers/. Gold so that it
+   is seen without borrowing red, which is for alerts only. Slate on --sun
+   is about 7:1. .pill-alone is the same button on the "Updated" line on a
+   day with nothing on, when there is no strip. On a phone it takes the
+   right of the strip's second row, beside the "Updated" text. */
+.today-strip .pill.pill-offers,.pill-alone{background:var(--sun);color:var(--slate)}
+.today-strip .pill.pill-offers{margin-left:0}
+.today-strip .pill.pill-offers:hover,.pill-alone:hover{background:var(--slate);color:#fff}
+.kicker-offers{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill-alone{
+  margin-left:auto;display:inline-flex;align-items:center;
+  font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:.78rem;
+  letter-spacing:0;text-transform:none;
+  text-decoration:none;border-radius:999px;padding:5px 13px;min-height:36px;
+}
+@media (max-width:600px){
+  .today-strip:has(.pill-offers) .stamp{flex:1;flex-basis:0}
+  .today-strip .pill.pill-offers{order:4;margin-left:auto}
+}
