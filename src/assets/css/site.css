@@ -2211,6 +2211,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .tile .train-links a{display:block;margin-top:3px}
 .tile .train-links a:first-child{font-weight:700}
 .tile .train-fig.is-off{color:var(--red)}
+.tile .train-fig s{text-decoration-thickness:2px}
+.tile .train-off{color:var(--red);font-weight:700}
 .tile .train-badge[hidden]{display:none}
 
 /* ==== BROWN BIN LISTS (2 Dec 2026) ===================================

@@ -220,11 +220,30 @@ hideHeading: true
         var t = d.trains[0], next = d.trains[1];
         badge.hidden = false;
         if (!t) { fig.textContent = "None for " + (d.hours === 4 ? 4 : 2) + " hours"; fig.className = "figure compact train-fig"; sub.textContent = "Largs to Glasgow Central"; return; }
-        fig.textContent = "Next " + t.time;
+        // 5 Dec 2026: a cancelled next train is its time struck through
+        // (as on the Trains page), with the first later train that is
+        // running named beneath. "cancelled" is red and bold (.train-off),
+        // so the line is built from pieces and not one string.
+        var off = function () { var b = document.createElement("strong"); b.className = "train-off"; b.textContent = "cancelled"; return b; };
+        var txt = function (s) { return document.createTextNode(s); };
+        var to = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 ";
         fig.className = "figure train-fig" + (t.cancelled ? " is-off" : "");
-        var s = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 " + (t.cancelled ? "cancelled" : t.expected === "On time" ? "on time" : /^\d\d:\d\d$/.test(t.expected || "") ? "expected " + t.expected : (t.expected || "no report").toLowerCase());
-        if (next) s += " \u00b7 then " + next.time + (next.cancelled ? " cancelled" : "");
-        sub.textContent = s;
+        fig.textContent = "";
+        sub.textContent = "";
+        if (t.cancelled) {
+          var gone = document.createElement("s"); gone.textContent = t.time; fig.appendChild(gone);
+          var run = null;
+          for (var i = 1; i < d.trains.length; i++) { if (!d.trains[i].cancelled) { run = d.trains[i]; break; } }
+          sub.appendChild(txt(to)); sub.appendChild(off());
+          sub.appendChild(txt(run ? " \u00b7 next " + run.time : " \u00b7 none running in the next " + (d.hours === 4 ? 4 : 2) + " hours"));
+          return;
+        }
+        fig.textContent = "Next " + t.time;
+        sub.appendChild(txt(to + (t.expected === "On time" ? "on time" : /^\d\d:\d\d$/.test(t.expected || "") ? "expected " + t.expected : (t.expected || "no report").toLowerCase())));
+        if (next) {
+          sub.appendChild(txt(" \u00b7 then " + next.time + (next.cancelled ? " " : "")));
+          if (next.cancelled) sub.appendChild(off());
+        }
       }
       function load() { fetch(el.getAttribute("data-api"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(draw).catch(function () {}); }
       load();
