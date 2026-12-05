@@ -34,6 +34,12 @@ subtitle: Clubs, groups, churches, places and businesses in Largs.
     {% endfor %}
   </div>
 
+  {# Local offers (5 Dec 2026): linked from here only while one is live.
+     The rules are in src/_data/offers.cjs. #}
+  {% if offers.live.length %}
+  <a class="more" href="/offers/">Local offers from businesses in the directory ({{ offers.live.length }}) →</a>
+  {% endif %}
+
   <div class="rule" aria-hidden="true"></div>
 
   <h2>Getting listed</h2>

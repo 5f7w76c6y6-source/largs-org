@@ -1,0 +1,145 @@
+---
+layout: layouts/base.njk
+permalink: /offers/
+title: Local offers · Largs
+pageTitle: "Local offers in Largs: what businesses in the town are offering now"
+heading: Local offers
+subtitle: Offers from businesses in the town directory, each with an end date.
+---
+{# Local offers, started 5 Dec 2026. The rules and the list itself are in
+   src/_data/offers.cjs: read the note at the top of that file first.
+
+   Each offer is the directory's card. The words are the site's own plain
+   sentence and are on every card, so the page reads the same with or
+   without a poster. A poster sits in a fixed square, the same for everyone,
+   and opens full screen with the lightbox the Photos page uses (no fade:
+   the site does not move). Without the script the square is an ordinary
+   link to the picture. With a poster the logo is left out, since the poster
+   already says who it is. #}
+
+<section class="wrap council-page" aria-labelledby="page-title">
+  <div class="rule" aria-hidden="true"></div>
+
+  <p class="page-intro">Every offer has an end date and comes off this page the
+  day after. It costs nothing to have an offer here, and they are in
+  alphabetical order by business.</p>
+
+  {% if offers.live.length %}
+  <div class="directory-list offer-list">
+    {% for o in offers.live %}
+    <div class="directory-item{% if o.poster %} has-poster{% endif %}">
+      <h2 class="directory-name">
+        {% if not o.poster %}{% if o.logo %}<img src="{{ o.logo }}" alt="" class="directory-logo" loading="lazy">{% else %}<span class="directory-logo-gap" aria-hidden="true"></span>{% endif %}{% endif %}
+        {{ o.business }}
+      </h2>
+      <div class="offer-row">
+        {% if o.poster %}
+        <a class="offer-poster" href="{{ o.poster }}" data-offer-poster
+           data-glightbox="title: {{ o.business }}; description: Until {{ o.until | dateLong }}">
+          <img src="{{ o.poster }}" alt="{{ o.business }}’s poster for this offer"
+               width="{{ o.posterW }}" height="{{ o.posterH }}" loading="lazy" decoding="async">
+          <span>See the poster full size</span>
+        </a>
+        {% endif %}
+        <div class="directory-body offer-body">
+          <p class="offer-line">{{ o.offer }}{% if o.normally %} <span class="offer-normally">{{ o.normally }}</span>{% endif %}</p>
+          <p class="offer-until">Until {{ o.until | dateLong }}</p>
+          {% if o.how %}<p>{{ o.how }}</p>{% endif %}
+          {% if o.where or o.phone %}
+          <p class="directory-meta">
+            {%- if o.where %}{{ o.where }}{% endif -%}
+            {%- if o.where and o.phone %} · {% endif -%}
+            {%- if o.phone %}<a href="tel:{{ o.phone | replace(" ", "") }}">{{ o.phone }}</a>{% endif -%}
+          </p>
+          {% endif %}
+          {% if o.url %}<p class="directory-social"><a href="{{ o.url }}" rel="noopener">{{ o.urlLabel or "Their website" }} →</a></p>{% endif %}
+          <p class="directory-social"><a href="{{ o.dir }}">Their directory entry →</a></p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="page-intro">No offers at the moment.</p>
+  {% endif %}
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <h2>Putting an offer here</h2>
+  <p class="note">Any business in the <a href="/directory/">town directory</a>
+  can have one offer here at a time. Send what the offer is, what it normally
+  costs and the date it ends to
+  <a href="mailto:hello@largs.scot?subject=Local%20offer">hello@largs.scot</a>.
+  We write it up in plain words, the same way for everyone. You can send a
+  poster too: it is shown in a square beside the words, the same size for
+  everyone. There is no charge and no way to pay for a better position.</p>
+</section>
+
+{% if offers.anyPoster %}
+{# GLightbox, loaded only here and only when a poster is showing. The same
+   pinned copy the Photos page uses. #}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script>
+(function () {
+  if (typeof GLightbox !== "function") return;
+  GLightbox({
+    selector: "[data-offer-poster]",
+    touchNavigation: false,
+    loop: false,
+    zoomable: true,
+    openEffect: "none",
+    closeEffect: "none",
+    slideEffect: "none"
+  });
+})();
+</script>
+{% endif %}
+
+<style>
+  /* The directory's card, repeated here because that page keeps its card
+     styles to itself (directory.njk). */
+  .directory-name{display:flex;align-items:center;gap:12px}
+  .directory-list{--logo:80px}
+  .directory-logo{width:var(--logo);height:var(--logo);object-fit:contain;flex:none}
+  .directory-logo-gap{width:var(--logo);height:var(--logo);flex:none}
+  .directory-social{margin-top:3px}
+  .directory-social a{font-size:.94rem}
+  .directory-item{
+    background:var(--card);border:1px solid var(--sand);border-radius:12px;
+    padding:14px 18px;margin:0 0 12px;
+    box-shadow:0 1px 2px rgba(23,51,58,.07),0 8px 20px -8px rgba(23,51,58,.22);
+  }
+  .directory-item .directory-name{font-size:1.35rem;line-height:1.25;margin:0}
+  .directory-item .directory-body > :first-child{margin-top:0}
+  .directory-item .directory-body > :last-child{margin-bottom:0}
+
+  /* The offer itself. With a poster: square on the left, words beside it.
+     Without: words under the name, in line with it, as in the directory. */
+  .offer-row{display:flex;gap:18px;align-items:flex-start}
+  .offer-body{flex:1;min-width:0;margin-left:calc(var(--logo) + 12px)}
+  .has-poster .offer-row{margin-top:12px}
+  .has-poster .offer-body{margin-left:0}
+  .offer-poster{flex:none;width:200px;text-align:center}
+  .offer-poster img{
+    width:200px;height:200px;object-fit:contain;display:block;
+    border:1px solid var(--sand);border-radius:8px;background:var(--paper);
+  }
+  .offer-poster span{display:block;font-size:.82rem;margin-top:4px}
+  .offer-line{font-size:1.12rem;font-weight:700;color:var(--slate);margin:0 0 2px}
+  .offer-normally{font-weight:400;color:var(--muted)}
+  .offer-until{
+    font-family:"Spline Sans Mono",monospace;font-size:.74rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--teal);margin:0 0 8px;
+  }
+  @media (max-width:600px){
+    .directory-list{--logo:56px}
+    .directory-item{padding:12px 14px}
+    .directory-item .directory-name{font-size:1.15rem}
+    .offer-row{display:block}
+    .offer-body{margin-left:0;margin-top:8px}
+    .has-poster .offer-row{margin-top:10px}
+    .offer-poster{display:block;width:190px;margin:0 0 10px}
+    .offer-poster img{width:190px;height:190px}
+  }
+</style>
