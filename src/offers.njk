@@ -86,7 +86,7 @@ subtitle: Offers from businesses in the town directory, each with an end date.
   if (typeof GLightbox !== "function") return;
   GLightbox({
     selector: "[data-offer-poster]",
-    touchNavigation: false,
+    touchNavigation: true,   // swipe down closes, two fingers zoom (7 Dec 2026)
     loop: false,
     zoomable: true,
     openEffect: "none",
