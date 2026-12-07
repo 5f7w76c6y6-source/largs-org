@@ -60,12 +60,6 @@ eleventyComputed:
   <p class="page-intro">Where an entry says “not yet checked”, the name and address come from Food Standards Scotland’s public register of food premises and nothing else is known to this site yet. Details are added as each place is checked or gets in touch.</p>
   {% endif %}
 
-  {# 7 Dec 2026: care is not a cafe. One line, on every page in this
-     category, so a listing is not read as a recommendation. #}
-  {% if cat.slug == "care-and-support" %}
-  <p class="page-intro">A listing here is not a recommendation. This site has not checked anyone’s insurance, references or background checks, so ask to see them yourself before you agree to anything.</p>
-  {% endif %}
-
   <div class="directory-list">
     {% for item in cat.entries %}
     <div class="directory-item">
@@ -121,6 +115,14 @@ eleventyComputed:
     </div>
     {% endfor %}
   </div>
+
+  {# 7 Dec 2026: care is not a cafe. One line under the listings on every
+     page in this category, so a listing is not read as a recommendation.
+     Below the list, not above: above a single entry it read as a comment
+     on that entry. Normal size on purpose; it is advice, not small print. #}
+  {% if cat.slug == "care-and-support" %}
+  <p class="page-intro care-caution">A listing here is not a recommendation. This site has not checked anyone’s insurance, references or background checks, so ask to see them yourself before you agree to anything.</p>
+  {% endif %}
   {% else %}
   <p class="page-intro">Nothing here yet. The list will grow, in alphabetical
   order, as people get in touch.</p>
@@ -219,4 +221,5 @@ eleventyComputed:
     .directory-item .directory-name{font-size:1.15rem}
     .directory-item .directory-body{margin-left:0;margin-top:8px}
   }
+  .care-caution{margin:18px 0 22px}
 </style>
