@@ -138,4 +138,9 @@ headerArt: /assets/img/ferry-2.png
     <div class="sub">CalMac has the current one: <a href="{{ site.links.calmacTimetable }}">timetable →</a> · <a href="{{ site.links.calmacStatus }}">live status →</a></div>
   </div>
 {% endif %}
+
+  {# Walks (7 Dec 2026): the count is read from walks.json. #}
+  {% for area in walks.areas %}{% if area.name == "Great Cumbrae" %}
+  <p class="note">Walking on Cumbrae? The council has {{ area.paths | length }} core paths on the island. <a href="/walks/">See them on a map →</a></p>
+  {% endif %}{% endfor %}
 </section>
