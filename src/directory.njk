@@ -60,6 +60,12 @@ eleventyComputed:
   <p class="page-intro">Where an entry says “not yet checked”, the name and address come from Food Standards Scotland’s public register of food premises and nothing else is known to this site yet. Details are added as each place is checked or gets in touch.</p>
   {% endif %}
 
+  {# 7 Dec 2026: care is not a cafe. One line, on every page in this
+     category, so a listing is not read as a recommendation. #}
+  {% if cat.slug == "care-and-support" %}
+  <p class="page-intro">A listing here is not a recommendation. This site has not checked anyone’s insurance, references or background checks, so ask to see them yourself before you agree to anything.</p>
+  {% endif %}
+
   <div class="directory-list">
     {% for item in cat.entries %}
     <div class="directory-item">
