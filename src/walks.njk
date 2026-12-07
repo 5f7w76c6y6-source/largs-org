@@ -1,0 +1,210 @@
+---
+layout: layouts/base.njk
+permalink: /walks/
+title: Walks · Largs
+pageTitle: "Walks around Largs: core paths in Largs, Fairlie, Skelmorlie and on Cumbrae"
+heading: Walks around Largs
+subtitle: The council’s core paths in Largs, Skelmorlie and Fairlie, and on Cumbrae.
+---
+{# WALKS (7 Dec 2026). North Ayrshire Council's core paths, and the coast
+   cycle route, drawn on the same street map as Roadworks.
+
+   The data is src/_data/walks.json, made by hand with scripts/make-walks.mjs
+   from the Improvement Service's open data. Read the note at the top of that
+   script before changing a name or a surface: where each comes from is part
+   of what this page tells the reader.
+
+   Core paths are not "walks" with a start, a summit and a way home; named
+   walks (Knock Hill and the like) are a later addition. Planning
+   applications from the same source stay out of scope (4 Aug 2026).
+
+   Without JavaScript, or if the map library does not load, the list stands
+   alone: every path is named with its code, length and surface. #}
+
+<section class="wrap council-page" aria-labelledby="page-title">
+  <div class="rule" aria-hidden="true"></div>
+
+  <p class="page-intro">Core paths are routes North Ayrshire Council has
+  designated for public access on foot. There are {{ walks.count }} in and
+  around the town, about {{ walks.totalKm }} km in all. The lines, codes,
+  names and surfaces here are the council’s own. Being a core path is not a
+  promise about what it is like underfoot on the day.</p>
+
+  <div class="walk-layout">
+    <div class="walk-mapbox">
+      <div class="walk-legend">
+        <label><input type="checkbox" id="walk-show-core" checked> <span class="key key-cp"></span> Core paths</label>
+        <label><input type="checkbox" id="walk-show-cycle" checked> <span class="key key-cyc"></span> Coast cycle route</label>
+        <span class="key-note"><span class="key key-prop"></span> proposed, not yet a path</span>
+      </div>
+      <div id="walks-map" role="application" aria-label="Map of core paths around Largs. The same paths are listed on this page."></div>
+      <div class="walk-under">
+        <button class="walk-me" id="walk-me" type="button" hidden>Show where I am</button>
+        <span class="walk-me-note" id="walk-me-note" role="status"></span>
+      </div>
+    </div>
+
+    <div class="walk-lists">
+      {% for area in walks.areas %}
+      <h2 class="walk-area">{{ area.name }} <span class="walk-count">{{ area.paths | length }} paths</span></h2>
+      <ul class="walk-list">
+        {% for p in area.paths %}
+        <li class="walk" id="path-{{ p.code }}">
+          <div class="walk-main">
+            <span class="walk-name">{% if p.name %}{{ p.name }}{% else %}Core path {{ p.code }}{% endif %}</span>{% if p.proposed %} <span class="walk-prop">proposed</span>{% endif %}
+            <span class="walk-meta">{{ p.code }} · {% if p.metres >= 1000 %}{{ (p.metres / 1000) | round(1) }} km{% else %}{{ ((p.metres / 10) | round) * 10 }} m{% endif %}{% if p.surface %} · {{ p.surface }}{% endif %}</span>
+          </div>
+          <a class="walk-show" href="#walks-map" data-path="{{ p.code }}">show on map</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <h2>About this page</h2>
+  <p class="note">The lines are North Ayrshire Council’s core paths, from the
+  Improvement Service under the Open Government Licence; the council last
+  supplied them on {{ walks.corePathsSupplied | dateLong }}. The coast cycle
+  route is from the same source. Names are the council’s. Where its data gives
+  a path no name, the name is the one printed in the path tables on the
+  council’s <a href="https://www.north-ayrshire.gov.uk/libraries-parks-leisure/core-paths-plan">Core Paths Plan</a>
+  maps, and so is each surface. Two paths, NC45A and NC65, have a code and no
+  name in either. Lengths are measured from the lines. A dotted line is a
+  path the council has proposed and has not yet made.</p>
+  <p class="note">“Show where I am” asks your phone or computer for its
+  position and marks it on the map. The position stays on your device; it is
+  not sent to this site.</p>
+</section>
+
+<style>
+  .walk-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:22px;align-items:start;margin-top:14px}
+  .walk-mapbox{background:var(--card);border:1px solid var(--sand);border-radius:12px;padding:10px;position:sticky;top:10px}
+  #walks-map{height:min(70vh,640px);min-height:380px;border-radius:8px;background:var(--foam-tint)}
+  .walk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem;padding:2px 4px 9px;align-items:center}
+  .walk-legend label{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+  .key{display:inline-block;width:26px;height:0;border-top:3px solid var(--teal);vertical-align:middle}
+  .key-cyc{border-top:6px solid rgba(201,138,27,.5)}
+  .key-prop{border-top:3px dotted var(--teal)}
+  .key-note{color:var(--muted);font-size:.86rem}
+  .walk-under{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 4px 1px;min-height:45px}
+  .walk-me{
+    font:inherit;font-weight:700;font-size:.86rem;background:var(--teal);color:#fff;border:0;
+    border-radius:999px;padding:7px 15px;min-height:36px;cursor:pointer;
+  }
+  .walk-me:hover{background:var(--slate)}
+  .walk-me-note{font-size:.9rem;color:var(--muted)}
+  .walk-area{font-size:1.3rem;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+  .walk-lists .walk-area:not(:first-child){margin-top:20px}
+  .walk-count{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .walk-list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--sand);border-radius:12px}
+  .walk{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--sand)}
+  .walk:last-child{border-bottom:none}
+  .walk.is-shown{background:var(--foam-tint)}
+  .walk-main{flex:1;min-width:0}
+  .walk-name{font-weight:700;color:var(--slate)}
+  .walk-meta{display:block;font-family:"Spline Sans Mono",monospace;font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+  .walk-prop{font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;background:var(--sky-tint);border-radius:999px;padding:1px 8px;margin-left:6px}
+  .walk-show{font-size:.9rem;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+  @media (max-width:820px){
+    .walk-layout{grid-template-columns:1fr}
+    .walk-mapbox{position:static}
+    #walks-map{height:62vh}
+  }
+</style>
+
+{# Leaflet, the same pinned copy as Roadworks, loaded only here. #}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var AREAS = {{ walks.areas | dump | safe }};
+  var CYCLE = {{ walks.cycle | dump | safe }};
+  if (!window.L) return; // CDN unreachable: the list stands alone.
+
+  var TEAL = "#25655C", OCHRE = "#C98A1B";
+  var map = L.map("walks-map", { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · paths: Improvement Service, OGL'
+  }).addTo(map);
+
+  // The cycle route goes on first, so the paths are drawn over it.
+  var cycleLayer = L.layerGroup(CYCLE.map(function (l) {
+    return L.polyline(l, { color: OCHRE, weight: 9, opacity: 0.45, interactive: false });
+  })).addTo(map);
+
+  function lengthText(m) { return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m / 10) * 10 + " m"; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var coreLayer = L.layerGroup().addTo(map);
+  var byCode = {}, all = [];
+  AREAS.forEach(function (area) {
+    area.paths.forEach(function (p) {
+      var line = L.polyline(p.lines, {
+        color: TEAL, weight: 4, opacity: 0.95, dashArray: p.proposed ? "2 8" : null, lineCap: "round"
+      });
+      var bits = [p.code, lengthText(p.metres)];
+      if (p.surface) bits.push(p.surface);
+      line.bindPopup("<strong>" + esc(p.name || "Core path " + p.code) + "</strong>" +
+        (p.proposed ? "<br>Proposed, not yet a path" : "") + "<br>" + esc(bits.join(" · ")));
+      line.addTo(coreLayer);
+      byCode[p.code] = { line: line, path: p };
+      all.push(p.bounds[0], p.bounds[1]);
+    });
+  });
+  map.fitBounds(all, { padding: [14, 14] });
+
+  document.getElementById("walk-show-core").addEventListener("change", function () {
+    if (this.checked) coreLayer.addTo(map); else map.removeLayer(coreLayer);
+  });
+  document.getElementById("walk-show-cycle").addEventListener("change", function () {
+    if (this.checked) { cycleLayer.addTo(map); cycleLayer.eachLayer(function (l) { l.bringToBack(); }); }
+    else map.removeLayer(cycleLayer);
+  });
+
+  /* List -> map: move to the path, thicken its line and open its popup.
+     The href is a plain anchor, so without JavaScript it still scrolls to
+     the map. */
+  var shown = null;
+  document.querySelectorAll(".walk-show").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var hit = byCode[link.getAttribute("data-path")];
+      if (!hit) return;
+      var box = document.getElementById("walk-show-core");
+      if (!box.checked) { box.checked = true; coreLayer.addTo(map); }
+      if (shown) { shown.line.setStyle({ weight: 4 }); var was = document.getElementById("path-" + shown.path.code); if (was) was.classList.remove("is-shown"); }
+      shown = hit;
+      hit.line.setStyle({ weight: 7 }).bringToFront();
+      map.fitBounds(hit.path.bounds, { padding: [30, 30], maxZoom: 17 });
+      hit.line.openPopup();
+      var row = document.getElementById("path-" + hit.path.code);
+      if (row) row.classList.add("is-shown");
+    });
+  });
+
+  /* Show where I am. The browser asks the reader first; the position is
+     used here and goes nowhere else. */
+  var btn = document.getElementById("walk-me"), note = document.getElementById("walk-me-note");
+  if (btn && navigator.geolocation) {
+    btn.hidden = false;
+    var dot = null, ring = null;
+    map.on("locationfound", function (e) {
+      if (dot) { map.removeLayer(dot); map.removeLayer(ring); }
+      ring = L.circle(e.latlng, { radius: e.accuracy, color: "#2F6FD0", weight: 1, fillOpacity: 0.12, interactive: false }).addTo(map);
+      dot = L.circleMarker(e.latlng, { radius: 7, color: "#fff", weight: 2, fillColor: "#2F6FD0", fillOpacity: 1, interactive: false }).addTo(map);
+      note.textContent = "Shown to within about " + Math.max(5, Math.round(e.accuracy / 5) * 5) + " metres.";
+    });
+    map.on("locationerror", function (e) {
+      note.textContent = e.code === 1 ? "Location is switched off for this site in your browser." : "Your position could not be found just now.";
+    });
+    btn.addEventListener("click", function () {
+      note.textContent = "Finding you…";
+      map.locate({ setView: true, maxZoom: 16, enableHighAccuracy: true, timeout: 15000 });
+    });
+  }
+})();
+</script>
