@@ -71,8 +71,7 @@ subtitle: The council’s core paths in Largs, Skelmorlie and Fairlie, and on Cu
   route is from the same source. Names are the council’s. Where its data gives
   a path no name, the name is the one printed in the path tables on the
   council’s <a href="https://www.north-ayrshire.gov.uk/libraries-parks-leisure/core-paths-plan">Core Paths Plan</a>
-  maps, and so is each surface. Two paths, NC45A and NC65, have a code and no
-  name in either. Lengths are measured from the lines. A dotted line is a
+  maps, and so is each surface. Lengths are measured from the lines. A dotted line is a
   path the council has proposed and has not yet made.</p>
   <p class="note">“Show where I am” asks your phone or computer for its
   position and marks it on the map. The position stays on your device; it is
@@ -137,7 +136,7 @@ subtitle: The council’s core paths in Largs, Skelmorlie and Fairlie, and on Cu
     return L.polyline(l, { color: OCHRE, weight: 9, opacity: 0.45, interactive: false });
   })).addTo(map);
 
-  function lengthText(m) { return m >= 1000 ? (m / 1000).toFixed(1) + " km" : Math.round(m / 10) * 10 + " m"; }
+  function lengthText(m) { return m >= 1000 ? Math.round(m / 100) / 10 + " km" : Math.round(m / 10) * 10 + " m"; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   var coreLayer = L.layerGroup().addTo(map);

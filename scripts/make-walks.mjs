@@ -26,9 +26,9 @@
  *
  * NAMES. The data file's own description is used wherever it gives one.
  * Where it gives a code and nothing else, the name is the one printed in
- * the path tables on the council's Core Paths Plan maps 8, 12 and 13
- * (MAP_NAME below, read 7 Dec 2026). NC45A and NC65 have a name in neither
- * and are shown by code. The two sources do not always agree where both
+ * the path tables on the council's Core Paths Plan maps 8, 10, 12 and 13
+ * (MAP_NAME below, read 7 Dec 2026). A path with a name in neither would
+ * be shown by its code; at present every path has one. The two sources do not always agree where both
  * name a path (NC10, NC11, NC21, NC1, NC32); the data file wins as the
  * more recent. SURFACE is from the same map tables; a path the tables do
  * not list has none. Do not add a name or a surface from anywhere else
@@ -45,6 +45,7 @@ const COUNCIL = "North Ayrshire";
 
 const MAP_NAME = {
   NC120: "Skelmorlie", NC121: "Skelmorlie",
+  NC45A: "Greeto Bridge", NC65: "Largs Promenade",          // map 10
   NC61: "Hunterston Peninsula Route to West Kilbride",
   NC64: "Fairlie Castle to Fairlie Burn Bridge",
   NC1a: "Millport Promenade", NC77: "Millport Promenade",
@@ -57,6 +58,7 @@ const SURFACE = {
   NC1a: "tarmac", NC41: "aggregate", NC44: "aggregate", NC74: "road", NC77: "tarmac",
   NC82: "road and tarmac", NC86: "road", NC31: "track and grass", NC32: "track and grass",
   NC64: "aggregate",
+  NC15: "road", NC45A: "aggregate", NC65: "tarmac",         // map 10
 };
 const AREAS = ["Largs", "Skelmorlie", "Fairlie", "Great Cumbrae"];
 
