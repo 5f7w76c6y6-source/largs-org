@@ -2274,4 +2274,4 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 @media (min-width:900px){
   .tiles-slim{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.tile-slim .tile-thumb[src$="/walks.png"]{max-height:44px}
+.tile-slim .tile-thumb[src$="/walks-2.png"]{max-height:44px}
