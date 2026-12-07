@@ -2267,3 +2267,11 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .event-list .event-poster,.regular .event-poster{width:75%}
   .event-list .event-poster .event-img,.regular .event-poster .event-img{width:100%;margin:0}
 }
+
+/* SLIM TILES TWO BY TWO (7 Dec 2026). Walks made four slim tiles; four
+   across wrapped every label at laptop width. The walker is upright where
+   the other three pictures are wide, so he is allowed a little more height. */
+@media (min-width:900px){
+  .tiles-slim{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.tile-slim .tile-thumb[src$="/walks.png"]{max-height:44px}
