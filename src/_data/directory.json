@@ -1083,6 +1083,25 @@
               "url": "https://book.heygoldie.com/LargsThaiMassage"
             }
           ]
+        },
+        {
+          "name": "Sea Spa Thai Massage",
+          "blurb": "Thai massage on Aitken Street. Thai oil, Thai combination, deep tissue, Swedish, hot stone and pregnancy massage are among the treatments, and there are two treatment beds for couples. Book online or by phone; gift vouchers are available.",
+          "checked": "2026-12-08",
+          "where": "22-24 Aitken Street, KA30 8AU",
+          "phone": "07555 399651",
+          "url": "https://www.seaspamassage.co.uk",
+          "logo": "/assets/img/logo-sea-spa.jpg",
+          "social": [
+            {
+              "label": "Their Facebook page",
+              "url": "https://www.facebook.com/profile.php?id=100090017434551"
+            },
+            {
+              "label": "Book online",
+              "url": "https://booksy.com/en-gb/173754_sea-spa-thai-massage_massage_1665344_largs"
+            }
+          ]
         }
       ]
     },
