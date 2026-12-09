@@ -7,6 +7,7 @@ pagination:
   # Every page of this set joins collections.all, so the sitemap lists them all (Eleventy's default is the first page only).
   addAllPagesToCollections: true
 permalink: "/council/{{ view.slug }}/"
+headerIcon: council
 eleventyComputed:
   title: "{{ view.label }} · Largs Community Council"
   heading: "{{ view.label }}"
@@ -43,7 +44,7 @@ eleventyComputed:
 {% set items = council.digest | byStatus(view.key) | newestFirst %}
 {% endif %}
 
-<section class="wrap council-page" aria-labelledby="page-title">
+<section class="wrap cc-page council-page" aria-labelledby="page-title">
   <div class="rule" aria-hidden="true"></div>
 
   <p class="page-intro">{{ view.blurb }}</p>

@@ -5,6 +5,7 @@ pageTitle: "Largs Community Council: what has been raised, who is responsible, w
 heading: Largs Community Council
 subtitle: What the Community Council has raised, who is responsible, and what happens next.
 permalink: /council/
+headerIcon: council
 ---
 {# Council corner. Two rules are load-bearing on this page and encoded
    below rather than left to memory:
@@ -31,7 +32,7 @@ permalink: /council/
 
 {% set latest = council.digest | recordedAt(council.latestMinutes) | newestFirst %}
 
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap cc-page" aria-labelledby="page-title">
   <div class="kicker">
     {% if council.sample %}
     <span class="stamp">Sample layout — first real digest to follow</span>
@@ -49,7 +50,7 @@ permalink: /council/
 </section>
 
 {# ================= THE REGISTER ================= #}
-<section class="wrap council-page" aria-labelledby="register-h">
+<section class="wrap cc-page council-page" aria-labelledby="register-h">
   <h2 id="register-h">The issue register</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -62,7 +63,7 @@ permalink: /council/
 </section>
 
 {# ================= THE DIGEST ================= #}
-<section class="wrap council-page" aria-labelledby="digest-h">
+<section class="wrap cc-page council-page" aria-labelledby="digest-h">
   <h2 id="digest-h">The Community Council digest</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -98,7 +99,7 @@ permalink: /council/
 </section>
 
 {# ================= MEETINGS & TAKING PART ================= #}
-<section class="wrap council-page" aria-labelledby="meet-h">
+<section class="wrap cc-page council-page" aria-labelledby="meet-h">
   <h2 id="meet-h">Meetings and how to take part</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -132,7 +133,7 @@ permalink: /council/
 </section>
 
 {# ================= WARD COUNCILLORS ================= #}
-<section class="wrap council-page" aria-labelledby="ward-h">
+<section class="wrap cc-page council-page" aria-labelledby="ward-h">
   <h2 id="ward-h">Your North Ayrshire councillors</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -164,7 +165,7 @@ permalink: /council/
 </section>
 
 {# ================= REPORT IT RIGHT ================= #}
-<section class="wrap council-page council-last" aria-labelledby="report-h">
+<section class="wrap cc-page council-page council-last" aria-labelledby="report-h">
   <h2 id="report-h">Report it right</h2>
   <div class="rule" aria-hidden="true"></div>
 

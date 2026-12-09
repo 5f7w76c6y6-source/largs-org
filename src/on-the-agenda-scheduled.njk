@@ -4,6 +4,7 @@ title: Meetings scheduled · North Ayrshire Council
 heading: North Ayrshire Council · meetings scheduled
 subtitle: Every North Ayrshire Council meeting currently in the diary, month by month.
 permalink: /on-the-agenda/scheduled/
+headerIcon: nac
 ---
 {# The calendar, on its own page.
 
@@ -23,7 +24,7 @@ permalink: /on-the-agenda/scheduled/
    no further. In January it will show a different set. The page says so
    rather than implying it sees the whole year. #}
 
-<div class="wrap">
+<div class="wrap na-page">
 {% if not agenda.ok or not agenda.scheduledByMonth | length %}
   <p class="agenda-none">No meetings are currently listed. The council publishes
   its committee dates some months in advance, so this is unusual — it more

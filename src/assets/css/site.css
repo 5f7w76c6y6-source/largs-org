@@ -2946,3 +2946,111 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 
 /* The same for the operator buttons on Buses and the filter on Roadworks. */
 .bus-page #bus-pick,.rw-page #rw-pick{scroll-margin-top:14px}
+
+
+/* ================= STAGE 2: THE TWO COUNCILS (9 Dec 2026) =================
+   Largs Community Council (.cc-page: hub, register views, how this works)
+   and North Ayrshire Council (.na-page: on the agenda, meetings scheduled).
+   Styling only. The register's rules stand: status is glyph and word, the
+   tint is decoration and never coral or gold; tabs, councillors and party
+   labels are identical for everyone. */
+.pt-council{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M17.5 14.3c2.1.8 3.5 2.9 3.5 5.7'/%3E%3C/svg%3E")}
+.pt-nac{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5L12 4l9 5.5H3zM6 12.5v5M10 12.5v5M14 12.5v5M18 12.5v5M3 20.5h18'/%3E%3C/svg%3E")}
+.page-band .page-title.pt-council,.page-band .page-title.pt-nac{line-height:1.12}
+
+/* ---- Community Council ---- */
+.cc-page .kicker .stamp,.na-page .kicker .stamp{display:inline-block;padding:3px 12px;border-radius:14px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.cc-page h2{font-size:clamp(26px,2.5vw,32px)}
+.cc-page .page-intro,.cc-page > p{font-size:17px;color:var(--ink);max-width:80ch}
+.cc-page a{color:var(--slate)}
+.cc-page .page-intro + .page-intro{margin-top:12px}
+.cc-page .mono-h{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);margin:14px 0 10px}
+.cc-page .freshness{background:var(--band,#E2EEE9);border:0;border-radius:16px;padding:14px 18px;font-size:16px;max-width:80ch;margin-bottom:16px}
+.cc-page .sample-note{background:#fff;border:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--gold,#FFD23F);padding:14px 18px;font-size:16px;max-width:80ch}
+.cc-page .cc-note{background:var(--band,#E2EEE9);border-radius:16px;padding:14px 18px;font-size:16px;max-width:80ch}
+.cc-page .cc-note a{font-weight:700}
+
+/* Register tabs: identical outlined pills; the current one is filled. */
+.cc-page .register-nav ul{gap:8px}
+.cc-page .register-nav a.register-tab{min-height:44px;padding:0 18px;border:1.5px solid var(--slate);border-radius:999px;background:#fff;color:var(--slate);font-weight:700;font-size:16px}
+.cc-page .register-nav a.register-tab[aria-current="page"]{background:var(--slate);color:#fff;text-decoration:none}
+.cc-page .register-nav a.register-tab:hover,.cc-page .register-nav a.register-tab:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+.cc-page .register-count{font-weight:600;opacity:.85}
+
+/* EACH ITEM ITS OWN TILE. */
+.cc-page .issues{margin:14px 0 6px}
+.cc-page .issue{background:#fff;border:0;border-radius:22px;box-shadow:none;padding:18px 20px;margin-bottom:12px}
+.cc-page .issue:target{box-shadow:inset 0 0 0 2.5px var(--slate)}
+.cc-page .issue-title{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.cc-page .issue-status{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;padding:3px 12px;color:var(--slate)}
+.cc-page .issue-status.raised{background:#fff;box-shadow:inset 0 0 0 1.5px var(--slate)}
+.cc-page .issue-status.progress{background:var(--band,#E2EEE9)}
+.cc-page .issue-status.completed{background:var(--sea,#C5DDD3)}
+.cc-page .issue-status.no-update{background:var(--chip,#F1EEE6)}
+.cc-page .issue-summary{font-size:17px;max-width:80ch;margin-top:10px}
+.cc-page .issue-summary .clamp-more{font-family:inherit;font-size:16px;color:var(--slate)}
+.cc-page .issue-stale{font-size:16px;color:var(--ink);max-width:80ch}
+.cc-page .issue-meta{border-top:1.5px solid var(--sand);font-size:16px;color:var(--ink);max-width:80ch;margin-top:14px;padding-top:12px}
+.cc-page .issue-meta a{font-weight:700}
+.cc-page .issue-label{font-size:inherit;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate)}
+.cc-page .issue-history{font-size:16px}
+.cc-page .hist-more{font-family:inherit;font-size:16px;color:var(--slate);display:inline-flex;align-items:center;min-height:44px;margin:0 0 -10px}
+.cc-page .hist-dates{font-size:16px}
+.cc-page .status-key-head{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);margin:26px 0 10px}
+.cc-page .status-key{background:#fff;border-radius:22px;padding:8px 20px;max-width:80ch}
+.cc-page .status-key li{font-size:16px;padding:10px 0;border-bottom:1.5px solid var(--sand);max-width:none}
+.cc-page .status-key li:last-child{border-bottom:0}
+.cc-page .more{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;margin-top:12px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none}
+.cc-page .more:hover,.cc-page .more:focus-visible{text-decoration:none;box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+
+/* Meetings, councillors, report it. */
+.cc-page .meeting-line{background:#fff;border-radius:22px;padding:18px 20px;font-size:18px;max-width:80ch;margin-bottom:12px}
+.cc-page .meeting-line .mono{font-size:inherit}
+.cc-page .fact-list{background:#fff;border-radius:22px;padding:8px 20px;max-width:80ch}
+.cc-page .fact-list li{font-size:17px;padding:12px 0;border-bottom:1.5px solid var(--sand);max-width:none}
+.cc-page .fact-list li:last-child{border-bottom:0}
+.cc-page .fact-list a{font-weight:700;overflow-wrap:anywhere}
+.cc-page .councillor-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cc-page .councillor{background:#fff;border:0;border-radius:22px;padding:18px 20px}
+.cc-page .councillor .name{font-weight:800;font-size:19px;letter-spacing:-.01em}
+.cc-page .councillor .party{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--chip,#F1EEE6);border-radius:999px;padding:2px 10px;margin:6px 0 8px}
+.cc-page .councillor .clink{font-size:16px;padding:4px 0;overflow-wrap:anywhere}
+.cc-page .councillor a.clink{font-weight:700}
+.cc-page .verified-note{font-size:15px;color:var(--ink);max-width:80ch;margin-top:12px}
+.cc-page .route-row{background:#fff;border:0;border-radius:22px;padding:16px 20px;margin-bottom:10px;gap:4px 18px}
+.cc-page .route-row .problem{font-size:18px;width:260px}
+.cc-page .route-row .route{font-size:16px;color:var(--ink)}
+.cc-page .route-row .route a{font-weight:700;margin-left:6px;overflow-wrap:anywhere}
+
+/* ---- North Ayrshire Council ---- */
+.page-band + .na-page{padding-top:20px}
+.na-page .kicker{margin-bottom:12px}
+.na-page h2{font-size:clamp(26px,2.5vw,32px);margin-bottom:12px}
+.na-page .agenda-intro,.na-page .agenda-sub{font-size:17px;color:var(--ink);max-width:80ch}
+.na-page a{color:var(--slate)}
+.na-page .agenda-list{margin:0 0 24px;max-width:860px}
+.na-page .agenda-row{background:#fff;border:0;border-radius:22px;padding:16px 20px;margin-bottom:10px;grid-template-columns:116px 1fr;max-width:none}
+.na-page .agenda-row:last-child{border-bottom:0}
+.na-page .agenda-when{font-size:16px;font-weight:800;color:var(--slate)}
+.na-page .agenda-what{font-size:19px;font-weight:700}
+.na-page .agenda-detail{font-size:16px;color:var(--ink);margin-top:2px}
+.na-page .agenda-meta{font-size:15px}
+/* Forthcoming: the one piece of colour, and it means "not yet decided". */
+.na-page .agenda-ahead{background:var(--sea,#C5DDD3);border-left:0;padding-left:20px}
+.na-page .agenda-forward{background:#fff;border-left:0;border-radius:22px;padding:16px 20px;margin:0 0 28px;max-width:860px;font-size:16px;color:var(--ink)}
+.na-page .agenda-forward a{font-size:19px;font-weight:700}
+.na-page .agenda-none,.na-page .agenda-empty{background:#fff;border-radius:16px;padding:14px 18px;font-size:16px;color:var(--ink);max-width:860px}
+.na-page .agenda-earlier summary,.na-page .agenda-how summary{font-size:16px;font-weight:700;color:var(--slate);padding:10px 0}
+.na-page .agenda-how p{font-size:16px;color:var(--ink);max-width:80ch}
+.na-page .agenda-note{font-size:16px;color:var(--ink);border-top:1.5px solid var(--sand);max-width:80ch}
+.na-page .agenda-note a{font-weight:700}
+.na-page .agenda-month{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em;border-bottom:0;margin:28px 0 10px;padding:0}
+.na-page .agenda-tag{font-size:14px;font-weight:700;color:var(--slate);background:var(--sea,#C5DDD3);border-radius:999px;padding:2px 10px}
+.na-page .agenda-quiet .agenda-row{padding:12px 20px;margin-bottom:8px}
+@media (max-width:600px){
+  .cc-page .issue,.cc-page .councillor,.cc-page .route-row,.cc-page .meeting-line{padding:16px}
+  .cc-page .register-nav a.register-tab{padding:0 14px}
+  .cc-page .route-row .problem{width:auto}
+  .na-page .agenda-row{grid-template-columns:1fr;padding:14px 16px}
+  .na-page .agenda-ahead{padding-left:16px}
+}
