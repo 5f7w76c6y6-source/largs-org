@@ -3196,3 +3196,57 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .lv-page .ac-row,.lv-page .sh-row{padding:14px 16px}
   .lv-page .ac-who,.lv-page .sh-who{font-size:19px}
 }
+
+
+/* ================= STAGE 2: THE LAST THREE (9 Dec 2026) =================
+   Report a problem (.rp-page), Privacy (.pv-page) and the page-not-found
+   page (.nf-page). Report and 404 had no wrapper and ran against the
+   screen edge; their templates now give them the usual .wrap section. */
+.pt-report{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4M5 5h11l-2 4 2 4H5'/%3E%3C/svg%3E")}
+.pt-privacy{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")}
+.rp-page,.nf-page{padding-top:22px;padding-bottom:28px}
+.rp-page h2,.nf-page h2,.pv-page h2{font-size:clamp(26px,2.5vw,32px);margin:30px 0 12px}
+.rp-page a,.nf-page a,.pv-page a{color:var(--slate)}
+
+/* ---- Report a problem ---- */
+/* The 999 notice: a standing instruction, not a live alert, so a dark
+   tile and not coral. */
+.rp-page .report-emergency{background:var(--slate);color:#fff;border:0;border-radius:22px;padding:18px 22px;margin:0 0 8px;max-width:860px}
+.rp-page .report-emergency p{font-size:17px;color:#fff;max-width:none}
+.rp-page .report-emergency p:first-child{font-size:20px}
+.rp-page .report-emergency strong{color:#fff;font-variant-numeric:tabular-nums}
+.rp-page .report-item{background:#fff;border-radius:22px;padding:18px 22px;margin:0 0 8px;max-width:860px}
+.rp-page .report-item > p{font-size:17px;margin:0 0 12px;max-width:none}
+.rp-page .report-item > p:last-child{margin-bottom:0}
+/* the route itself is the button */
+.rp-page .report-item > p:nth-child(2) a{display:block;width:fit-content;max-width:100%;padding:10px 18px;line-height:1.35;border-radius:22px;border:1.5px solid var(--slate);background:var(--slate);color:#fff;font-weight:700;text-decoration:none}
+.rp-page .report-item > p:nth-child(2) a:hover,.rp-page .report-item > p:nth-child(2) a:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--slate)}
+.rp-page .report-tip{font-size:16px;color:var(--ink);border-left:4px solid var(--sea,#C5DDD3);padding-left:14px}
+.rp-page .report-tip a{font-weight:700}
+.rp-page .report-lcc-head{margin-top:34px}
+.rp-page .report-lcc{background:var(--band,#E2EEE9);border:0;border-radius:22px;padding:20px 22px;margin:0 0 20px;max-width:860px}
+.rp-page .report-lcc p{font-size:17px;max-width:none}
+.rp-page .report-lcc a{font-weight:700}
+.rp-page .report-note{font-size:15px;color:var(--ink);border-top:1.5px solid var(--sand);max-width:80ch}
+.rp-page .report-note a{font-weight:700}
+
+/* ---- Privacy ---- */
+.pv-page{padding-top:20px}
+.pv-page .rule{display:none}
+.pv-page p,.pv-page li{font-size:17px;color:var(--ink);max-width:80ch}
+.pv-page p{margin:0 0 12px}
+.pv-page ul,.pv-page ol{margin:0 0 12px;padding-left:1.3em}
+.pv-page li{margin:0 0 6px}
+.pv-page .page-intro{font-size:18px}
+.pv-page p.mono{display:inline-block;font-size:14px;font-weight:600;color:var(--slate);padding:3px 12px;border:1.5px solid var(--slate);border-radius:999px;margin:2px 0 4px}
+.pv-page a{font-weight:700}
+
+/* ---- Page not found: plain, and still a list of links without this ---- */
+.nf-page p{font-size:17px;color:var(--ink);max-width:80ch}
+.nf-page ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;max-width:560px}
+.nf-page li{font-size:17px;color:var(--ink);background:#fff;border-radius:18px;padding:12px 18px;max-width:none}
+.nf-page li a{font-weight:700}
+.nf-page p a{font-weight:700}
+@media (max-width:600px){
+  .rp-page .report-emergency,.rp-page .report-item,.rp-page .report-lcc{padding:16px}
+}
