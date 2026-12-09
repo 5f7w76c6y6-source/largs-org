@@ -1,646 +1,593 @@
 ---
-layout: layouts/base.njk
+layout: layouts/today-2.njk
 pageTitle: "Largs today: tides, ferry, roads, bins and what’s on · Largs.scot"
-heading: Largs today
 subtitle: The day's essentials for the town — sea, sky, boats, trains and roads.
-hideHeading: true
 ---
+{# LARGS TODAY (new design, live from the switch-over of 9 Dec 2026).
+
+   Agreed with Ian from his Claude Design mock-up; the brief and his
+   rulings are in the project docs (largs-addendum-9-december). The page
+   before the redesign is kept whole as notes/old-today-page.njk.txt:
+   its comments are the record of why each tile says what it says (no fuel
+   price, no bus figure, no posters in On today, "indicated" for
+   overflows), and the notes below point to it. Every figure, source and
+   "says so rather than guessing" fallback carried over unchanged.
+
+   New with the redesign, by Ian's rulings:
+     - the ferry tile turns coral once the last boat has gone;
+     - the trains tile turns coral when the next train is cancelled;
+     - the fuel tile is badged Live (a five-minute poll) and counts the
+       forecourts. Still no price. #}
 {% import "tile-icons.njk" as icons %}
-{# ================= LARGS TODAY ================= #}
+<h1 class="visually-hidden">Today in Largs</h1>
+
+{# ---------- NOTICES ---------- #}
+<div class="t-notices">
 {% include "notice.njk" %}
 {% include "power-notice.njk" %}
 {% include "flood-notice.njk" %}
 {% include "planned-notice.njk" %}
 {% include "trunk-notice.njk" %}
 {% include "coming-up-line.njk" %}
+</div>
 {% include "notice-clamp-script.njk" %}
 
-<section class="board wrap" aria-labelledby="page-title">
-  {# ON TODAY STRIP (2 Oct 2026). On today sits below all the tiles, seven
-     rows down on a phone, and was being missed. This line says how many
-     things are on and jumps to the list. It counts ACTIVITIES: every dated
-     item plus every regular meeting today, so an organisation whose two
-     classes share one line in the list still counts as two (that line says
-     "2 activities today", so the numbers agree). Absent when nothing is on.
-     todayEvents/todayRegulars are set again further down; same filters,
-     same result. #}
-  {% set todayEvents = events.items | todayOnly %}
-  {% set todayRegulars = events.regulars | regularsToday %}
-  {% set onTodayCount = (todayEvents | length) + (todayRegulars | length) %}
-  {# The "updated" stamp rides inside the strip (10 Nov 2026) rather than on
-     a line of its own, so the tiles start one line higher. With nothing on
-     today there is no strip, and the stamp keeps its old line. #}
-  {% set stampText %}{% if today.fetchedAt %}Updated {{ today.fetchedAt | hhmm }} · rebuilt every 15 minutes{% else %}Sample values — run npm run fetch{% endif %}{% endset %}
-  {# LOCAL OFFERS BUTTON (5 Dec 2026): a count only, never a business name;
-     gold, not red (red is for alerts); absent when no offer is live. See
-     src/_data/offers.cjs and site.css, LOCAL OFFERS BUTTON. #}
-  {% set offersLabel %}{{ offers.live.length }} local {% if offers.live.length == 1 %}offer{% else %}offers{% endif %}{% endset %}
-  {% if onTodayCount > 0 %}
-  <div class="today-strip">
-    <span class="count"><strong>{{ onTodayCount }}</strong> {% if onTodayCount == 1 %}event{% else %}events{% endif %} on in Largs today</span>
-    <span class="stamp">{{ stampText }}</span>
-    <a class="pill" href="#on-today">See what’s on ↓</a>
-    {% if offers.live.length %}<a class="pill pill-offers" href="/offers/">{{ offersLabel }} →</a>{% endif %}
-  </div>
-  {% else %}
-  <div class="kicker{% if offers.live.length %} kicker-offers{% endif %}"><span class="stamp">{{ stampText }}</span>{% if offers.live.length %}<a class="pill-offers pill-alone" href="/offers/">{{ offersLabel }} →</a>{% endif %}</div>
-  {% endif %}
-  {# SIX AND FOUR (14 Nov 2026, later the same day): Fuel moved up to end
-     "Getting about", so the rows hold six and four. Even numbers mean no
-     tile is left on its own on a phone, where an odd last tile had to be
-     squashed into a short full-width strip -- and Trains and Fuel were the
-     two that got squashed. If Fuel is absent the first row has five and
-     Trains takes that strip again. #}
-  {# THE BOARD, 14 Nov 2026. Two named rows of five and a slim row of three.
-     "Getting about" is what people check before leaving the house; "The
-     water and the sky" is the rest. The three tiles that are only a link
-     (webcam, Waverley, overhead) sit in a slim row so they no longer leave
-     a ragged third row. Fuel can be absent (see its comment); the row then
-     holds four tiles and they share the width. The layout is in site.css
-     under .tiles-row and .tiles-slim. Each tile's own notes are unchanged. #}
-  <div class="board-groups">
-  <div class="board-group">
-  {# 2 Dec 2026: the two group labels are hidden from view and kept as
-     headings for screen readers. See site.css, TILE GROUP LABELS. #}
-  <h2 class="tile-group visually-hidden">Getting about</h2>
-  <div class="tiles tiles-row tiles-six">
-
-    <div class="tile">
-      <div class="label">Weather
-        {% if today.weather.ok %}<span class="badge live">live</span>{% else %}<span class="badge sample">sample</span>{% endif %}
-      </div>
-      {% if today.weather.ok %}
-      <div class="weather-row">{% if today.weather.code is defined %}{{ icons.weatherGlyph(today.weather.code, today.weather.isDay) }}{% endif %}<div class="figure">{{ today.weather.tempC }}°C</div></div>
-      <div class="sub">{{ today.weather.description }}{% if today.weather.feelsLine %} · {{ today.weather.feelsLine }}{% endif %}</div>
-      <div class="sub">{{ today.weather.windName or today.weather.windDir }}, <span class="mono">{{ today.weather.windMph }} mph</span></div>
-      {# The next eight hours, in two-hour blocks. The times are printed
-         rather than described: "next 8 hours" would be a rolling window
-         whose meaning slides through the day, and four glyphs under such
-         a heading read as four snapshots rather than four spans. #}
-      {% if today.weather.outlook and today.weather.outlook | length %}
-      <ol class="outlook" aria-label="The next eight hours">
-        {% for b in today.weather.outlook %}
-        <li>{{ icons.weatherGlyph(b.code, b.isDay, "outlook-glyph") }}<span class="mono">{{ b.hour }}</span></li>
-        {% endfor %}
-      </ol>
-      {% endif %}
-      {% else %}
-      <div class="figure">—</div>
-      <div class="sub">Live feed not fetched yet</div>
-      {% endif %}
-      {# DAYLIGHT (21 Nov 2026, moved here from its own tile). Outside the
-         weather test above on purpose: sunrise and sunset are astronomy and
-         can be right when the forecast is missing. #}
-      {% if today.weather.sunrise %}
-      <div class="wx-day">
-        {% if sunarc.ok %}
-        {# The whole day as a clock face: noon at the top, midnight at the
-           bottom, the sky-coloured share running sunrise to sunset — fat in
-           June, a sliver at Christmas. The portion boundaries ARE sunrise
-           and sunset. The sun rides the rim at the current time; after
-           dark it crosses the night portion as a pale dot, because a
-           yellow sun at midnight would be a lie. #}
-        <svg class="daylight-arc" viewBox="0 0 100 100" role="img"
-             aria-label="The day drawn as a circle, its daylight share coloured as sky{% if sunarc.day %}, with the sun at the current time{% endif %}">
-          <path d="{{ sunarc.dayPath }}" fill="var(--sky-tint)"/>
-          <path d="{{ sunarc.nightPath }}" fill="var(--slate-deep)" opacity=".82"/>
-          <circle cx="50" cy="50" r="38" fill="none" stroke="var(--slate)"
-                  stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-          <path d="M {{ sunarc.sunX }} {{ sunarc.sunY }} l 0.01 0" stroke="var(--card)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>
-          <path d="M {{ sunarc.sunX }} {{ sunarc.sunY }} l 0.01 0" stroke="{% if sunarc.day %}#D9A72E{% else %}#C9D2CF{% endif %}" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>
-        </svg>
-        {% endif %}
-        <div class="sub">Sunrise <span class="mono">{{ today.weather.sunrise }}</span><br>Sunset <span class="mono">{{ today.weather.sunset }}</span></div>
-      </div>
-      {% endif %}
-    </div>
-
-    {# Bins hero v3 — the pair follows the week, and the conditional bin says so
-       out loud. The coloured week is town-wide — bins.cjs verified the whole
-       town runs one phase — so the main bin needs no qualifier at all; brown
-       is the fortnightly half, so it names the calendar. Only the conditional
-       bin is labelled: a bare bin beside a labelled one reads as the
-       unconditional one, and at this tile's real width (about 194px on the
-       board, 164px on a phone) two captions cannot both be legible and
-       separated. Shrinking them to fit would undo the reason the coloured
-       bins exist. The sub-line answers the question the label raises,
-       because most people do not know their calendar letter.
-
-       The labels are aria-hidden and the alt text carries the same statement
-       as one sentence: two floating fragments read aloud, out of order and
-       out of context, would be worse than useless. This hero states a fact
-       rather than decorating one, so its alt says what it means.
-
-       Festive weeks assert no colour: ink bin, no labels. #}
-    <div class="tile">
-      <div class="label">Bins this week</div>
-      {# 2 Dec 2026: three states. A week in which a collection day moves
-         asserts no colour here ("Dates move"). A week with no brown at all
-         shows the one coloured bin. Otherwise the pair, with brown labelled
-         as half the town: the council's new calendars no longer carry the
-         letters 3A and 3B, so the tile no longer names them. #}
-      {% if bins.current.moved %}
-      <img class="tile-hero" src="/assets/img/bins-ink.png"
-           alt="Silhouette of a dustbin" width="560" height="420"
-           loading="lazy" decoding="async">
-      <div class="figure">Dates move</div>
-      <div class="sub">Festive collections this week · <a href="/bins/">bin days →</a></div>
-      {% elif bins.current.brownNone %}
-      <img class="tile-hero bin-solo" src="/assets/img/bin-{{ bins.current.colour }}.png"
-           alt="A {{ bins.current.name | lower }} dustbin at the kerb: {{ bins.current.name | lower }} for every street this week, and no brown bins"
-           width="385" height="480" loading="lazy" decoding="async">
-      <div class="figure">{{ bins.current.name }}</div>
-      <div class="sub">No brown bins this week · <a href="/bins/">bin days →</a></div>
-      {% else %}
-      <img class="tile-hero" src="{{ ("/assets/img/bins-" + bins.current.colour + "-brown.png") | fx }}"
-           alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for half the town"
-           width="720" height="420" loading="lazy" decoding="async">
-      {# No label under the brown bin: "half only" read as "half fill it". #}
-      <div class="figure">{{ bins.current.name }}</div>
-      <div class="sub">Brown too, for half the town · <a href="/bins/#brown-h">is it yours? →</a></div>
-      {% endif %}
-    </div>
-
-    {% set rw = today.roadworks %}
-    <div class="tile">
-      <div class="label">Roadworks
-        {% if rw.ok %}<span class="badge daily">daily</span>{% else %}<span class="badge sample">sample</span>{% endif %}
-      </div>
-      <img class="tile-hero" src="{{ "/assets/img/roadworks.png" | fx }}"
-           alt="Silhouette of a road worker leaning on a shovel" width="720" height="420"
-           loading="lazy" decoding="async">
-      {# No example works here any more. With twenty active, naming one is
-         arbitrary -- it was only ever the first in the list -- and it read
-         as THE roadworks rather than one of twenty. The sign says what the
-         tile is, the figure says how many, the page has the detail. #}
-      {% if rw.ok %}
-      <div class="figure">{% if rw.count == 0 %}None{% else %}{{ rw.count }} active{% endif %}</div>
-      {% else %}
-      <div class="figure">—</div>
-      <div class="sub">Register not read at the last build</div>
-      {% endif %}
-      <div class="sub"><a href="/roadworks/">see on map →</a></div>
-    </div>
-
-    {# Buses — McGill's timetable now, Stagecoach's 585 to follow. No figure
-       on purpose: "every 15 min" is true on a weekday until 16:30 and false
-       on a Sunday or after tea, and "next" needs the clock, which lives on
-       /buses/. So this tile is static, like everything on the board, and
-       the page does the computing. Hero: bus.png, Alison's pipeline.
-       Data notes in scripts/fetch-data.mjs (buses section). #}
-    <div class="tile">
-      <div class="label">Buses <span class="badge timetable">timetable</span></div>
-      <img class="tile-hero" src="{{ "/assets/img/bus.png" | fx }}"
-           alt="Silhouette of a single-deck bus" width="720" height="420"
-           loading="lazy" decoding="async">
-      <div class="sub">Glasgow, Greenock, Paisley and every stop in town · <a href="/buses/">next buses →</a></div>
-    </div>
-
-    {# LIVE FROM 2 Dec 2026. The tile is built saying "Usually hourly" (the
-       figure it could always stand behind; see the notes of 30 Aug 2026 in
-       the history of this file) and the reader's browser then asks
-       /api/trains for National Rail's board and shows the next train. The
-       "live" badge appears only once a board has arrived. The script sits
-       inside the tile so that it does not count as a tile in the grid. #}
-    <div class="tile" id="train-tile" data-api="/api/trains">
-      <div class="label">Trains <span class="badge live train-badge" hidden>live</span></div>
-      <img class="tile-hero" src="{{ "/assets/img/train-2.png" | fx }}"
-           alt="Silhouette of a steam express locomotive" width="720" height="420"
-           loading="lazy" decoding="async">
-      <div class="figure compact train-fig">Usually hourly</div>
-      <div class="sub train-sub">Largs to Glasgow Central</div>
-      <div class="sub train-links"><a href="/trains/">next departures →</a><a href="{{ site.links.rail }}">National Rail →</a></div>
-      <script>
-    (function () {
-      var el = document.getElementById("train-tile");
-      if (!el || !window.fetch) return;
-      var fig = el.querySelector(".train-fig"), sub = el.querySelector(".train-sub"), badge = el.querySelector(".train-badge");
-      function draw(d) {
-        if (!d || !d.ok || !d.trains) return;
-        var t = d.trains[0], next = d.trains[1];
-        badge.hidden = false;
-        if (!t) { fig.textContent = "None for " + (d.hours === 4 ? 4 : 2) + " hours"; fig.className = "figure compact train-fig"; sub.textContent = "Largs to Glasgow Central"; return; }
-        // 5 Dec 2026: a cancelled next train is its time struck through
-        // (as on the Trains page), with the first later train that is
-        // running named beneath. "cancelled" is red and bold (.train-off),
-        // so the line is built from pieces and not one string.
-        var off = function () { var b = document.createElement("strong"); b.className = "train-off"; b.textContent = "cancelled"; return b; };
-        var txt = function (s) { return document.createTextNode(s); };
-        var to = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 ";
-        fig.className = "figure train-fig" + (t.cancelled ? " is-off" : "");
-        fig.textContent = "";
-        sub.textContent = "";
-        if (t.cancelled) {
-          var gone = document.createElement("s"); gone.textContent = t.time; fig.appendChild(gone);
-          var run = null;
-          for (var i = 1; i < d.trains.length; i++) { if (!d.trains[i].cancelled) { run = d.trains[i]; break; } }
-          sub.appendChild(txt(to)); sub.appendChild(off());
-          sub.appendChild(txt(run ? " \u00b7 next " + run.time : " \u00b7 none running in the next " + (d.hours === 4 ? 4 : 2) + " hours"));
-          return;
-        }
-        fig.textContent = "Next " + t.time;
-        sub.appendChild(txt(to + (t.expected === "On time" ? "on time" : /^\d\d:\d\d$/.test(t.expected || "") ? "expected " + t.expected : (t.expected || "no report").toLowerCase())));
-        if (next) {
-          sub.appendChild(txt(" \u00b7 then " + next.time + (next.cancelled ? " " : "")));
-          if (next.cancelled) sub.appendChild(off());
-        }
-      }
-      function load() { fetch(el.getAttribute("data-api"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(draw).catch(function () {}); }
-      load();
-      setInterval(function () { if (!document.hidden) load(); }, 60000);
-    })();
-    </script>
-    </div>
-
-    {# Fuel. A door, not a gauge.
-
-       Deliberately NO price here. One number cannot answer its own
-       question -- "157.9p" prompts "is that good?" and does not say, so
-       the reader has to tap anyway and the number bought nothing. Two
-       numbers would answer it, but a range on the most-visited page,
-       every day, is the homepage passing daily comment on the only
-       forecourt in the town.
-
-       No label icon, because the tile body DRAWS its subject -- the same
-       rule that retired the weather cloud, the tide wave and the grey
-       bin. fuel() stays in tile-icons.njk for any other surface.
-
-       No status dot either: the dot answers "is this running normally",
-       and fuel has no such state, same as sea temperature and bins. The
-       badge is `sample` while the page runs on the frozen 23 August
-       pull, and flips on its own when `fixture` goes false. #}
-    {% if fuel and fuel.ok %}
-    <div class="tile">
-      <div class="label">Fuel
-        {% if fuel.fixture %}<span class="badge sample">sample</span>{% else %}<span class="badge daily">daily</span>{% endif %}
-      </div>
-      <img class="tile-hero" src="{{ "/assets/img/fuel-2.png" | fx }}"
-           alt="Silhouette of a forecourt fuel pump"
-           width="560" height="420" loading="lazy" decoding="async">
-      <div class="sub"><a href="/fuel/">local fuel prices →</a></div>
-    </div>
-    {% endif %}
-
-  </div>
-  </div>
-  <div class="board-group">
-  <h2 class="tile-group visually-hidden">The water, the sky and a puzzle</h2>
-  <div class="tiles tiles-row tiles-four">
-
-    {# THE NEXT BOAT (1 Dec 2026). The tile leads with the next sailing from
-       Largs, worked out by the script below from the timetable in
-       ferry.cjs and the Largs clock, so it is right between builds. It is
-       the timetable, not a reading of the boat: the line under it says so and the
-       status link is CalMac's. Without JavaScript, or with no timetable
-       held, the frequency line below stands as before. #}
-    <div class="tile" id="ferry-tile"{% if ferry.ok and ferry.times %} data-ferry='{{ { "weekday": ferry.times.weekday.largs, "sunday": ferry.times.sunday.largs, "noService": ferry.noService, "sundayOn": ferry.sundayOn } | dump }}'{% endif %}>
-      <div class="label">Cumbrae ferry</div>
-      <img class="tile-hero" src="{{ "/assets/img/ferry-2.png" | fx }}"
-           alt="Silhouette of a Clyde ferry under way" width="720" height="420"
-           loading="lazy" decoding="async">
-      {# The frequency comes from src/_data/ferry.cjs, a date-bounded table
-         read off CalMac's timetable PDFs, so the summer/winter flip is
-         automatic and a lapsed table says "See timetable" rather than
-         carrying an old figure (3 Nov 2026: the hand-written "every 20 min"
-         had outlived the summer timetable by two weeks). Add each new
-         timetable there as CalMac publishes it. #}
-      <div class="figure compact ferry-fig">{{ ferry.figure }}</div>
-      <div class="sub ferry-sub">Largs to Cumbrae Slip · {{ ferry.detail }}</div>
-      <div class="sub ferry-links"><a href="/ferry/">all times and fares →</a><a href="{{ site.links.calmacStatus }}">CalMac live status →</a></div>
-      {# The script sits inside the tile so that it does not count as a tile
-         in the grid (2 Dec 2026: as a sibling it made five children, and the
-         "odd last tile runs full width" rule stretched Games on a phone). #}
-      <script>
-      (function () {
-        var el = document.getElementById("ferry-tile");
-        if (!el || !el.getAttribute("data-ferry")) return;
-        var d;
-        try { d = JSON.parse(el.getAttribute("data-ferry")); } catch (e) { return; }
-        var fig = el.querySelector(".ferry-fig"), sub = el.querySelector(".ferry-sub");
-        function shift(iso, n) { var x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
-        function setFor(day) {
-          if (d.noService.indexOf(day) !== -1) return null;
-          var sun = new Date(day + "T12:00:00Z").getUTCDay() === 0 || d.sundayOn.indexOf(day) !== -1;
-          return sun ? d.sunday : d.weekday;
-        }
-        function tick() {
-          var time, day;
-          try {
-            var n = new Date();
-            time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
-            day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(n);
-          } catch (e) { return; }
-          if (!/^\d\d:\d\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
-          var today = setFor(day), tomorrow = setFor(shift(day, 1));
-          var left = (today || []).filter(function (t) { return t >= time; });
-          if (left.length) {
-            fig.classList.remove("compact");
-            fig.textContent = "Next " + left[0];
-            sub.textContent = left.length === 1 ? "From Largs \u00b7 timetable \u00b7 the last boat today"
-              : "From Largs \u00b7 timetable \u00b7 last boat " + today[today.length - 1];
-          } else {
-            fig.classList.add("compact");
-            fig.textContent = today ? "No more boats today" : "No ferry today";
-            sub.textContent = tomorrow ? "From Largs \u00b7 first tomorrow " + tomorrow[0] : "No ferry tomorrow";
-          }
-        }
-        tick();
-        setInterval(tick, 30000);
-      })();
-      </script>
-    </div>
-
-    {% set ev = today.tides.events or [] %}
-    {% set tidesOk = today.tides.ok and (ev | length) >= 3 %}
-    <div class="tile">
-      <div class="label">Tides
-        {% if tidesOk and today.tides.source == "ukho" %}<span class="badge live">live</span>{% elif tidesOk %}<span class="badge model">model</span>{% else %}<span class="badge sample">sample</span>{% endif %}
-      </div>
-      {% if tidesOk %}
-      <div class="figure">{{ ev[0].type }} {{ ev[0].time | hhmm }}</div>
-      <div class="sub">{{ ev[1].type }} <span class="mono">{{ ev[1].time | hhmm }}</span> · next {{ ev[2].type | lower }} <span class="mono">{{ ev[2].time | hhmm }}</span></div>
-      {% if today.tides.curve %}
-      <svg class="tide-curve" viewBox="0 0 {{ today.tides.curve.w }} {{ today.tides.curve.h }}"
-           preserveAspectRatio="none" role="img"
-           aria-label="Sea level over the next 24 hours — model estimate">
-        <polygon points="{{ today.tides.curve.area }}" fill="var(--foam-tint)"/>
-        <polyline points="{{ today.tides.curve.line }}" fill="none"
-                  stroke="var(--slate)" stroke-width="1.5"
-                  vector-effect="non-scaling-stroke"/>
-        {% if today.tides.curve.nowX %}
-        <path d="M {{ today.tides.curve.nowX }} {{ today.tides.curve.nowY }} l 0.01 0" stroke="var(--card)" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>
-        <path d="M {{ today.tides.curve.nowX }} {{ today.tides.curve.nowY }} l 0.01 0" stroke="var(--teal)" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"/>
-        {% endif %}
-      </svg>
-      {% endif %}
-      {% else %}
-      <div class="figure">—</div>
-      <div class="sub">Live feed not fetched yet</div>
-      {% endif %}
-    </div>
-
-    <div class="tile">
-      <div class="label">Sea temp.
-        {% if today.tides.seaTempC %}<span class="badge model">model</span>{% else %}<span class="badge sample">sample</span>{% endif %}
-      </div>
-      <img class="tile-hero" src="{{ "/assets/img/dookers-3.png" | fx }}"
-           alt="Silhouette of a group of sea swimmers in woolly hats"
-           width="720" height="420" loading="lazy" decoding="async">
-      {% if today.tides.seaTempC %}
-      <div class="figure">{{ today.tides.seaTempC }}°C</div>
-      <div class="sub">Firth of Clyde · Fairlie channel</div>
-      {% else %}
-      <div class="figure">—</div>
-      <div class="sub">Live feed not fetched yet</div>
-      {% endif %}
-      {# Scottish Water overflows: a one-line verdict and a door. The detail
-         (map, each outfall's last events, bathing water) is on /dookers/;
-         keeping this to one line keeps the tile level with its row (3 Nov
-         2026: four lines here left the Daylight tile floating in space).
-         "Indicated" is Scottish Water's word for what a monitor can know;
-         the line never says safe or unsafe. #}
-      {% set ov = today.overflows %}
-      <div class="sub">
-        {%- if ov and ov.ok and ov.active.length -%}
-          <span class="sea-active">Overflow indicated</span> at {{ ov.active[0].name }}{% if ov.active[0].start %} since <span class="mono">{{ ov.active[0].start | hhmm }}</span> {{ ov.active[0].start | dow }}{% endif %}
-        {%- elif ov and ov.ok and ov.recent.length -%}
-          <span class="sea-recent {{ ov.recent[0].recency }}">Overflow indicated</span> at {{ ov.recent[0].name }}, ended {{ ov.recent[0].agoText }}
-        {%- elif ov and ov.ok -%}
-          No overflow indicated in 48&nbsp;h
-        {%- else -%}
-          Tide, temperature and outfalls
-        {%- endif %} · <a href="/dookers/">dookers’ board →</a>
-      </div>
-    </div>
-
-    {# GAMES (21 Nov 2026). This slot was the Daylight tile; sunrise, sunset
-       and the dial now sit at the foot of the Weather tile. The games are
-       the one thing here people come back to every day, so they get a full
-       tile rather than a slim link. The logo is Ian's. Page: src/games.njk. #}
-    <div class="tile tile-games">
-      <div class="label">Games <span class="badge daily">daily</span></div>
-      <img class="tile-hero" src="{{ "/assets/img/games.png" | fx }}"
-           alt="A sudoku, a pencil, a crossword and a row of five letter tiles" width="720" height="577"
-           loading="lazy" decoding="async">
-      <div class="figure compact">Today’s puzzles</div>
-      <div class="sub">Crossword, sudoku and Wee Wurd · new at 6am · <a href="/games/">play →</a></div>
-    </div>
-
-  </div>
-  </div>
-  </div>
-  <div class="tiles-slim">
-
-    {# Harbour webcam — CMAL's camera at the Largs ferry slip. CMAL own
-       the harbour; CalMac only run the ferry. We LINK to CMAL's page and
-       never embed the Twitch player: it needs Twitch cookies and scripts,
-       and this page carries none. Not labelled "live" — the stream can
-       sit minutes behind, and its burned-in clock is only as good as the
-       encoder's. Courtesy email to webcams@cmassets.co.uk, Sep 2026
-       (also asked about a periodic still frame and the pier tide gauge). #}
-    <div class="tile tile-slim">
-      <img class="tile-thumb" src="/assets/img/webcam.png" alt="" width="720" height="420" loading="lazy" decoding="async">
-      <div class="label">Harbour webcam</div>
-      <div class="sub"><a href="{{ site.links.cmalWebcam }}" target="_blank" rel="noopener">watch the harbour →</a></div>
-    </div>
-
-    {# PS Waverley — the last seagoing paddle steamer, a Clyde icon.
-       Permanent tile: the link answers "where is she right now?"
-       wherever she is — Firth, Thames or south coast — so no location
-       is claimed and no season gate is needed. Identity verified from
-       her VesselFinder page, 12 Aug 2026: MMSI 232001540. #}
-    <div class="tile tile-slim">
-      <img class="tile-thumb" src="/assets/img/waverley.png" alt="" width="720" height="238" loading="lazy" decoding="async">
-      <div class="label">PS Waverley</div>
-      <div class="sub"><a href="{{ waverley.trackerUrl }}" target="_blank" rel="noopener">where is she right now? →</a></div>
-    </div>
-
-    {# Overhead — live aircraft within 20 nm, the Waverley's sibling
-       tile: her 1946 silhouette and a DC-3-era propliner, the aircraft
-       that shared her sky. Page and data notes in src/overhead.njk. #}
-    <div class="tile tile-slim">
-      <img class="tile-thumb" src="{{ "/assets/img/overhead.png" | fx }}" alt="" width="720" height="238" loading="lazy" decoding="async">
-      <div class="label">Overhead</div>
-      <div class="sub"><a href="/overhead/">what's up there right now? →</a></div>
-    </div>
-
-    {# Walks (7 Dec 2026): the council's core paths on a map. A slim tile:
-       it has no figure that changes, and a full tile does not fit the
-       board. The picture is Ian's. Page: src/walks.njk. #}
-    <div class="tile tile-slim">
-      <img class="tile-thumb" src="/assets/img/walks-2.png" alt="" width="553" height="540" loading="lazy" decoding="async">
-      <div class="label">Walks</div>
-      <div class="sub"><a href="/walks/">paths on a map →</a></div>
-    </div>
-
-  </div>
-  {# The honesty disclosure. Every tile carries a badge; this is the one
-     place that says what each badge means and how fresh the board is.
-     Native <details> — no JavaScript on the front page, by design. #}
-  <details class="updates-note">
-    <summary>About these updates</summary>
-    <div class="updates-body">
-      <p>This board rebuilds roughly every 15 minutes, on its own, whether or
-      not anyone is editing the site. Each tile says where its figure came
-      from, and nothing on this page is a guess — where a feed is not wired up
-      yet, the tile says so rather than showing a plausible number.</p>
-      <ul class="badge-key">
-        <li><span class="badge live">live</span> Fetched fresh at the last rebuild.</li>
-        <li><span class="badge daily">daily</span> From an official register, refreshed overnight.</li>
-        <li><span class="badge model">model</span> A computer model's estimate, not a reading from an instrument.</li>
-        <li><span class="badge timetable">timetable</span> A fixed published pattern, with a link out to live status.</li>
-        <li><span class="badge sample">sample</span> A placeholder, shown only until the real feed is connected.</li>
-      </ul>
-      <p class="updates-foot">Power cut notices use SP Energy Networks data
-      (SC389555), © Scottish Power Ltd, from the
-      <a href="https://spenergynetworks.opendatasoft.com/explore/assets/national-energy-outage-data/">SPEN Open Data Portal</a>
-      under the
-      <a href="https://spenergynetworks.opendatasoft.com/p/sp-energy-networks-open-data-licence/">SP Energy Networks Open Data Licence</a>
-      — filtered here to the Largs area and provided as-is, without
-      warranty. The notice hides itself whenever our last successful
-      check is more than thirty minutes old, and incidents affecting
-      fewer than five customers never appear in the feed at all, so the
-      absence of a notice is not an all-clear. If you are affected, call
-      <a href="tel:105">105</a>.</p>
-      <p class="updates-foot">Tide times here are an ocean-model estimate and
-      have measured 30 to 56 minutes early against the official predictions.
-      For anything that depends on the water — a crossing, a swim, a boat —
-      use <a href="https://easytide.admiralty.co.uk/">EasyTide</a>.</p>
-    </div>
-  </details>
-</section>
-
-{# ================= ON TODAY ================= #}
+{# ---------- EVENTS BAR ---------- #}
 {% set todayEvents = events.items | todayOnly %}
 {% set todayRegulars = events.regulars | regularsToday %}
-{% if (todayEvents | length) + (todayRegulars | length) > 0 %}
-<section class="board wrap" id="on-today" aria-labelledby="today-events-h">
-  <div class="ontoday">
-  <h2 id="today-events-h">On today</h2>
-  {% for e in todayEvents %}
-  <article class="event">
-    <div class="when">
-      <div class="dow">{{ e.badgeTop }}</div>
-      {# badgeDom, not e.date: a multi-day event running today must show
-         today, not the day it started. Set in todayOnly. #}
-      <div class="dom">{{ e.badgeDom or (e.date | dom) }}</div>
+{% set onTodayCount = (todayEvents | length) + (todayRegulars | length) %}
+<section class="t-evbar-band t-dark" aria-label="Today at a glance">
+  <div class="wrap t-evbar">
+    {% if onTodayCount > 0 %}
+    <div class="t-evcount">
+      <span class="t-evnum num">{{ onTodayCount }}</span>
+      <span class="t-evtext">{% if onTodayCount == 1 %}event{% else %}events{% endif %} on in Largs today</span>
     </div>
-    <div class="event-body">
-      {# NO IMAGES HERE, deliberately. Everything on this board answers a
-         question about today — an event poster does not, and it would be the
-         only photograph among the site's own illustrations. It also referenced
-         a class that no longer exists, so it would have rendered a full-size
-         poster mid-board on 6 September. What's on carries the image. #}
-      <h3>{{ e.title }}</h3>
-      <div class="meta">{{ e.venue | upper }} · {{ e.time | upper }}</div>
-      <p>{{ e.blurb }}</p>
-    </div>
-  </article>
-  {% endfor %}
-
-  {# Regular classes and clubs meeting today. Same .event markup as
-     above so they read as one list — the time takes the place of the
-     date block, since a weekly class has no date to show. #}
-  {# Regulars that share an `org` collapse to one line — an organisation
-     with a dozen classes on a Tuesday would otherwise fill the board.
-     What's on lists every one of them. #}
-  {% set dayShort = {"monday":"Mon","tuesday":"Tue","wednesday":"Wed","thursday":"Thu","friday":"Fri","saturday":"Sat","sunday":"Sun"} %}
-  {% set orgsSeen = [] %}
-  {% for r in todayRegulars %}
-  {% if r.org and r.org.name %}
-    {% if r.org.name not in orgsSeen %}
-    {% set orgsSeen = (orgsSeen.push(r.org.name), orgsSeen) %}
-    {% set mine = [] %}
-    {% for x in todayRegulars %}{% if x.org and x.org.name == r.org.name %}{% set mine = (mine.push(x), mine) %}{% endif %}{% endfor %}
-  <article class="event">
-    <div class="when">
-      <div class="dow">Every</div>
-      <div class="dom">{{ dayShort[r.weekday] }}</div>
-    </div>
-    <div class="event-body">
-      <h3>{{ r.org.name }} — {{ mine | length }} {% if (mine | length) == 1 %}activity{% else %}activities{% endif %} today</h3>
-      <div class="meta">{% for x in mine %}{{ x.title | upper }}{% if not loop.last %} · {% endif %}{% endfor %}</div>
-      <p><a href="/whats-on/#regulars-{{ r.weekday | lower }}">Times and venues on What's on →</a></p>
-    </div>
-  </article>
     {% endif %}
-  {% else %}
-  <article class="event">
-    <div class="when">
-      <div class="dow">Every</div>
-      <div class="dom">{{ dayShort[r.weekday] }}</div>
+    <div class="t-evside">
+      {% if onTodayCount > 0 %}<a class="t-btn" href="#on-today"><span>See what’s on ↓</span></a>{% endif %}
+      {% if offers.live.length %}<a class="t-btn t-btn-gold" href="/offers/"><span>{{ offers.live.length }} local {% if offers.live.length == 1 %}offer{% else %}offers{% endif %}&nbsp;→</span></a>{% endif %}
+      <div class="t-evmeta">
+        <span class="num">{% if today.fetchedAt %}Updated {{ today.fetchedAt | hhmm }} · rebuilt every 15 minutes{% else %}Sample values — run npm run fetch{% endif %}</span>
+        {# Phones only (hidden from 900px in the CSS). "Dismiss" is
+           remembered in the reader's own browser under the key largs-hs
+           and nowhere else; the privacy page says so. With storage
+           blocked the line simply comes back next time. #}
+        <p class="t-hs" id="hs"><span>Put Largs on your home screen: <a href="#home-screen">how? ↓</a></span><button type="button" id="hs-x">Dismiss ×</button></p>
+        <script>
+        (function () {
+          var hs = document.getElementById("hs");
+          if (!hs) return;
+          try { if (localStorage.getItem("largs-hs") === "1") hs.hidden = true; } catch (e) {}
+          document.getElementById("hs-x").addEventListener("click", function () {
+            hs.hidden = true;
+            try { localStorage.setItem("largs-hs", "1"); } catch (e) {}
+          });
+        })();
+        </script>
+      </div>
     </div>
-    <div class="event-body">
-      <h3>{{ r.title }}</h3>
-      <div class="meta">{% if r.venue %}{{ r.venue | upper }}{% endif %}{% if r.venue and r.time %} · {% endif %}{% if r.time %}{{ r.time | upper }}{% endif %}</div>
-      {% if r.blurb %}<p>{{ r.blurb }}</p>{% endif %}
+  </div>
+</section>
+
+{# ---------- EVERYDAY ESSENTIALS ---------- #}
+<section class="t-b-green" aria-labelledby="h-essentials">
+  <div class="wrap t-band">
+    <div class="t-sech">
+      <span class="t-sech-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M12 5h7l2 2.5-2 2.5h-7M12 12H5l-2 2.5L5 17h7"/></svg></span>
+      <h2 class="hd" id="h-essentials">Everyday essentials</h2>
     </div>
-  </article>
-  {% endif %}
-  {% endfor %}
 
-  {# Every other tile on this board ends with a way onward — "see on map",
-     "bin days", "local fuel prices". On today had none: a reader could see
-     what was happening and had nowhere to go for the detail, the booking
-     link or the poster. One link for the section rather than one per event,
-     because the board is deliberately terse and What's on is where the
-     detail lives.
+    <div class="g2">
+      {# THE NEXT BOAT. Worked out in the reader's browser from the
+         timetable in ferry.cjs and the Largs clock, so it is right between
+         builds; it is the timetable, not a reading of the boat, and the
+         badge says so. Without JavaScript the frequency line stands.
+         Coral once the last boat has gone, or on a day with no ferry. #}
+      <article class="tile" id="ferry-tile"{% if ferry.ok and ferry.times %} data-ferry='{{ { "weekday": ferry.times.weekday.largs, "sunday": ferry.times.sunday.largs, "noService": ferry.noService, "sundayOn": ferry.sundayOn } | dump }}'{% endif %}>
+        <div class="tile-top"><h3>Cumbrae ferry</h3><span class="bdg">Timetable</span></div>
+        <div class="tile-mid">
+          <div class="tile-txt">
+            <span class="lbl ferry-lbl" hidden>Next</span>
+            <div class="big is-words ferry-fig">{{ ferry.figure }}</div>
+            <span class="in ferry-in" hidden></span>
+          </div>
+          <div class="tile-art art-14"><img src="{{ "/assets/img/ferry-2.png" | fx }}" alt="Silhouette of a Clyde ferry under way" width="720" height="420" decoding="async"></div>
+        </div>
+        <div class="tile-sub ferry-sub">Largs to Cumbrae Slip · {{ ferry.detail }}</div>
+        <div class="tile-links"><a href="/ferry/">all times and fares&nbsp;→</a><a href="{{ site.links.calmacStatus }}">CalMac live status&nbsp;→</a></div>
+        <script>
+        (function () {
+          var el = document.getElementById("ferry-tile");
+          if (!el || !el.getAttribute("data-ferry")) return;
+          var d;
+          try { d = JSON.parse(el.getAttribute("data-ferry")); } catch (e) { return; }
+          var fig = el.querySelector(".ferry-fig"), sub = el.querySelector(".ferry-sub"),
+              lbl = el.querySelector(".ferry-lbl"), inn = el.querySelector(".ferry-in");
+          function shift(iso, n) { var x = new Date(iso + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+          function setFor(day) {
+            if (d.noService.indexOf(day) !== -1) return null;
+            var sun = new Date(day + "T12:00:00Z").getUTCDay() === 0 || d.sundayOn.indexOf(day) !== -1;
+            return sun ? d.sunday : d.weekday;
+          }
+          function mins(t) { return Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)); }
+          function away(n) { return n < 1 ? "now" : n < 60 ? "in " + n + " min" : "in " + Math.floor(n / 60) + " h " + (n % 60) + " min"; }
+          function line(words, time) {
+            sub.textContent = words;
+            if (time) { var b = document.createElement("strong"); b.textContent = time; sub.appendChild(b); }
+          }
+          function tick() {
+            var time, day;
+            try {
+              var n = new Date();
+              time = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(n);
+              day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(n);
+            } catch (e) { return; }
+            if (!/^\d\d:\d\d$/.test(time) || !/^\d{4}-\d\d-\d\d$/.test(day)) return;
+            var today = setFor(day), tomorrow = setFor(shift(day, 1));
+            var left = (today || []).filter(function (t) { return t >= time; });
+            if (left.length) {
+              el.classList.remove("is-alert");
+              lbl.hidden = false; inn.hidden = false;
+              fig.classList.remove("is-words");
+              fig.textContent = left[0];
+              inn.textContent = away(mins(left[0]) - mins(time));
+              if (left.length === 1) line("From Largs \u00b7 the last boat today");
+              else line("From Largs \u00b7 last boat ", today[today.length - 1]);
+            } else {
+              el.classList.add("is-alert");
+              lbl.hidden = true; inn.hidden = true;
+              fig.classList.add("is-words");
+              fig.textContent = today ? "No more boats today" : "No ferry today";
+              if (tomorrow) line("From Largs \u00b7 first tomorrow ", tomorrow[0]);
+              else line("No ferry tomorrow");
+            }
+          }
+          tick();
+          setInterval(tick, 30000);
+        })();
+        </script>
+      </article>
 
-     It lands on today, not the top of the page: whoever clicks it
-     from On today wants today's times, and the regulars list starts
-     on Monday. On a day with a dated event it goes to the events
-     list, which is in date order so today is at the top; otherwise
-     to today's heading in the regulars. The "Times and venues"
-     links above land on the same heading. 6 Oct 2026. #}
-  <p class="sub board-more"><a href="/whats-on/#{% if todayEvents | length %}events{% else %}regulars-{{ todayRegulars[0].weekday | lower }}{% endif %}">Today’s events on What’s on →</a></p>
+      {# TRAINS. Built saying "Usually hourly"; the reader's browser then
+         asks /api/trains for National Rail's board. The Live badge appears
+         only once a board has arrived. Coral when the next train is
+         cancelled: its time is struck through and the next one running is
+         named. National Rail is credited by the link, as everywhere. #}
+      <article class="tile" id="train-tile" data-api="/api/trains">
+        <div class="tile-top"><h3>Trains</h3><span class="bdg bdg-live train-badge" hidden>Live</span></div>
+        <div class="tile-mid">
+          <div class="tile-txt">
+            <span class="lbl train-lbl" hidden>Next</span>
+            <div class="big is-words train-fig">Usually hourly</div>
+            <span class="in train-in" hidden></span>
+          </div>
+          <div class="tile-art art-14"><img src="{{ "/assets/img/train-2.png" | fx }}" alt="Silhouette of a steam express locomotive" width="720" height="420" decoding="async"></div>
+        </div>
+        <div class="tile-sub train-sub">Largs to Glasgow Central</div>
+        <div class="tile-links"><a href="/trains/">next departures&nbsp;→</a><a href="{{ site.links.rail }}">National Rail&nbsp;→</a></div>
+        <script>
+        (function () {
+          var el = document.getElementById("train-tile");
+          if (!el || !window.fetch) return;
+          var fig = el.querySelector(".train-fig"), sub = el.querySelector(".train-sub"),
+              badge = el.querySelector(".train-badge"), lbl = el.querySelector(".train-lbl"), inn = el.querySelector(".train-in");
+          function nowMins() {
+            try {
+              var t = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+              return /^\d\d:\d\d$/.test(t) ? Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)) : null;
+            } catch (e) { return null; }
+          }
+          function away(hhmm) {
+            var now = nowMins();
+            if (now === null || !/^\d\d:\d\d$/.test(hhmm || "")) return "";
+            var n = Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) - now;
+            if (n < -720) n += 1440;           // a train after midnight
+            if (n < 0) return "";
+            return n < 1 ? "now" : n < 60 ? "in " + n + " min" : "in " + Math.floor(n / 60) + " h " + (n % 60) + " min";
+          }
+          function txt(s) { return document.createTextNode(s); }
+          function strong(s, cls) { var b = document.createElement("strong"); if (cls) b.className = cls; b.textContent = s; return b; }
+          function draw(d) {
+            if (!d || !d.ok || !d.trains) return;
+            var t = d.trains[0], next = d.trains[1], hours = d.hours === 4 ? 4 : 2;
+            badge.hidden = false;
+            el.classList.remove("is-alert");
+            lbl.hidden = true; inn.hidden = true;
+            fig.textContent = ""; sub.textContent = "";
+            if (!t) {
+              fig.className = "big is-words train-fig";
+              fig.textContent = "None for " + hours + " hours";
+              sub.textContent = "Largs to Glasgow Central";
+              return;
+            }
+            var to = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 ";
+            fig.className = "big train-fig";
+            lbl.hidden = false;
+            if (t.cancelled) {
+              el.classList.add("is-alert");
+              var gone = document.createElement("s"); gone.textContent = t.time; fig.appendChild(gone);
+              var run = null;
+              for (var i = 1; i < d.trains.length; i++) { if (!d.trains[i].cancelled) { run = d.trains[i]; break; } }
+              sub.appendChild(txt(to)); sub.appendChild(strong("cancelled"));
+              sub.appendChild(txt(run ? " \u00b7 next " + run.time : " \u00b7 none running in the next " + hours + " hours"));
+              return;
+            }
+            fig.textContent = t.time;
+            var late = /^\d\d:\d\d$/.test(t.expected || "");
+            var gap = away(late ? t.expected : t.time);
+            if (gap) { inn.textContent = gap; inn.hidden = false; }
+            sub.appendChild(txt(to));
+            if (t.expected === "On time") sub.appendChild(strong("on time", "ok"));
+            else sub.appendChild(strong(late ? "expected " + t.expected : (t.expected || "no report").toLowerCase()));
+            if (next) {
+              sub.appendChild(txt(" \u00b7 then " + next.time + (next.cancelled ? " " : "")));
+              if (next.cancelled) sub.appendChild(strong("cancelled"));
+            }
+          }
+          function load() { fetch(el.getAttribute("data-api"), { cache: "no-store" }).then(function (r) { return r.json(); }).then(draw).catch(function () {}); }
+          load();
+          setInterval(function () { if (!document.hidden) load(); }, 60000);
+        })();
+        </script>
+      </article>
+    </div>
+
+    {% set fuelOk = fuel and fuel.ok %}
+    <div class="g4{% if not fuelOk %} g3{% endif %}">
+      {% set rw = today.roadworks %}
+      <article class="tile">
+        <div class="tile-top"><h3>Roadworks</h3>{% if rw.ok %}<span class="bdg">Daily</span>{% else %}<span class="bdg bdg-sample">Sample</span>{% endif %}</div>
+        <div class="tile-mid">
+          <div class="tile-txt">
+            {% if rw.ok and rw.count == 0 %}<div class="big">None</div>
+            {% elif rw.ok %}<div class="figrow"><div class="big">{{ rw.count }}</div><span class="figunit">active</span></div>
+            {% else %}<div class="big">—</div><div>Register not read at the last build</div>{% endif %}
+          </div>
+          <div class="tile-art"><img src="{{ "/assets/img/roadworks.png" | fx }}" alt="Silhouette of a road worker leaning on a shovel" width="720" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/roadworks/">see on map&nbsp;→</a>
+      </article>
+
+      {# No figure, on purpose: the old page says why. #}
+      <article class="tile">
+        <div class="tile-top"><h3>Buses</h3><span class="bdg">Timetable</span></div>
+        <div class="tile-mid">
+          <div class="tile-txt"><div class="tile-say">Glasgow, Greenock, Paisley and every stop in town</div></div>
+          <div class="tile-art art-11"><img src="{{ "/assets/img/bus.png" | fx }}" alt="Silhouette of a single-deck bus" width="720" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/buses/">next buses&nbsp;→</a>
+      </article>
+
+      {# FUEL. A count and a door, still no price (the old page says why).
+         Badged Live: Ian's decision, 9 Dec 2026, that a five-minute poll
+         counts. The count is the number of forecourts in the list the
+         Fuel page opens with. #}
+      {% if fuelOk %}
+      <article class="tile">
+        <div class="tile-top"><h3>Fuel</h3>{% if fuel.fixture %}<span class="bdg bdg-sample">Sample</span>{% else %}<span class="bdg bdg-live">Live</span>{% endif %}</div>
+        <div class="tile-mid">
+          <div class="tile-txt">
+            {% if fuel.count %}<div class="figrow"><div class="big">{{ fuel.count }}</div><span class="figunit">{% if fuel.count == 1 %}forecourt{% else %}forecourts{% endif %}</span></div>
+            <div>cheapest first</div>{% endif %}
+          </div>
+          <div class="tile-art"><img src="{{ "/assets/img/fuel-2.png" | fx }}" alt="Silhouette of a forecourt fuel pump" width="560" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/fuel/">local fuel prices&nbsp;→</a>
+      </article>
+      {% endif %}
+
+      {# BINS. The tile takes the colour of the week's bin, and says the
+         colour in words too. Three states, as on the old page: a week whose
+         days move asserts no colour; a week with no brown shows the one
+         bin; otherwise the pair. It never says "out": the day differs
+         street by street, and the Bins page has it. #}
+      {% if bins.current.moved %}
+      <article class="tile">
+        <div class="tile-top"><h3>Bins this week</h3></div>
+        <div class="tile-mid">
+          <div class="tile-txt"><div class="big is-words">Dates move</div><div>Festive collections this week</div></div>
+          <div class="tile-art art-16"><img src="/assets/img/bins-ink.png" alt="Silhouette of a dustbin" width="560" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/bins/">bin days&nbsp;→</a>
+      </article>
+      {% elif bins.current.brownNone %}
+      <article class="tile is-tint bin-solo bin-{{ bins.current.colour }}">
+        <div class="tile-top"><h3>Bins this week</h3></div>
+        <div class="tile-mid">
+          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>No brown bins this week</div></div>
+          <div class="tile-art"><img src="/assets/img/bin-{{ bins.current.colour }}.png" alt="A {{ bins.current.name | lower }} dustbin at the kerb: {{ bins.current.name | lower }} for every street this week, and no brown bins" width="385" height="480" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/bins/">bin days&nbsp;→</a>
+      </article>
+      {% else %}
+      <article class="tile is-tint bin-{{ bins.current.colour }}">
+        <div class="tile-top"><h3>Bins this week</h3></div>
+        <div class="tile-mid">
+          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>Brown too, for half the town</div></div>
+          <div class="tile-art art-11"><img src="{{ ("/assets/img/bins-" + bins.current.colour + "-brown.png") | fx }}" alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for half the town" width="720" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <a href="/bins/#brown-h">is it yours?&nbsp;→</a>
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ---------- SEA AND SKY ---------- #}
+<section class="t-b-cream" aria-labelledby="h-sea">
+  <div class="wrap t-band">
+    <div class="t-sech">
+      <span class="t-sech-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0M3 13c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0M3 18c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"/></svg></span>
+      <h2 class="hd" id="h-sea">Sea and sky</h2>
+    </div>
+    <div class="sea">
+
+      <article class="tile wx">
+        <div class="tile-top"><h3>Weather</h3>{% if today.weather.ok %}<span class="bdg bdg-live">Live</span>{% else %}<span class="bdg bdg-sample">Sample</span>{% endif %}</div>
+        {% if today.weather.ok %}
+        <div class="wx-now">
+          <div class="wx-temp">{{ today.weather.tempC }}°C</div>
+          <div class="wx-words">
+            <strong>{{ today.weather.description }}</strong>
+            {% if today.weather.feelsLine %}<span>{{ today.weather.feelsLine }}</span>{% endif %}
+            <span>{{ today.weather.windName or today.weather.windDir }}, <span class="num">{{ today.weather.windMph }} mph</span></span>
+          </div>
+        </div>
+        {# The next eight hours in two-hour blocks, the times printed. #}
+        {% if today.weather.outlook and today.weather.outlook | length %}
+        <ol class="wx-hours" aria-label="The next eight hours">
+          {% for b in today.weather.outlook %}<li>{{ icons.weatherGlyph(b.code, b.isDay, "wx-glyph") }}<span>{{ b.hour }}</span></li>{% endfor %}
+        </ol>
+        {% endif %}
+        {% else %}
+        <div class="wx-now"><div class="wx-temp">—</div><div class="wx-words"><span>Live feed not fetched yet</span></div></div>
+        {% endif %}
+        {# DAYLIGHT. The whole day as a bar, midnight to midnight: the pale
+           stretch runs from sunrise to sunset, so its width is the day's
+           share of daylight, and the gold mark is the time of the last
+           build. Outside the weather test on purpose: sunrise and sunset
+           are astronomy, and can be right when the forecast is missing. #}
+        {% if today.weather.sunrise and today.weather.sunset %}
+        {% set sr = today.weather.sunrise %}{% set ss = today.weather.sunset %}
+        {% set riseM = (sr.substring(0, 2) | int) * 60 + (sr.substring(3, 5) | int) %}
+        {% set setM = (ss.substring(0, 2) | int) * 60 + (ss.substring(3, 5) | int) %}
+        {% set nowS = buildTime | hhmm %}
+        {% set nowM = (nowS.substring(0, 2) | int) * 60 + (nowS.substring(3, 5) | int) %}
+        <div class="wx-day">
+          {% if setM > riseM %}
+          <div class="wx-bar" role="img" aria-label="The day as a bar from midnight to midnight, with the hours of daylight pale and a mark at the time of the last update">
+            <div class="wx-bar-day" style="left:{{ (riseM / 14.4) | round(1) }}%;width:{{ ((setM - riseM) / 14.4) | round(1) }}%"></div>
+            <div class="wx-bar-now" style="left:{{ (nowM / 14.4) | round(1) }}%"></div>
+          </div>
+          {% endif %}
+          <div class="wx-sun"><span>Sunrise <strong>{{ sr }}</strong></span><span>Sunset <strong>{{ ss }}</strong></span></div>
+        </div>
+        {% endif %}
+      </article>
+
+      {% set ev = today.tides.events or [] %}
+      {% set tidesOk = today.tides.ok and (ev | length) >= 3 %}
+      <article class="tile tide t-dark">
+        <div class="tile-top"><h3>Tides</h3>{% if tidesOk and today.tides.source == "ukho" %}<span class="bdg bdg-live">Live</span>{% elif tidesOk %}<span class="bdg">Model</span>{% else %}<span class="bdg bdg-sample">Sample</span>{% endif %}</div>
+        {% if tidesOk %}
+        <div class="tide-top">
+          <div class="tide-next"><span class="lbl">{{ ev[0].type }}</span><div class="big">{{ ev[0].time | hhmm }}</div></div>
+          <div class="tide-then">{{ ev[1].type }} <strong>{{ ev[1].time | hhmm }}</strong><br>next {{ ev[2].type | lower }} <strong>{{ ev[2].time | hhmm }}</strong></div>
+        </div>
+        {% if today.tides.curve %}
+        {% set c = today.tides.curve %}
+        <div class="tide-curve" role="img" aria-label="Sea level over the next 24 hours, a model estimate{% if c.nowX %}, with a mark at the time of the last update{% endif %}">
+          <svg aria-hidden="true" viewBox="0 0 {{ c.w }} {{ c.h }}" preserveAspectRatio="none">
+            <polygon points="{{ c.area }}" fill="#3E7C8C"/>
+            <polyline points="{{ c.line }}" fill="none" stroke="#C5DDD3" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          </svg>
+          {% if c.nowX %}<span class="tide-dot" style="left:{{ (c.nowX / c.w * 100) | round(1) }}%;top:{{ (c.nowY / c.h * 100) | round(1) }}%"></span>{% endif %}
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="tide-top"><div class="tide-next"><div class="big">—</div></div><div class="tide-then">Live feed not fetched yet</div></div>
+        {% endif %}
+      </article>
+
+      {# SEA TEMPERATURE and the overflow line. "Indicated" is Scottish
+         Water's word for what a monitor can know; the line never says
+         safe or unsafe (the old page has the full note). #}
+      <article class="tile dook">
+        <div class="tile-top"><h3>Sea temp.</h3>{% if today.tides.seaTempC %}<span class="bdg">Model</span>{% else %}<span class="bdg bdg-sample">Sample</span>{% endif %}</div>
+        <div class="tile-mid">
+          <div class="tile-txt"><div class="big">{% if today.tides.seaTempC %}{{ today.tides.seaTempC }}°C{% else %}—{% endif %}</div></div>
+          <div class="tile-art"><img src="{{ "/assets/img/dookers-3.png" | fx }}" alt="Silhouette of a group of sea swimmers in woolly hats" width="720" height="420" loading="lazy" decoding="async"></div>
+        </div>
+        <div>{% if today.tides.seaTempC %}Firth of Clyde · Fairlie channel{% else %}Live feed not fetched yet{% endif %}</div>
+        {% set ov = today.overflows %}
+        <div class="tile-foot tile-sub">
+          {%- if ov and ov.ok and ov.active.length -%}
+            <span class="sea-active">Overflow indicated</span> at {{ ov.active[0].name }}{% if ov.active[0].start %} since {{ ov.active[0].start | hhmm }} {{ ov.active[0].start | dow }}{% endif %}
+          {%- elif ov and ov.ok and ov.recent.length -%}
+            <span class="sea-recent">Overflow indicated</span> at {{ ov.recent[0].name }}, ended {{ ov.recent[0].agoText }}
+          {%- elif ov and ov.ok -%}
+            No overflow indicated in 48&nbsp;h
+          {%- else -%}
+            Tide, temperature and outfalls
+          {%- endif %} · <a href="/dookers/">dookers’ board&nbsp;→</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+{# ---------- EXPLORE AND PLAY ---------- #}
+<section class="t-b-green" aria-labelledby="h-explore">
+  <div class="wrap t-band" style="padding-bottom:28px">
+    <div class="t-sech">
+      <span class="t-sech-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>
+      <h2 class="hd" id="h-explore">Explore and play</h2>
+    </div>
+    <div class="look">
+      <article class="tile gm">
+        <div class="tile-top"><h3>Games</h3><span class="bdg">Daily</span></div>
+        <div class="tile-mid">
+          <div class="tile-txt">
+            <div class="big">Today’s puzzles</div>
+            <div class="tile-foot">Crossword, sudoku and Wee Wurd · new at 6am · <a href="/games/">play&nbsp;→</a></div>
+          </div>
+          <div class="tile-art"><img src="{{ "/assets/img/games.png" | fx }}" alt="A sudoku, a pencil, a crossword and a row of five letter tiles" width="720" height="577" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+      {# The four that are a picture and a door. The webcam is CMAL's page
+         and Waverley's tracker is VesselFinder's: links out, never embeds
+         (the old page has the reasons). #}
+      <article class="tile sm">
+        <div class="sm-art"><img src="/assets/img/webcam.png" alt="" width="720" height="420" loading="lazy" decoding="async"></div>
+        <h3>Harbour webcam</h3>
+        <a href="{{ site.links.cmalWebcam }}" target="_blank" rel="noopener">watch&nbsp;→</a>
+      </article>
+      <article class="tile sm">
+        <div class="sm-art"><img src="/assets/img/waverley.png" alt="" width="720" height="238" loading="lazy" decoding="async"></div>
+        <h3>PS Waverley</h3>
+        <a href="{{ waverley.trackerUrl }}" target="_blank" rel="noopener">where is she?&nbsp;→</a>
+      </article>
+      <article class="tile sm">
+        <div class="sm-art"><img src="{{ "/assets/img/overhead.png" | fx }}" alt="" width="720" height="238" loading="lazy" decoding="async"></div>
+        <h3>Overhead</h3>
+        <a href="/overhead/">what’s up there?&nbsp;→</a>
+      </article>
+      <article class="tile sm">
+        <div class="sm-art"><img src="/assets/img/walks-2.png" alt="" width="553" height="540" loading="lazy" decoding="async"></div>
+        <h3>Walks</h3>
+        <a href="/walks/">paths on a map&nbsp;→</a>
+      </article>
+    </div>
+    {# The honesty disclosure from the old page: what each badge means and how
+       fresh the board is. One change: "Live" now also covers what the
+       reader's own browser fetches (trains). A native <details>. #}
+    <details class="t-updates">
+      <summary>About these updates</summary>
+      <div class="t-updates-body">
+        <p>This board rebuilds roughly every 15 minutes, on its own, whether or
+        not anyone is editing the site. Each tile says where its figure came
+        from, and nothing on this page is a guess — where a feed is not wired up
+        yet, the tile says so rather than showing a plausible number.</p>
+        <ul class="t-key">
+          <li><span class="bdg bdg-live">Live</span> <span>Fetched fresh at the last rebuild, or by your browser as you look.</span></li>
+          <li><span class="bdg">Daily</span> <span>From an official register, refreshed overnight.</span></li>
+          <li><span class="bdg">Model</span> <span>A computer model's estimate, not a reading from an instrument.</span></li>
+          <li><span class="bdg">Timetable</span> <span>A fixed published pattern, with a link out to live status.</span></li>
+          <li><span class="bdg bdg-sample">Sample</span> <span>A placeholder, shown only until the real feed is connected.</span></li>
+        </ul>
+        <p>Power cut notices use SP Energy Networks data
+        (SC389555), © Scottish Power Ltd, from the
+        <a href="https://spenergynetworks.opendatasoft.com/explore/assets/national-energy-outage-data/">SPEN Open Data Portal</a>
+        under the
+        <a href="https://spenergynetworks.opendatasoft.com/p/sp-energy-networks-open-data-licence/">SP Energy Networks Open Data Licence</a>
+        — filtered here to the Largs area and provided as-is, without
+        warranty. The notice hides itself whenever our last successful
+        check is more than thirty minutes old, and incidents affecting
+        fewer than five customers never appear in the feed at all, so the
+        absence of a notice is not an all-clear. If you are affected, call
+        <a href="tel:105">105</a>.</p>
+        <p>Tide times here are an ocean-model estimate and
+        have measured 30 to 56 minutes early against the official predictions.
+        For anything that depends on the water — a crossing, a swim, a boat —
+        use <a href="https://easytide.admiralty.co.uk/">EasyTide</a>.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+{# ---------- ON TODAY ---------- #}
+{# Dated events first, then the regular classes and clubs; regulars that
+   share an organisation collapse to one entry with a chip for each
+   activity. No posters here: What's on carries them. The section is
+   absent on a day with nothing on, and so are the count and the
+   "See what's on" button in the bar above. #}
+{% if onTodayCount > 0 %}
+<section class="t-b-cream" id="on-today" aria-labelledby="h-today">
+  <div class="wrap t-band">
+    <div class="t-sech">
+      <span class="t-sech-i"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+      <h2 class="hd" id="h-today">On today</h2>
+    </div>
+    <div class="t-ontoday">
+      {% for e in todayEvents %}
+      <article class="t-ev">
+        <div class="t-ev-when"><span>{{ e.badgeTop }}</span><span>{{ e.badgeDom or (e.date | dom) }}</span></div>
+        <div class="t-ev-body">
+          <h3>{{ e.title }}</h3>
+          <div class="t-ev-meta">{{ e.venue }}{% if e.venue and e.time %} · {% endif %}{{ e.time }}</div>
+          {% if e.blurb %}<p>{{ e.blurb }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      {% set dayShort = {"monday":"Mon","tuesday":"Tue","wednesday":"Wed","thursday":"Thu","friday":"Fri","saturday":"Sat","sunday":"Sun"} %}
+      {% set orgsSeen = [] %}
+      {% for r in todayRegulars %}
+      {% if r.org and r.org.name %}
+        {% if r.org.name not in orgsSeen %}
+        {% set orgsSeen = (orgsSeen.push(r.org.name), orgsSeen) %}
+        {% set mine = [] %}
+        {% for x in todayRegulars %}{% if x.org and x.org.name == r.org.name %}{% set mine = (mine.push(x), mine) %}{% endif %}{% endfor %}
+      <article class="t-ev">
+        <div class="t-ev-when"><span>Every</span><span>{{ dayShort[r.weekday] }}</span></div>
+        <div class="t-ev-body">
+          <h3>{{ r.org.name }} <span>· {{ mine | length }} {% if (mine | length) == 1 %}activity{% else %}activities{% endif %} today</span></h3>
+          <ul class="t-chips">{% for x in mine %}<li>{{ x.title }}</li>{% endfor %}</ul>
+          <div><a class="t-more-link" href="/whats-on/#regulars-{{ r.weekday | lower }}">Times and venues on What's on&nbsp;→</a></div>
+        </div>
+      </article>
+        {% endif %}
+      {% else %}
+      <article class="t-ev">
+        <div class="t-ev-when"><span>Every</span><span>{{ dayShort[r.weekday] }}</span></div>
+        <div class="t-ev-body">
+          <h3>{{ r.title }}</h3>
+          {% if r.venue or r.time %}<div class="t-ev-meta">{{ r.venue }}{% if r.venue and r.time %} · {% endif %}{{ r.time }}</div>{% endif %}
+          {% if r.blurb %}<p>{{ r.blurb }}</p>{% endif %}
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+      {# One way onward for the section, landing on today (6 Oct 2026). #}
+      <a href="/whats-on/#{% if todayEvents | length %}events{% else %}regulars-{{ todayRegulars[0].weekday | lower }}{% endif %}">Today’s events on What’s on&nbsp;→</a>
+    </div>
   </div>
 </section>
 {% endif %}
 
-{# ================= QUICK LINKS ================= #}
-<div class="today-links wrap">
-  <a class="today-link-card" href="/whats-on/">
-    <span class="today-link-label">What's on</span>
-    <span class="today-link-sub">Upcoming events in Largs →</span>
-  </a>
-  <a class="today-link-card" href="/council/">
-    <span class="today-link-label">Largs Community Council</span>
-    <span class="today-link-sub">Latest digest: {{ council.latestMinutes | monthYear }} →</span>
-  </a>
-  <a class="today-link-card" href="/photos/">
-    <span class="today-link-label">Photos</span>
-    <span class="today-link-sub">Largs through the year →</span>
-  </a>
-  {# Not a board tile. Everything on the board answers a question about today
-     and carries a freshness badge; a directory does neither, and putting it up
-     there would weaken the board's own rule. This row is where sections that
-     matter but are not about today already live. #}
-  <a class="today-link-card" href="/directory/">
-    <span class="today-link-label">Town directory</span>
-    <span class="today-link-sub">Clubs, groups and places →</span>
-  </a>
-</div>
-
-{# ================= NEWSLETTER ================= #}
-<section class="newsletter" aria-labelledby="letter-h">
-  <div class="newsletter-inner wrap">
-    <div>
-      <h2 id="letter-h">The Largs Letter</h2>
-      {# No schedule promised until there is one to keep. The contents are
-         named instead, because the council digest is the part nobody else
-         does and it is the actual reason to subscribe. #}
-      <p>The month's essentials in one email — what's on, bin days, and what
-      the Community Council decided.</p>
-    </div>
-    {# The signup field and button that used to sit here did nothing —
-       no form, no action, no handler — so anyone who typed an address
-       was silently dropped. Replaced with a mailto that actually works,
-       matching the events submission pattern. TO DO: replace with a real
-       provider form (Buttondown free tier gives an endpoint, an archive
-       and clean export) once one is chosen. #}
-    <div class="signup">
-      <a class="more" href="mailto:letter@largs.scot?subject=Largs%20Letter%20-%20please%20add%20me&body=Please%20add%20this%20address%20to%20the%20Largs%20Letter%20list.%0A%0A(You%20can%20ask%20to%20be%20removed%20at%20any%20time%20by%20replying%20to%20any%20issue.)">Join the list →</a>
-    </div>
+{# ---------- THE FOUR DOORS AND THE LARGS LETTER ---------- #}
+<div class="t-b-cream">
+  <div class="wrap t-after"{% if onTodayCount == 0 %} style="padding-top:40px"{% endif %}>
+    <nav aria-label="More of Largs" class="g4d">
+      <a class="t-door" href="/whats-on/">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        <span class="hd">What's on</span>
+        <span>Upcoming events in Largs&nbsp;→</span>
+      </a>
+      <a class="t-door" href="/council/">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3 3 0 0 1 0 5.6M17.5 14.3c2.1.8 3.5 2.9 3.5 5.7"/></svg>
+        <span class="hd">Largs Community Council</span>
+        <span>Latest digest: {{ council.latestMinutes | monthYear }}&nbsp;→</span>
+      </a>
+      <a class="t-door" href="/photos/">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span class="hd">Photos</span>
+        <span>Largs through the year&nbsp;→</span>
+      </a>
+      <a class="t-door" href="/directory/">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5zM5 17a3 3 0 0 1 3-3h11M9 8.5h6"/></svg>
+        <span class="hd">Town directory</span>
+        <span>Clubs, groups and places&nbsp;→</span>
+      </a>
+    </nav>
+    {# A mailto until a newsletter provider is chosen (the old page). #}
+    <section class="t-letter t-dark" aria-labelledby="letter-h">
+      <div>
+        <h2 class="hd" id="letter-h">The Largs Letter</h2>
+        <p>The month's essentials in one email: what's on, bin days, and what the Community Council decided.</p>
+      </div>
+      <a href="mailto:letter@largs.scot?subject=Largs%20Letter%20-%20please%20add%20me&body=Please%20add%20this%20address%20to%20the%20Largs%20Letter%20list.%0A%0A(You%20can%20ask%20to%20be%20removed%20at%20any%20time%20by%20replying%20to%20any%20issue.)">Join the list&nbsp;→</a>
+    </section>
   </div>
-</section>
-
+</div>

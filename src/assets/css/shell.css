@@ -1,0 +1,226 @@
+/* THE SHARED SHELL (9 Dec 2026): fonts, colours, the header with its
+   lights and menu, the skyline, the civic band and the footer. Loaded by
+   every page: on the front page before today-2.css, on every other page
+   after site.css. The design's rules are at the top of today-2.css.
+
+   The menu and skyline rules for wider screens are at the foot of this
+   file; breakpoints 640, 900 and 1260px. */
+
+@font-face{
+  font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;
+  src:url("/assets/fonts/figtree-var-latin.woff") format("woff");
+}
+/* The tagline's italic, cut to the eight characters of "…for you". */
+@font-face{
+  font-family:"Figtree Tagline";font-style:italic;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/figtree-italic-tagline.woff") format("woff");
+}
+@font-face{
+  font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/marcellus-400-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;
+  src:url("/assets/fonts/marcellus-400-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+:root{
+  --slate:#1E3239;
+  --sea:#C5DDD3;
+  --cream:#FBF8F2;
+  --band:#E2EEE9;
+  --gold:#FFD23F;
+  --coral:#FF7A59;
+  --chip:#F1EEE6;
+  --rule:#E4DFD3;
+  --ok:#14683F;
+  --soft:#DCE9E3;
+  --line:#3C535B;
+  /* Words that are an alert on a white tile. Coral itself is too pale to
+     read as text (2.6:1 on white); this is the same hue, dark enough. */
+  --alert-ink:#A3300F;
+  --amber-ink:#7A5200;
+  /* The weather glyphs (tile-icons.njk) ask for these three. */
+  --sun:#E3B93E;
+  --rain:#1F5FBF;
+  --cloud:#1E3239;
+}
+
+/* ---------- THE OTHER PAGES IN THE NEW COLOURS AND TYPE ----------
+   Everything that is not the front page still takes its layout from
+   site.css. These rules, loaded after it, give those pages the new
+   palette (by re-pointing site.css's own variables) and Figtree, and
+   line their content up with the wide header. On the front page, which
+   does not load site.css, they do nothing. Stage 2 of the redesign
+   restyles the pages' own cards, badges and buttons one page at a time
+   and thins this block out as it goes. */
+:root{
+  --slate:#1E3239;--slate-deep:#1E3239;--ink:#1E3239;--teal:#1E3239;
+  --paper:#FBF8F2;--sand:#E4DFD3;--foam:#C5DDD3;--foam-tint:#E2EEE9;
+}
+body{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif}
+.hd{font-family:"Marcellus",Georgia,serif;font-weight:400;letter-spacing:-.005em}
+[hidden]{display:none!important}
+/* No motion: colours change at once. */
+a,button,.chips a,.tile{transition:none}
+/* The page is as wide as the header, so the two line up down the left;
+   running text keeps a readable line length inside it. */
+.wrap{max-width:1280px;padding-left:clamp(16px,2.4vw,32px);padding-right:clamp(16px,2.4vw,32px)}
+main p,main li,main dd{max-width:80ch}
+.t-head a,.t-foot a{color:inherit}
+.t-head a:hover,.t-foot a:hover{color:var(--gold)}
+.t-head :focus-visible,.t-foot :focus-visible{outline-color:var(--gold)}
+footer.t-foot{margin-top:44px}
+.t-foot h2{margin:0}
+.t-page+footer.t-foot{margin-top:0}
+
+/* ---------- HEADER ---------- */
+.t-head{background:var(--slate);color:#fff;position:relative}
+/* The lights. All year round, as on the prom (Ian, 9 Dec 2026); only the
+   snow is seasonal. One small drawing repeated along the top. */
+.t-lights{
+  height:20px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 2 Q60 13 120 2' fill='none' stroke='%237E959B' stroke-width='1.1'/%3E%3Ccircle cx='15' cy='9.8' r='6' fill='%2335C463' opacity='.22'/%3E%3Crect x='13.8' y='4.4' width='2.4' height='2.4' fill='%238FA3A8'/%3E%3Cellipse cx='15' cy='9.8' rx='2.6' ry='3.6' fill='%2335C463'/%3E%3Ccircle cx='45' cy='12.6' r='6' fill='%23F0392E' opacity='.22'/%3E%3Crect x='43.8' y='7.2' width='2.4' height='2.4' fill='%238FA3A8'/%3E%3Cellipse cx='45' cy='12.6' rx='2.6' ry='3.6' fill='%23F0392E'/%3E%3Ccircle cx='75' cy='12.6' r='6' fill='%23F6F6EE' opacity='.22'/%3E%3Crect x='73.8' y='7.2' width='2.4' height='2.4' fill='%238FA3A8'/%3E%3Cellipse cx='75' cy='12.6' rx='2.6' ry='3.6' fill='%23F6F6EE'/%3E%3Ccircle cx='105' cy='9.8' r='6' fill='%233D7BFF' opacity='.22'/%3E%3Crect x='103.8' y='4.4' width='2.4' height='2.4' fill='%238FA3A8'/%3E%3Cellipse cx='105' cy='9.8' rx='2.6' ry='3.6' fill='%233D7BFF'/%3E%3C/svg%3E") repeat-x left top;
+}
+.t-hdr{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.t-brandrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
+.t-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.t-brand:hover{color:#fff}
+.t-logo{width:62px;height:auto;display:block}
+.t-brandtext{display:flex;flex-direction:column}
+.t-wm{font-size:34px;line-height:1}
+.t-tld{font-size:.72em;color:var(--sea)}
+.t-tag{font-family:"Figtree Tagline","Figtree","Segoe UI",sans-serif;font-style:italic;font-size:15px;color:var(--sea)}
+.t-date{font-size:15px;color:var(--sea);font-variant-numeric:tabular-nums}
+
+/* The menu. Four links and "More" below 1260px; all eleven on one row
+   from there. "More" is a <details>, so it opens with no JavaScript; its
+   panel hangs below the header, over the skyline, as on the old design.
+   The seven links under "More" are in the page twice (once for the wide
+   row, once in the panel) and exactly one set is displayed. */
+.t-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 0;margin:0 -3px}
+.t-nav a,.t-more summary{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:3px;
+  min-height:44px;padding:10px 3px;border-radius:999px;
+  font-weight:600;font-size:clamp(12px,3.35vw,14px);line-height:1.2;
+  color:#fff;text-decoration:none;white-space:nowrap;cursor:pointer;
+}
+.t-nav a>*,.t-more summary>*{position:relative}
+.t-nav svg{width:13px;height:13px;flex:0 0 auto;color:var(--sea)}
+.t-nav a[aria-current]{padding-left:7px;padding-right:7px;color:var(--slate);font-weight:800}
+.t-more summary{padding-left:7px;padding-right:7px;list-style:none}
+.t-more summary::-webkit-details-marker{display:none}
+.t-nav a[aria-current]::before,.t-more summary::before{
+  content:"";position:absolute;left:0;right:0;top:50%;height:33px;margin-top:-16.5px;border-radius:999px;
+}
+.t-nav a[aria-current]::before{background:var(--gold)}
+.t-nav a[aria-current] svg{color:var(--slate)}
+.t-more summary::before{border:1.5px solid var(--sea)}
+.t-more summary.has-current::before{border-color:var(--gold);border-width:2.5px}
+.t-more[open] summary{color:var(--slate)}
+.t-more[open] summary::before{background:#fff;border-color:#fff}
+.t-more[open] summary svg{color:var(--slate)}
+.t-nav a:not([aria-current]):hover,.t-nav a:not([aria-current]):focus-visible,
+.t-more:not([open]) summary:hover,.t-more:not([open]) summary:focus-visible{color:var(--gold)}
+.t-nav a:not([aria-current]):hover svg,.t-nav a:not([aria-current]):focus-visible svg,
+.t-more:not([open]) summary:hover svg,.t-more:not([open]) summary:focus-visible svg{color:var(--gold)}
+.t-nav a:focus-visible,.t-more summary:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.t-nav .t-wide{display:none}
+.t-more-panel{
+  position:absolute;left:0;right:0;top:100%;z-index:5;
+  background:var(--slate);border-top:1.5px solid var(--line);
+  padding:10px clamp(16px,2.4vw,32px) 14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  box-shadow:0 12px 18px rgba(15,30,35,.28);
+}
+.t-more-panel a{
+  justify-content:flex-start;gap:8px;padding:12px 10px;font-size:15px;
+  border-radius:14px;background:rgba(255,255,255,.09);white-space:normal;
+}
+.t-more-panel a[aria-current]{background:var(--gold);padding:12px 10px}
+.t-more-panel a[aria-current]::before{content:none}
+.t-more-panel svg{width:18px;height:18px}
+@media (max-width:374px){
+  .t-nav>a svg{display:none}
+  .t-nav a,.t-more summary{font-size:12.5px}
+}
+
+/* ---------- SKYLINE ---------- */
+/* The hills and the shore stretch with the window; the ferry and the
+   Pencil are separate pictures that keep their shape (base.njk says why). */
+.t-sky{position:relative;height:90px;background:var(--sea);overflow:hidden}
+.festive .t-sky{
+  background-image:radial-gradient(circle at 14px 12px,#fff 1.6px,transparent 2.2px),radial-gradient(circle at 70px 34px,#fff 1.2px,transparent 1.8px),radial-gradient(circle at 112px 8px,#fff 1.4px,transparent 2px);
+  background-size:150px 46px;
+}
+.t-sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t-sky img{position:absolute;bottom:24%;transform:translateX(-50%);max-width:none;width:auto}
+.t-sky .fy{left:47%;height:38px}
+.t-sky .pc{left:84%;height:60px}
+
+/* ---------- CIVIC BAND ---------- */
+/* The civic band: one line and one button for something the town can act
+   on by a date. White on slate with a gold button; it is not an alert. */
+.civic-band{background:var(--slate);color:#fff;border-bottom:1.5px solid var(--line)}
+.civic-band-inner{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.civic-band-text{flex:1 1 320px;min-width:0;font-size:16px;line-height:1.4}
+.civic-band-detail{color:var(--soft)}
+.civic-band-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;min-height:36.5px;padding:0 16px;border-radius:999px;
+  background:var(--gold);color:var(--slate);font-weight:700;text-decoration:none;
+}
+.civic-band-btn:hover{color:var(--slate);background:#fff}
+.civic-band-close{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;cursor:pointer;
+  background:none;border:1.5px solid #5B7178;color:#fff;font:inherit;font-size:20px;line-height:1;
+}
+.civic-band :focus-visible{outline-color:var(--gold)}
+.civic-more{display:none}
+@media (max-width:599px){
+  .civic-band-inner{align-items:flex-start;gap:6px 12px}
+  .civic-band-text{order:1;flex:1 1 calc(100% - 46px);font-size:15.5px}
+  .civic-band-close{order:2}
+  .civic-more{order:3;display:block;margin-right:auto;font-weight:700;font-size:15px;color:var(--gold);padding:6px 0;cursor:pointer}
+  .civic-more::after{content:"More \25BE"}
+  .civic-band-btn{order:4;margin-left:auto}
+  .civic-toggle:not(:checked) ~ .civic-band-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .civic-toggle:checked ~ .civic-more::after{content:"Less \25B4"}
+  .civic-toggle:focus-visible ~ .civic-more{outline:2px solid var(--gold);outline-offset:2px}
+}
+/* ---------- FOOTER ---------- */
+.t-foot{background:var(--slate);color:#fff;border-top:1.5px solid var(--line)}
+.t-foot-in{padding-top:44px;padding-bottom:28px;display:flex;flex-direction:column;gap:32px}
+.t-foot-cols{display:flex;flex-wrap:wrap;gap:28px 64px}
+.t-foot-col{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px;color:var(--soft)}
+.t-foot-col h2.hd{font-size:28px;color:#fff}
+.t-foot-col h2:not(.hd){font-size:18px;font-weight:700;color:#fff}
+.t-foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600;color:#fff}
+.t-foot-col strong,.t-foot-col p a{color:#fff}
+.t-foot-col p a{font-weight:600}
+.t-colophon{border-top:1.5px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px;color:var(--sea)}
+
+/* ---------- WIDER SCREENS ---------- */
+@media (min-width:640px){
+  .t-nav{justify-content:flex-start;gap:2px;margin:0}
+  .t-nav a,.t-more summary,.t-nav a[aria-current]{gap:6px;padding:12px 11px;font-size:14px}
+  .t-nav svg,.t-more-panel svg{width:16px;height:16px}
+  .t-more-panel{display:flex;flex-wrap:wrap;gap:4px}
+  .t-more-panel a,.t-more-panel a[aria-current]{font-size:14px;border-radius:999px;padding:10px 14px}
+}
+@media (min-width:900px){
+  .t-nav a,.t-more summary,.t-nav a[aria-current]{min-height:33px;padding-top:8px;padding-bottom:8px}
+  .t-hdr{padding-top:8px;padding-bottom:8px;gap:6px}
+  .t-wm{font-size:38px}
+  .t-sky{height:110px}
+  .t-sky .fy{height:46px}
+  .t-sky .pc{height:74px}
+}
+@media (min-width:1260px){
+  .t-nav{flex-wrap:nowrap;justify-content:space-between;margin:0 -6px}
+  .t-nav a{padding:8px 6px}
+  .t-nav a[aria-current]{padding:8px 12px}
+  .t-nav .t-wide{display:flex}
+  .t-more{display:none}
+}

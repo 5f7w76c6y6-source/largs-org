@@ -13,13 +13,15 @@
    Preloaded: the three faces on screen at first paint (the tagline's
    Caveat is 3.7 KB, cut to its eight characters). Not the rest --
    preloading everything makes them compete with the images. #}
-<link rel="preload" href="/assets/fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree-var-latin.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/marcellus-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/caveat-600-tagline.woff2" as="font" type="font/woff2" crossorigin>
 {# Fingerprinted: the filename carries a hash of the file's contents, so
    a change is always a new URL and no cache can serve a stale copy. See
    the cssHref block in eleventy.config.js for what went wrong without it. #}
 <link rel="stylesheet" href="{{ cssHref }}">
+{# The shared header and footer, and the new colours and type for every
+   page. After site.css on purpose: it overrides it. #}
+<link rel="stylesheet" href="{{ shellHref }}">
 {# Canonical. The site answers on largs.scot, www.largs.scot and the
    pages.dev deployment address, all serving identical pages -- without
    this, that is three copies of every page as far as a search engine is
@@ -39,7 +41,7 @@
 {%- if pageTitle %}{% set metaTitle = pageTitle %}{% endif -%}
 {%- set metaDesc = description or subtitle or site.description -%}
 <meta name="description" content="{{ metaDesc }}">
-<meta name="theme-color" content="#17333A">
+<meta name="theme-color" content="#1E3239">
 
 {# The longship: the Battle of Largs, and the town's own emblem. Cream on
    slate to match the masthead, and because a pale tile loses its edges
@@ -83,113 +85,12 @@
 </head>
 <body{% if festive.on %} class="festive"{% endif %}>
 
-<header class="masthead">
-  <div class="wrap">
-    <div class="masthead-inner">
-      <div class="brand">
-        {# The longship: the same mark as the home-screen icon and favicon,
-           cut from icon-512.png as cream on transparent (mark-longship.png,
-           a 256-entry palette of one colour, alpha exact). Decorative, so
-           "Largs" is announced once. Replaced Magnus in the corner on
-           26 Sep 2026; magnus.png was removed on 2 Oct 2026; it is still in git history if ever wanted. #}
-        <img class="brand-mark" src="{{ "/assets/img/mark-longship.png" | fx }}"
-             alt="" aria-hidden="true" width="243" height="222"
-             loading="eager" decoding="async">
-        <div>
-          <a class="wordmark" href="/">Largs<span class="tld">.scot</span></a>
-          <div class="tagline">…for you</div>
-        </div>
-      </div>
-      <div class="dateline">{{ buildTime | dateLong }} · Firth of Clyde</div>
-    </div>
-    {# MAIN NAV (10 Nov 2026). One list, defined once. `primary` marks the
-       four links that stay on the row on a phone; the other six follow on
-       the same row on wider screens and sit under "More" on phones. "More"
-       is a <details> element, so it opens with no JavaScript. Those six are
-       printed twice -- once for the wide row, once inside "More" -- and the
-       CSS displays exactly one set; display:none also keeps the hidden set
-       out of the tab order and away from screen readers. `sub` highlights a
-       link on its sub-pages too. "Bins" and "Community Council" are short
-       so that all ten fit one row on a desktop; the pages keep full names. #}
-    {% set navItems = [
-      { "href": "/", "label": "Today", "primary": true },
-      { "href": "/whats-on/", "label": "What's on", "primary": true },
-      { "href": "/bins/", "label": "Bins", "primary": true },
-      { "href": "/roadworks/", "label": "Roadworks", "primary": true, "sub": true },
-      { "href": "/floods/", "label": "Floods" },
-      { "href": "/dookers/", "label": "Dookers' board" },
-      { "href": "/council/", "label": "Community Council" },
-      { "href": "/on-the-agenda/", "label": "North Ayrshire Council", "sub": true },
-      { "href": "/photos/", "label": "Photos" },
-      { "href": "/games/", "label": "Games" },
-      { "href": "/directory/", "label": "Directory", "sub": true }
-    ] %}
-    {% set moreHasCurrent = [] %}
-    <nav class="mainnav" aria-label="Main">
-      <ul>
-        {%- for item in navItems %}
-        {%- set cur = (page.url and (item.href in page.url)) if item.sub else (page.url == item.href) %}
-        {%- if cur and not item.primary %}{% set moreHasCurrent = (moreHasCurrent.push(1), moreHasCurrent) %}{% endif %}
-        <li{% if not item.primary %} class="nav-wide"{% endif %}><a href="{{ item.href }}"{% if cur %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-        {%- endfor %}
-        <li class="nav-more">
-          <details>
-            <summary{% if moreHasCurrent.length %} class="has-current"{% endif %}>More</summary>
-            <ul>
-              {%- for item in navItems %}{% if not item.primary %}
-              {%- set cur = (page.url and (item.href in page.url)) if item.sub else (page.url == item.href) %}
-              <li><a href="{{ item.href }}"{% if cur %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-              {%- endif %}{% endfor %}
-            </ul>
-          </details>
-        </li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-{# Signature: the Largs horizon — Cumbrae, a CalMac ferry mid-crossing, and the Pencil.
-
-   THE FERRY AND THE PENCIL ARE NOT IN THE SVG, and that is the whole point.
-   The band stretches to the window width with preserveAspectRatio="none",
-   which is right for hills — a hill can be any shape — and wrong for a
-   drawn object: on a wide screen the ferry would be stretched by a third
-   and read as a barge. So the background stretches and the two objects sit
-   over it as fixed-aspect images, bottom-aligned to the waterline.
-
-   Both are drawn artwork rather than rectangles now, which is why the band
-   grew from 64px to 80px: at 64 the Pencil's arched door and the ferry's
-   mast and ramps disappeared, and without the door the tower reads as a
-   post rather than a building.
-
-   The aria-label describes the whole scene; the images themselves are
-   decorative and carry empty alt, so a screen reader hears the horizon
-   described once rather than three times. #}
-<div class="horizon" role="img" aria-label="Silhouette of the Largs horizon: Great Cumbrae across the water, the ferry mid-crossing, and the Pencil monument on the shore">
-  <svg class="horizon-bg" viewBox="0 0 1200 84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="84" fill="#BFDED2"/>
-    <rect y="61.5" width="1200" height="22.5" fill="#17333A"/>
-  </svg>
-  {# The Cumbraes, in their own layer so their height can follow the width
-     of the screen (site.css, .horizon-hills). The viewBox is just the strip
-     above the waterline, y 26.5 to 61.5 of the band's 84. #}
-  <svg class="horizon-hills" viewBox="0 26.5 1200 35" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <path d="M0 61.5 L120 61.5 Q210 26.5 320 46.5 Q420 61.5 520 61.5 Z" fill="#17333A"/>
-    <path d="M300 61.5 Q400 36.5 500 54 Q560 61.5 620 61.5 Z" fill="#17333A" opacity="0.55"/>
-    {# Snow on the Cumbraes while the festive dressing is on (festive.cjs). #}
-    {% if festive.on %}
-    <path d="M150 52 Q212 28 300 43.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    <path d="M352 48.5 Q400 37.5 470 50" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke"/>
-    {% endif %}
-  </svg>
-  {% if festive.on %}<div class="horizon-snow" aria-hidden="true"></div>{% endif %}
-  <img class="horizon-obj horizon-ferry" src="{{ "/assets/img/horizon-ferry.png" | fx }}"
-       alt="" aria-hidden="true" width="1026" height="420" loading="eager" decoding="async">
-  <img class="horizon-shore" src="/assets/img/horizon-shore.svg"
-       alt="" aria-hidden="true" width="800" height="14" loading="eager" decoding="async">
-  <img class="horizon-obj horizon-pencil" src="/assets/img/horizon-pencil.png"
-       alt="" aria-hidden="true" width="286" height="842" loading="eager" decoding="async">
-</div>
+{# THE SHARED HEADER (9 Dec 2026): lights, longship, date, menu and skyline,
+   the same on every page. src/_includes/shell-head.njk; its CSS is
+   shell.css. The notes that used to sit here (the longship mark, the
+   menu's rules, why the ferry and the Pencil are separate pictures) are
+   in git history at f373b51 and summarised in the include. #}
+{% include "shell-head.njk" %}
 
 {% include "civic-band.njk" %}
 <main>
@@ -230,48 +131,7 @@
 {{ content | safe }}
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="founder">
-        <h3>Built for the town</h3>
-        <p>A community reference site for Largs — the day's essentials, what's
-        on, and council business in plain English. Every figure on these pages
-        is fetched live, sourced to a public record, or labelled honestly while
-        the real thing is wired up. Free to use, run by a local volunteer. New sections arrive as they're ready.</p>
-      </div>
-      <div class="foot-meta">
-        <h4>About this site</h4>
-        <p>Community-run, for the town, free to use.<br>
-        <a href="/council/">Largs Community Council</a> · <a href="/on-the-agenda/">North Ayrshire Council</a> · <a href="/roadworks/">Roadworks</a> · <a href="/ferry/">Cumbrae ferry</a> · <a href="/walks/">Walks</a></p>
-        {# The other half of the accuracy claim made above: a way to be told
-           when this site is wrong. A role address, not a person, so it can
-           still be answered by whoever is running this in ten years. #}
-        <p>Spotted a mistake? Tell us — <a href="mailto:corrections@largs.scot?subject=Correction%20for%20largs.scot&body=Which%20page%3A%0AWhat%20is%20wrong%3A%0AWhat%20it%20should%20say%20(if%20you%20know)%3A">corrections@largs.scot</a></p>
-        {# How to get the icon. The phone owns "Add to Home Screen" — a page
-           cannot offer a button for it — so the most a site can do is say
-           where the option lives. One sentence per phone. The manifest is
-           set to open in the browser, so the icon behaves like a bookmark. #}
-        <p><strong>Put Largs on your home screen.</strong> On an iPhone, tap Share in Safari, then "Add to Home Screen". On Android, tap the three-dot menu in Chrome, then "Add to Home screen". You'll get a Largs icon that opens the Today board.</p>
-      </div>
-    </div>
-    <div class="colophon">
-      <span><a href="/">largs.scot</a> · …for you</span>
-      {# Two words, two anchors. The detail — what may be reused, what the
-         analytics do — lives on the privacy page where there is room to
-         explain it. A colophon that runs to five lines is read by nobody,
-         and this is the last thing on every page. #}
-      <span><a href="/privacy/#copyright">Copyright</a> · <a href="/privacy/#privacy-summary">Privacy</a></span>
-      {# Attribution follows the tide source. UKHO's reply may specify
-         exact wording — if it does, update the first branch to match. #}
-      {% if today.tides.source == "ukho" %}
-      <span>Weather data © <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0) · Tidal predictions (Millport station): ADMIRALTY® UK Tidal API © Crown copyright</span>
-      {% else %}
-      <span>Weather &amp; tide model data © <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0)</span>
-      {% endif %}
-    </div>
-  </div>
-</footer>
+{% include "shell-foot.njk" %}
 
 </body>
 </html>

@@ -1,0 +1,36 @@
+{# THE SHARED FOOTER (9 Dec 2026). Included by both layouts. #}
+<footer class="t-foot">
+  <div class="wrap t-foot-in">
+    <div class="t-foot-cols">
+      <div class="t-foot-col">
+        <h2 class="hd">Built for the town</h2>
+        <p>A community reference site for Largs: the day's essentials, what's
+        on, and council business in plain English. Every figure on these pages
+        is fetched live, sourced to a public record, or labelled honestly while
+        the real thing is wired up. Free to use, run by a local volunteer. New sections arrive as they're ready.</p>
+      </div>
+      <div class="t-foot-col">
+        <h2>About this site</h2>
+        <p>Community-run, for the town, free to use.</p>
+        <div class="t-foot-links">
+          <a href="/council/">Largs Community Council</a>
+          <a href="/on-the-agenda/">North Ayrshire Council</a>
+          <a href="/roadworks/">Roadworks</a>
+          <a href="/ferry/">Cumbrae ferry</a>
+          <a href="/walks/">Walks</a>
+        </div>
+        <p>Spotted a mistake? Tell us: <a href="mailto:corrections@largs.scot?subject=Correction%20for%20largs.scot&body=Which%20page%3A%0AWhat%20is%20wrong%3A%0AWhat%20it%20should%20say%20(if%20you%20know)%3A">corrections@largs.scot</a></p>
+        <p id="home-screen"><strong>Put Largs on your home screen.</strong> On an iPhone, tap Share in Safari, then "Add to Home Screen". On Android, tap the three-dot menu in Chrome, then "Add to Home screen". You'll get a Largs icon that opens the Today board.</p>
+      </div>
+    </div>
+    <div class="t-colophon">
+      <span><a href="/">largs.scot</a> · …for you</span>
+      <span><a href="/privacy/#copyright">Copyright</a> · <a href="/privacy/#privacy-summary">Privacy</a></span>
+      {% if today.tides.source == "ukho" %}
+      <span>Weather data © <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0) · Tidal predictions (Millport station): ADMIRALTY® UK Tidal API © Crown copyright</span>
+      {% else %}
+      <span>Weather &amp; tide model data © <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0)</span>
+      {% endif %}
+    </div>
+  </div>
+</footer>

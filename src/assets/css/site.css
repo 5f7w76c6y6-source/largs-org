@@ -101,7 +101,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   letter-spacing:.01em;color:var(--foam);
 }
 .dateline{
-  font-family:"Spline Sans Mono",monospace;font-size:.78rem;color:#B9CCC6;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem;color:#B9CCC6;
 }
 .mainnav{border-top:1px solid rgba(255,255,255,.14)}
 .mainnav ul{
@@ -226,7 +226,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 /* ---------- today board ---------- */
 .board{padding-top:34px;padding-bottom:8px}
 .kicker{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.26em;text-transform:uppercase;color:var(--teal);
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
   margin-bottom:14px;flex-wrap:wrap;
@@ -260,7 +260,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
    columns and an odd last tile runs full width with its picture beside the
    text. Under 360px the base .tiles rule gives one column, as before. */
 .tile-group{
-  font-family:"Spline Sans Mono",monospace;font-weight:400;font-size:.7rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-weight:400;font-size:.7rem;
   letter-spacing:.2em;text-transform:uppercase;color:var(--teal);
   margin:18px 0 8px;
 }
@@ -304,7 +304,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
   }
 }
 .tile .label{
-  font-family:"Spline Sans Mono",monospace;font-size:.68rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;
   letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
   display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap;
 }
@@ -324,12 +324,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .tile .sub{
   font-size:.86rem;color:var(--muted);margin-top:3px;
 }
-.tile .sub .mono{font-family:"Spline Sans Mono",monospace;font-size:.8rem;color:var(--ink)}
+.tile .sub .mono{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink)}
 .tile .sub a{color:var(--teal)}
 
 /* source badges — live vs timetable vs sample */
 .badge{
-  margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:.6rem;
+  margin-left:auto;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.6rem;
   letter-spacing:.14em;text-transform:uppercase;border-radius:999px;
   padding:1px 8px;flex:none;
 }
@@ -365,7 +365,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .dk-card.s14{border-color:var(--warn)}
 .dk-card:target{outline:3px solid var(--teal);outline-offset:2px}
 .dk-name{font-family:"Marcellus",serif;font-size:1.05rem;color:var(--slate);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.dk-name small{font-family:"Spline Sans Mono",monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dk-name small{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .dk-card .chip{display:inline-block;margin:4px 0 2px}
 .chip.s13{background:#F6E1DD;color:var(--red)}
 .chip.s14{background:#F6EEDD;color:var(--warn)}
@@ -379,11 +379,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .chip.s14.older{background:#F8F2E3;color:#8A7030}
 .dk-card.s14.older{border-color:#DCBE7A}
 .dk-card .sub{font-size:.86rem;color:var(--muted);margin-top:2px}
-.dk-card .sub .mono{font-family:"Spline Sans Mono",monospace;font-size:.8rem;color:var(--ink)}
+.dk-card .sub .mono{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink)}
 .dk-card .dk-note{font-style:italic}
 .dk-card .map-link{display:inline-block;margin-top:4px;color:var(--teal)}
 .board-legend{
-  font-family:"Spline Sans Mono",monospace;font-size:.68rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;color:var(--muted);
   letter-spacing:.04em;margin-top:10px;
 }
 
@@ -408,13 +408,13 @@ h2{
   border-radius:8px;padding:7px 4px 8px;height:fit-content;
 }
 .when .dow{
-  font-family:"Spline Sans Mono",monospace;font-size:.66rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;
   letter-spacing:.16em;text-transform:uppercase;color:var(--teal);
 }
 .when .dom{font-family:"Marcellus",serif;font-size:1.35rem;line-height:1.1;color:var(--slate)}
 .event h3{font-size:1.06rem;font-weight:700;color:var(--slate)}
 .event .meta{
-  font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--muted);margin:1px 0 3px;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);margin:1px 0 3px;
 }
 .event p{font-size:.95rem;color:var(--ink)}
 /* min-width:0 lets a long title wrap instead of stretching the flex row. */
@@ -458,10 +458,10 @@ h2{
 .digest-item:last-of-type{border-bottom:none}
 .digest-item .decided{font-weight:700;font-size:.98rem;color:var(--slate)}
 .digest-item .who{
-  font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--muted);margin-top:2px;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--muted);margin-top:2px;
 }
 .chip{
-  display:inline-block;font-family:"Spline Sans Mono",monospace;font-size:.66rem;
+  display:inline-block;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;
   letter-spacing:.1em;text-transform:uppercase;border-radius:999px;
   padding:2px 9px;margin-top:6px;
 }
@@ -469,7 +469,7 @@ h2{
 .chip.done{background:#E7F0E7;color:var(--ok)}
 .chip.watching{background:#F6EEDD;color:var(--warn)}
 .council h4{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);margin:20px 0 8px;
 }
 .council ul{list-style:none}
@@ -477,7 +477,7 @@ h2{
   font-size:.93rem;padding:5px 0;border-bottom:1px dotted var(--sand);
 }
 .council ul li:last-child{border-bottom:none}
-.council ul li .mono{font-family:"Spline Sans Mono",monospace;font-size:.78rem;color:var(--muted)}
+.council ul li .mono{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--muted)}
 
 /* ---------- newsletter ---------- */
 .newsletter{background:var(--foam-tint);border-top:1px solid var(--foam);border-bottom:1px solid var(--foam);margin-top:38px}
@@ -521,7 +521,7 @@ h2{
 }
 .dir-index-item:hover{border-color:var(--teal);color:var(--teal)}
 .dir-index-sub{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   color:var(--muted);font-weight:400;white-space:nowrap;
 }
 .dir-index-item:hover .dir-index-sub{color:var(--teal)}
@@ -550,14 +550,14 @@ footer{background:var(--slate-deep);color:#C9D8D2;margin-top:44px}
 .founder p{font-size:.93rem;line-height:1.65}
 .founder a{color:var(--foam)}
 .foot-meta h4{
-  font-family:"Spline Sans Mono",monospace;font-size:.68rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--foam);margin-bottom:8px;
 }
 .foot-meta p{font-size:.9rem;line-height:1.7}
 .foot-meta a{color:#C9D8D2}
 .colophon{
   border-top:1px solid rgba(255,255,255,.12);padding:14px 0 18px;
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.06em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.06em;
   color:#8AA39B;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .colophon a{color:inherit}
@@ -577,7 +577,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 /* ---------- getting about: works map & list ---------- */
 .page-intro{max-width:70ch;margin-bottom:6px}
 .works-legend{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;color:var(--muted);
   letter-spacing:.04em;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
   margin:10px 0 4px;
 }
@@ -599,13 +599,13 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .chip.planned{background:#F6EEDD;color:var(--warn)}
 .work-main{flex:1}
 .work-main h3{font-size:1.02rem;font-weight:700;color:var(--slate)}
-.work-main .meta{font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:2px}
+.work-main .meta{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);margin-top:2px}
 
 /* ---------- council corner page ---------- */
 .council-page{padding:26px 20px 4px}
 .council-page.council-last{padding-bottom:14px}
 .mono-h{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);margin:14px 0 6px;
 }
 .sample-note{
@@ -620,7 +620,10 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fact-list{list-style:none;max-width:70ch}
 .fact-list li{padding:7px 0;border-bottom:1px dotted var(--sand);font-size:.95rem}
 .fact-list li:last-child{border-bottom:none}
-.mono{font-family:"Spline Sans Mono",monospace;font-size:.85em}
+/* 9 Dec 2026: was the typewriter face at .85em. Figtree's figures line up
+   by themselves (tabular-nums), so times sit at the size of the words
+   around them. */
+.mono{font-variant-numeric:tabular-nums}
 .councillor-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:12px;margin:14px 0 8px;
@@ -632,13 +635,13 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .councillor .name{font-weight:700;color:var(--slate);font-size:1.02rem}
 /* One muted style for every party label — identical treatment is the point. */
 .councillor .party{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
   margin:2px 0 8px;
 }
 .councillor .clink{display:block;font-size:.9rem;padding:2px 0}
 .verified-note{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;color:var(--muted);
   margin-top:10px;
 }
 .route-row{
@@ -654,7 +657,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .route-row .problem{width:auto}
 }
 .aside-sample{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--warn);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;color:var(--warn);
   margin:2px 0 4px;
 }
 
@@ -692,7 +695,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   display:flex;align-items:baseline;gap:6px;margin-bottom:8px;
 }
 .when-dow{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.16em;text-transform:uppercase;color:var(--teal);
 }
 .when-dom{
@@ -706,7 +709,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   display:inline-block;margin-top:10px;font-weight:700;font-size:.93rem;
 }
 .whatson-subhead{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);margin:4px 0 16px;
 }
 .event-list{margin-bottom:8px}
@@ -777,7 +780,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   display:block;color:#fff;font-weight:700;font-size:.93rem;line-height:1.3;
 }
 .caption-copy{
-  display:block;font-family:"Spline Sans Mono",monospace;
+  display:block;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
   font-size:.68rem;color:rgba(255,255,255,.75);margin-top:2px;
   letter-spacing:.06em;
 }
@@ -805,7 +808,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 /* Status never rides on colour alone: glyph + word carry it, the tint
    is decoration. Text/background pairs are all above WCAG AA. */
 .issue-status{
-  font-family:"Spline Sans Mono",monospace;font-size:.66rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;
   letter-spacing:.1em;text-transform:uppercase;border-radius:999px;
   padding:3px 11px;white-space:nowrap;flex:none;
 }
@@ -820,14 +823,14 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 }
 .issue-meta div+div{margin-top:4px}
 .issue-label{
-  font-family:"Spline Sans Mono",monospace;font-size:.66rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;
   letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
 }
 .issue-history{
-  font-family:"Spline Sans Mono",monospace;font-size:.76rem;margin-top:8px;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;margin-top:8px;
 }
 .status-key-head{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);font-weight:400;margin:22px 0 8px;
 }
 .status-key{list-style:none;max-width:70ch}
@@ -859,7 +862,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   max-width:70ch;
 }
 .updates-note summary{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.16em;text-transform:uppercase;color:var(--teal);
   cursor:pointer;padding:4px 0;
 }
@@ -892,7 +895,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 }
 .bin-swatch.small{width:20px;height:24px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
 .bin-now-label{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   letter-spacing:.2em;text-transform:uppercase;color:var(--teal);
 }
 .bin-now-colour{
@@ -901,7 +904,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 }
 .bin-now-sub{font-size:.95rem;color:var(--muted);margin-top:4px;max-width:52ch;text-wrap:pretty}
 .bin-ahead-head{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);font-weight:400;margin:22px 0 8px;
 }
 .bin-ahead,.bin-key{list-style:none;max-width:70ch}
@@ -920,7 +923,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 
 .bin-now-brown{font-size:.92rem;color:var(--muted);margin-top:6px;max-width:46ch;text-wrap:pretty}
 .bin-ahead-brown{
-  font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);
 }
 
 /* ---------- tile icons ---------- */
@@ -973,7 +976,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    section heading above it. */
 .regular-day{margin-bottom:18px}
 .regular-dayname{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--teal);margin:0 0 6px;
 }
 .regular{
@@ -983,13 +986,13 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .regular-time{
   flex:none;width:64px;text-align:center;background:var(--foam-tint);
   border-radius:8px;padding:9px 4px;height:fit-content;
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   color:var(--teal);line-height:1.35;
 }
 .regular-body{flex:1;min-width:0}
 .regular-title{font-size:1.06rem;font-weight:700;color:var(--slate);margin:0}
 .regular-meta{
-  font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);
   margin:1px 0 3px;
 }
 .regular-blurb{font-size:.95rem;color:var(--ink);margin:0 0 4px}
@@ -1079,7 +1082,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   font-size:.95rem;
 }
 .works-filter a[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
-.works-filter .n{font-family:ui-monospace,monospace;font-size:.85rem;opacity:.75}
+.works-filter .n{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.85rem;opacity:.75}
 .works-filter a[aria-current="page"] .n{opacity:.9}
 
 
@@ -1149,7 +1152,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 }
 .agenda-row:last-child{border-bottom:1px solid var(--sand)}
 .agenda-when{
-  grid-row:1 / span 2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  grid-row:1 / span 2;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
   font-size:.9rem;color:var(--muted);margin:0;padding-top:2px;
 }
 .agenda-what{margin:0;font-size:1.05rem}
@@ -1167,7 +1170,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   cursor:pointer;font-size:.95rem;color:var(--teal);padding:8px 0;
 }
 .agenda-how p{font-size:.94rem;color:var(--muted);margin:0 0 10px}
-.agenda-meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem}
+.agenda-meta{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.85rem}
 .agenda-note{
   font-size:.94rem;border-top:1px solid var(--sand);
   padding-top:16px;margin-top:32px;
@@ -1230,11 +1233,11 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   font-size:.95rem;
 }
 .fuel-filter a[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
-.fuel-filter .n{font-family:"Spline Sans Mono",monospace;font-size:.85rem;opacity:.75}
+.fuel-filter .n{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.85rem;opacity:.75}
 .fuel-filter a[aria-current="page"] .n{opacity:.9}
 
 .fuel-legend{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;color:var(--muted);
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;color:var(--muted);
   letter-spacing:.04em;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
   margin:10px 0 4px;
 }
@@ -1261,7 +1264,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    Irvine clusters overlap, and every millimetre of pill is more collision. */
 .fuel-pin{
   display:inline-block;min-width:46px;text-align:center;
-  font-family:"Spline Sans Mono",monospace;font-size:.68rem;font-weight:600;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.68rem;font-weight:600;
   padding:2px 4px;border-radius:999px;
   background:var(--teal);color:var(--paper);
   border:2px solid var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.3);
@@ -1276,7 +1279,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fuel-row:last-of-type{border-bottom:none}
 .fuel-price{
   flex:none;min-width:5.4rem;
-  font-family:"Spline Sans Mono",monospace;font-size:1.32rem;font-weight:600;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:1.32rem;font-weight:600;
   color:var(--slate);font-variant-numeric:tabular-nums;letter-spacing:-.01em;
 }
 .fuel-price .pence{font-size:.82rem;font-weight:400;color:var(--muted);margin-left:1px}
@@ -1288,14 +1291,14 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fuel-main{flex:1}
 .fuel-main h3{font-size:1.02rem;font-weight:700;color:var(--slate)}
 .fuel-where{
-  font-family:"Spline Sans Mono",monospace;font-size:.72rem;font-weight:500;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;font-weight:500;
   letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
   margin-left:7px;vertical-align:1px;
 }
-.fuel-main .meta{font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:2px}
+.fuel-main .meta{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--muted);margin-top:2px}
 .fuel-row.nosell .fuel-main h3{color:var(--muted);font-weight:500}
 .fuel-sub{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.22em;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--muted);margin:22px 0 2px;font-weight:500;
 }
 
@@ -1318,7 +1321,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    the month and the day are what a reader is scanning for. */
 .when-yr, .yr{
   display:block;
-  font-family:"Spline Sans Mono",monospace;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
   font-size:.62rem;letter-spacing:.06em;
   color:var(--muted);line-height:1.3;margin-top:1px;
 }
@@ -1337,7 +1340,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   position:absolute;
   transform:translateX(-50%);
   white-space:nowrap;
-  font-family:"Spline Sans Mono",monospace;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;
   font-size:.64rem;
   letter-spacing:.12em;
   text-transform:uppercase;
@@ -1370,7 +1373,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   padding:12px 16px;margin-top:18px;
 }
 .power-notice-badge{
-  font-family:"Spline Sans Mono",monospace;font-size:.66rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;
   letter-spacing:.14em;text-transform:uppercase;
   color:#fff;background:var(--red);border-radius:999px;padding:3px 10px;
   flex:none;
@@ -1378,7 +1381,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .power-notice-text{font-size:.95rem;color:var(--ink)}
 .power-notice-text a{color:var(--teal);font-weight:500}
 .power-notice-src{
-  font-family:"Spline Sans Mono",monospace;font-size:.7rem;
+  font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;
   color:var(--muted);margin-left:auto;flex:none;
 }
 /* SEPA flood notice shares the frame. A Flood Alert ("possible") is
@@ -1577,7 +1580,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 /* The "updated" stamp inside the strip (10 Nov 2026): pushed right, with
    the button after it. On a phone it drops to its own line in the strip. */
 .today-strip .stamp{
-  margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:.72rem;
+  margin-left:auto;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;
   letter-spacing:.08em;color:var(--muted);
 }
 .today-strip .stamp + .pill{margin-left:0}
@@ -1619,7 +1622,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .vote-lead{margin:0 0 .6rem}
 .vote-closes{margin:0 0 1rem}
 .vote-how{margin:0 0 1.2rem;display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1rem}
-.vote-how dt{font-family:"Spline Sans Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+.vote-how dt{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
 .vote-how dd{margin:0}
 .vote-note{color:var(--muted);font-size:.92rem;margin:0 0 .6rem}
 .vote-list{columns:2;column-gap:2rem;padding-left:1.1rem;margin:0 0 .8rem}
@@ -1803,8 +1806,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    the cards sit in a row and each stacks name, minutes, note. */
 .jt{margin:6px 0 22px}
 .jt-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}
-.jt-head h2{font-family:"Spline Sans Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:0}
-.jt-stamp{font-family:"Spline Sans Mono",monospace;font-size:.7rem;color:var(--muted)}
+.jt-head h2{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:0}
+.jt-stamp{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;color:var(--muted)}
 .jt-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .jt-row{
   background:var(--card);border:1px solid var(--sand);border-radius:10px;padding:12px 16px;
@@ -1854,7 +1857,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   padding:12px 16px;margin:0 0 22px;max-width:none;
   box-shadow:0 1px 2px rgba(23,51,58,.07),0 8px 20px -8px rgba(23,51,58,.22);
 }
-.cam-kicker{flex:none;font-family:"Spline Sans Mono",monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.cam-kicker{flex:none;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
 .cam-row a{font-weight:700;color:var(--teal)}
 .cam-src{flex-basis:100%;font-size:.9rem;color:var(--muted)}
 
@@ -1883,7 +1886,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    the "you are here" square and the "right letter, wrong place" tile. */
 .gm{--gold:#F7E2A8;padding-top:22px;padding-bottom:48px}
 .gm button{font-family:"Alegreya Sans",system-ui,sans-serif}
-.gm-streak{font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--teal);background:var(--foam-tint);border:1px solid var(--foam);border-radius:999px;padding:3px 10px}
+.gm-streak{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--teal);background:var(--foam-tint);border:1px solid var(--foam);border-radius:999px;padding:3px 10px}
 .gm-wait{color:var(--muted);padding:18px 0;max-width:60ch}
 .gm-after{margin-top:8px;min-height:0}
 .gm-share{font-weight:700;font-size:.95rem;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--teal);background:var(--card);color:var(--teal);cursor:pointer}
@@ -1891,7 +1894,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm-sharebox{display:block;width:100%;max-width:420px;margin-top:12px;padding:8px 10px;border:1px solid var(--sand);border-radius:8px;font:inherit;font-size:.9rem;background:var(--card);color:var(--ink)}
 .gm-note p{margin:0 0 10px}
 .gm-credit{font-size:.85rem}
-.gm-win-run{margin:0 0 12px;font-family:"Spline Sans Mono",monospace;font-size:.76rem;color:var(--teal)}
+.gm-win-run{margin:0 0 12px;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.76rem;color:var(--teal)}
 .gm-win-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .gm-win-body .gm-share{background:var(--card);color:var(--teal)}
 .gm:not(.gm-ready) .gm-pick{visibility:hidden}
@@ -1913,17 +1916,17 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 @media (max-width:420px){.gm-seg button{padding:8px 14px}}
 .gm-seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
 .gm-seg button:focus-visible,.gm-tools button:focus-visible,.gm-clues li:focus-visible,.gm-pad button:focus-visible,.gm-sd-cell:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.gm-today{font-family:"Spline Sans Mono",monospace;font-size:.74rem;color:var(--muted)}
+.gm-today{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;color:var(--muted)}
 
 .gm-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media (min-width:820px){.gm-layout{grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}}
 .gboard{min-width:0;max-width:420px}
 .gm-blurb{min-width:0;color:var(--muted);max-width:52ch}
-.gm-blurb h2,.gm-clues h2{font-family:"Spline Sans Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--sand)}
+.gm-blurb h2,.gm-clues h2{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--sand)}
 .gm-blurb p{margin:0 0 10px}
 
 .gm-now{display:flex;gap:10px;align-items:baseline;background:var(--foam-tint);border:1px solid var(--foam);border-radius:10px;padding:10px 14px;margin-bottom:10px;min-height:3.4em}
-.gm-now-n{flex:none;font-family:"Spline Sans Mono",monospace;font-size:.8rem;color:var(--teal);white-space:nowrap}
+.gm-now-n{flex:none;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--teal);white-space:nowrap}
 .gm-now-t{font-weight:500;color:var(--slate)}
 
 /* Crossword grid. */
@@ -1934,7 +1937,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm-cell.gm-sel{background:var(--gold)}
 .gm-cell.gm-bad input{color:var(--red)}
 .gm-cell.gm-bad::after{content:"";position:absolute;inset:auto 5px 4px 5px;height:2px;background:var(--red)}
-.gm-num{position:absolute;top:1px;left:3px;font-family:"Spline Sans Mono",monospace;font-size:.56rem;line-height:1;color:var(--muted);pointer-events:none}
+.gm-num{position:absolute;top:1px;left:3px;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.56rem;line-height:1;color:var(--muted);pointer-events:none}
 .gm-cell input{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;text-align:center;padding:8px 0 0;
   font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:1.25rem;color:var(--slate);text-transform:uppercase;caret-color:transparent;border-radius:0}
 .gm-cell input:focus{outline:none}
@@ -1954,13 +1957,13 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm-pad button{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:1.25rem;min-height:48px;border-radius:10px;border:1px solid var(--sand);background:var(--card);color:var(--slate);cursor:pointer;
   box-shadow:0 1px 2px rgba(23,51,58,.07),0 6px 14px -8px rgba(23,51,58,.22)}
 .gm-pad button.gm-erase{font-size:.95rem;color:var(--teal)}
-.gm-pad button .gm-left{display:block;font-family:"Spline Sans Mono",monospace;font-size:.58rem;font-weight:400;color:var(--muted);line-height:1}
+.gm-pad button .gm-left{display:block;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.58rem;font-weight:400;color:var(--muted);line-height:1}
 .gm-pad button.gm-used{opacity:.38}
 
 .gm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .gm-tools button{font-family:"Alegreya Sans",system-ui,sans-serif;font-weight:700;font-size:.95rem;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--teal);background:var(--card);color:var(--teal);cursor:pointer}
 .gm-tools button.gm-main{background:var(--teal);color:#fff}
-.gm-clock{margin-left:auto;font-family:"Spline Sans Mono",monospace;font-size:.82rem;color:var(--muted)}
+.gm-clock{margin-left:auto;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted)}
 .gm-status{margin-top:10px;min-height:1.6em;font-weight:500;color:var(--teal)}
 .gm-status.gm-err{color:var(--red)}
 
@@ -1971,7 +1974,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm-clues li:hover{background:var(--foam-tint)}
 .gm-clues li.gm-on{background:var(--gold)}
 .gm-clues li.cdone .gm-ct{color:var(--muted);text-decoration:line-through;text-decoration-color:#B9C4C2}
-.gm-cn{flex:none;width:1.6em;font-family:"Spline Sans Mono",monospace;font-size:.8rem;color:var(--teal);padding-top:2px}
+.gm-cn{flex:none;width:1.6em;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--teal);padding-top:2px}
 .gm-len{color:var(--muted);white-space:nowrap}
 .gm-note{margin-top:26px;padding-top:14px;border-top:1px solid var(--sand);color:var(--muted);font-size:.95rem;max-width:66ch}
 
@@ -1988,7 +1991,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm-sea .gm-pencil::before{content:"";position:absolute;left:-2px;top:-9px;border:5.5px solid transparent;border-bottom:10px solid var(--slate);border-top:0}
 .gm-sea .gm-ferry{position:absolute;bottom:calc(38% - 3px);left:-70px;width:64px;height:26px;animation:gm-sail 3.4s ease-in-out .25s both}
 .gm-win-body{padding:16px 20px 20px}
-.gm-win-k{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0}
+.gm-win-k{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);margin:0}
 .gm-win-h{font-family:"Marcellus",serif;font-weight:400;font-size:2rem;line-height:1.15;color:var(--slate);margin:2px 0 6px}
 .gm-win-t{margin:0 0 4px;font-family:"Marcellus",serif;font-size:1.4rem;color:var(--slate)}
 .gm-win-s{margin:0 0 14px;color:var(--muted);font-size:.95rem}
@@ -2092,7 +2095,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    only the headings. See src/_includes/coming-up-list.njk. */
 .coming-up{margin:22px 0 30px}
 .coming-up h2{font-size:1.35rem;margin-bottom:6px}
-.coming-up-group{font-family:"Spline Sans Mono",monospace;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:20px 0 2px}
+.coming-up-group{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:20px 0 2px}
 .coming-up .coming-up-none{margin-top:6px}
 .coming-up-more{margin:8px 0 0}
 .coming-up-more summary{cursor:pointer;color:var(--teal);font-weight:600;padding:8px 0}
@@ -2118,13 +2121,13 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 
 /* ROADWORKS LAYOUT (30 Nov 2026): jump links, the short closures block,
    and the folded note under the journey times. */
-.page-jumps{font-family:"Spline Sans Mono",monospace;font-size:.78rem;color:var(--muted);margin:2px 0 14px;line-height:1.9}
+.page-jumps{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.78rem;color:var(--muted);margin:2px 0 14px;line-height:1.9}
 .page-jumps a{color:var(--teal)}
 .coming-short{margin:20px 0 26px}
 .coming-short h2{font-size:1.35rem;margin-bottom:6px}
 .coming-short-list{list-style:none;margin:0;padding:0;max-width:78ch}
 .coming-short-list li{padding:7px 0;border-bottom:1px solid var(--sand)}
-.coming-short-date{display:inline-block;min-width:4.6em;font-family:"Spline Sans Mono",monospace;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.coming-short-date{display:inline-block;min-width:4.6em;font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
 .coming-short-meta{color:var(--muted)}
 .coming-short-none,.coming-short-foot{color:var(--muted);font-size:.92rem;margin:8px 0 0;max-width:78ch}
 .jt-how{margin:10px 0 0}
@@ -2162,9 +2165,9 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fy-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--sand);border-radius:10px;overflow:hidden}
 .fy-table caption{text-align:left;font-weight:700;padding:0 0 6px}
 .fy-table th,.fy-table td{padding:7px 12px;border-bottom:1px solid var(--sand);text-align:left}
-.fy-table thead th{font-family:"Spline Sans Mono",monospace;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.fy-table thead th{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .fy-table tbody th{font-weight:400}
-.fy-table td{font-family:"Spline Sans Mono",monospace;font-size:.9rem;white-space:nowrap}
+.fy-table td{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
 .fy-table tr:last-child th,.fy-table tr:last-child td{border-bottom:0}
 .fy-days{margin:6px 0 0;padding-left:1.1em;max-width:78ch}
 .fy-days li{margin:4px 0}
@@ -2202,12 +2205,12 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .tr-calls summary{cursor:pointer;color:var(--teal);font-size:.9rem}
 .tr-calls ol{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:24px;max-width:520px}
 .tr-calls li{font-size:.9rem;padding:2px 0;break-inside:avoid}
-.tr-calls li span{font-family:"Spline Sans Mono",monospace;font-size:.82rem;margin-right:.5em}
+.tr-calls li span{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.82rem;margin-right:.5em}
 .tr-calls li em{font-style:normal;color:var(--muted)}
 @media (max-width:480px){.tr-calls ol{columns:1}.tr-time{font-size:1.8rem}}
 .tr-none{background:var(--card);border:1px solid var(--sand);border-radius:10px;padding:14px 16px}
 .tr-msg{background:var(--sky-tint);border-radius:8px;padding:10px 14px;margin:0 0 10px;max-width:none}
-.tr-sub{font-family:"Spline Sans Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:18px 0 10px}
+.tr-sub{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin:18px 0 10px}
 .tile .train-links a{display:block;margin-top:3px}
 .tile .train-links a:first-child{font-weight:700}
 .tile .train-fig.is-off{color:var(--red)}

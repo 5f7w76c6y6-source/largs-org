@@ -39,6 +39,10 @@
 
 /assets/css/site.*.css
   Cache-Control: public, max-age=31536000
+/assets/css/shell.*.css
+  Cache-Control: public, max-age=31536000
+/assets/css/today-2.*.css
+  Cache-Control: public, max-age=31536000
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000

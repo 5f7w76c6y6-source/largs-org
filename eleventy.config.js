@@ -90,6 +90,17 @@ module.exports = function (eleventyConfig) {
     "src/assets/css/site.css": `assets/css/site.${cssHash}.css`,
   });
 
+  /* The redesign's two stylesheets, fingerprinted the same way and for the
+     same reason (9 Dec 2026). shell.css is the header, menu, skyline and
+     footer on every page; today-2.css is the front page's own. Templates
+     ask for `shellHref` and `todayHref`. */
+  for (const [name, key] of [["shell", "shellHref"], ["today-2", "todayHref"]]) {
+    const src = path.join(__dirname, "src", "assets", "css", `${name}.css`);
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(src)).digest("hex").slice(0, 10);
+    eleventyConfig.addGlobalData(key, `/assets/css/${name}.${hash}.css`);
+    eleventyConfig.addPassthroughCopy({ [`src/assets/css/${name}.css`]: `assets/css/${name}.${hash}.css` });
+  }
+
   // Roadworks filters. The date arithmetic lives here rather than in the
   // template because Nunjucks has no clean way to add days to a date, and
   // the workarounds go wrong at month ends. "soon" means: planned, with a
