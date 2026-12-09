@@ -161,6 +161,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
 .art-11 img{transform:scale(1.12)}
 .art-14 img{transform:scale(1.4)}
 .art-16 img{transform:scale(1.6)}
+/* The road worker and the fuel pump are tall and narrow in a wide canvas.
+   Fitted whole into this narrow box they came out about 40px high on a
+   laptop (Ian, 9 Dec 2026). They are fitted by height instead, a fifth
+   over, so they run down beside the tile's link; the blank sides of the
+   canvas overhang the box, and the tile clips them at its edge so a phone
+   never scrolls sideways. */
+.tile-art.art-tall img{inset:auto;top:0;left:50%;height:122%;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none}
+.g4 .tile{overflow:hidden}
 .lbl{font-weight:600}
 .big{font-weight:800;font-size:46px;line-height:.98;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .big.is-words{font-size:clamp(28px,2.8vw,36px)}
