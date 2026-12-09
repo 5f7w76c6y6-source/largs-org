@@ -17,12 +17,13 @@ permalink: /bins/
    both of those questions go to the council's own checker. Nothing here is
    fetched — it is computed from a verified anchor week in src/_data/bins.cjs. #}
 
-<section class="wrap council-page" aria-labelledby="thisweek-h">
+<section class="wrap council-page bins-page" aria-labelledby="thisweek-h">
   <h2 id="thisweek-h" class="visually-hidden">This week</h2>
 
   {# From 2 Dec 2026 a week with a note keeps its colour: the note sits
      under the panel. Brown is "half the town", not a calendar letter. #}
-  <div class="bin-now">
+  {# 9 Dec 2026 (stage 2): the panel takes the bin's colour (site.css). #}
+  <div class="bin-now bin-{{ bins.current.name | lower }}">
     <img class="bin-pic bin-pic-lg" src="/assets/img/bin-{{ bins.current.name | lower }}.png"
          alt="" width="385" height="480" decoding="async">
     <div>
@@ -55,7 +56,7 @@ permalink: /bins/
   </ul>
 </section>
 
-<section class="wrap council-page" aria-labelledby="brown-h">
+<section class="wrap council-page bins-page" aria-labelledby="brown-h">
   <h2 id="brown-h">The brown bin, and which half of town you are in</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -86,10 +87,10 @@ permalink: /bins/
 
   {% if bins.festiveBrown %}<p class="note">{{ bins.festiveBrown }}</p>{% endif %}
 
-  <a class="more" href="{{ bins.checkerUrl }}">Check your address on the council's checker →</a>
+  <a class="more" href="{{ bins.checkerUrl }}">Check your address →</a>
 </section>
 
-<section class="wrap council-page" aria-labelledby="phone-h">
+<section class="wrap council-page bins-page" aria-labelledby="phone-h">
   <h2 id="phone-h">Put your bin days in your phone</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -112,7 +113,7 @@ permalink: /bins/
   <a class="more" href="https://www.north-ayrshire.gov.uk/bins-litter-and-recycling/bin-collection-days">Get your calendar from the council →</a>
 </section>
 
-<section class="wrap council-page" aria-labelledby="which-h">
+<section class="wrap council-page bins-page" aria-labelledby="which-h">
   <h2 id="which-h">Which bin takes what</h2>
   <div class="rule" aria-hidden="true"></div>
 
@@ -137,10 +138,10 @@ permalink: /bins/
   day. The council's pages have the detail on what belongs in each bin, missed
   collections, caddies and bulky uplifts.</p>
 
-  <a class="more" href="{{ bins.councilUrl }}">Bins, litter and recycling at North Ayrshire Council →</a>
+  <a class="more" href="{{ bins.councilUrl }}">Bins and recycling at the council →</a>
 </section>
 
-<section class="wrap council-page council-last" aria-labelledby="how-h">
+<section class="wrap council-page bins-page council-last" aria-labelledby="how-h">
   <h2 id="how-h">How this page works</h2>
   <div class="rule" aria-hidden="true"></div>
 

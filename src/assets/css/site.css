@@ -2457,3 +2457,62 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .road-answer{padding:18px}
   .page-jumps a,.rw-page .works-filter a{padding:0 14px}
 }
+
+
+/* ================= STAGE 2: BINS (9 Dec 2026) =================
+   The third page of the redesign. Scoped to .bins-page (the page's five
+   sections) or to classes only this page uses. */
+.bins-page h2{font-size:clamp(26px,2.5vw,32px);margin-bottom:10px}
+.bins-page .rule{display:none}
+.bins-page .note,.bins-page .page-intro,.bins-page .sample-note{font-size:17px;color:var(--ink);max-width:72ch}
+.bins-page .sample-note{border-left:4px solid var(--gold,#FFD23F);padding-left:12px;margin:0 0 4px}
+
+/* THIS WEEK: a tile in the bin's colour, the same three tints as the
+   Today tile (today-2.css). The picture is multiplied so its white
+   highlights take the tint. */
+.bins-page .bin-now{border:0;border-radius:22px;padding:22px 24px;max-width:720px;gap:22px;background:#fff}
+.bins-page .bin-now.bin-purple{background:#D2C2FF}
+.bins-page .bin-now.bin-blue{background:#BFD4FF}
+.bins-page .bin-now.bin-grey{background:#D9DDDC}
+.bins-page .bin-now .bin-pic-lg{height:130px;mix-blend-mode:multiply}
+.bins-page .bin-now-label{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate)}
+.bins-page .bin-now-colour{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.bins-page .bin-now-sub,.bins-page .bin-now-brown{font-size:17px;color:var(--slate);max-width:none}
+.bins-page .bin-now-sub{margin-top:8px}
+.bins-page .bin-now-brown a{font-weight:700;color:var(--slate)}
+
+/* THE WEEKS AHEAD and WHICH BIN TAKES WHAT: a tile each. */
+.bins-page .bin-ahead-head{font-family:"Marcellus",Georgia,serif;font-size:24px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--slate);margin:26px 0 12px}
+.bins-page .bin-ahead,.bins-page .bin-key{max-width:none;display:grid;gap:12px;grid-template-columns:1fr}
+.bins-page .bin-key{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bins-page .bin-ahead li,.bins-page .bin-key li{background:#fff;border:0;border-radius:22px;padding:18px 20px;gap:6px 14px;max-width:none;align-content:flex-start}
+.bins-page .bin-key li{flex-direction:column;align-items:flex-start}
+.bins-page .bin-pic-sm{height:64px}
+.bins-page .bin-ahead-colour,.bins-page .bin-key-name{font-size:20px;min-width:0}
+.bins-page .bin-ahead-when,.bins-page .bin-key-holds{font-size:16px;color:var(--ink)}
+.bins-page .bin-ahead-brown{font-size:14px;font-weight:600;color:var(--slate);padding:2px 10px;border:1.5px solid var(--slate);border-radius:999px}
+/* A festive note: dark text and a gold bar. Amber text on cream was the
+   hardest thing on the page to read. */
+.bins-page .bin-ahead-note{flex-basis:100%;font-size:16px;color:var(--ink);border-left:4px solid var(--gold,#FFD23F);padding-left:12px;margin-top:6px}
+
+/* THE TWO HALVES for the brown bin. The half whose week it is keeps its
+   brown edge. */
+.bins-page .brown-lists{max-width:none}
+.bins-page .brown-list{border:0;border-radius:22px;padding:20px}
+.bins-page .brown-list.is-now{box-shadow:inset 0 0 0 3px #7A4A21}
+.bins-page .brown-list h3{font-family:inherit;font-size:20px;line-height:1.25}
+.bins-page .brown-list p{font-size:16px;color:var(--ink)}
+.bins-page .brown-list li{font-size:17px}
+
+/* The links out to the council are buttons. */
+.bins-page .more{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--slate);color:#fff;font-weight:700;text-decoration:none;margin-top:14px}
+.bins-page .more:hover,.bins-page .more:focus-visible{text-decoration:none;box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+@media (min-width:700px){
+  .bins-page .bin-ahead{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bins-page .bin-key{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .bins-page .bin-now{padding:18px;gap:16px}
+  .bins-page .bin-now .bin-pic-lg{height:104px}
+  .bins-page .bin-now-colour{font-size:40px}
+}
