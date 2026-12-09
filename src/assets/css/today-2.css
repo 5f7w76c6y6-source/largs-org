@@ -262,13 +262,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
 .t-btn:hover{color:var(--slate)}
 .t-btn::before{content:"";position:absolute;left:0;right:0;top:50%;height:36.5px;margin-top:-18.25px;border-radius:999px;background:#fff}
 .t-btn-gold::before{background:var(--gold)}
-/* Hover swaps the two fills (white to gold, gold to white); the words stay
-   slate. `.t-dark .t-btn` is spelled out because the general rule that
-   turns links gold on a dark band would otherwise win and put gold
-   words on a pale pill (9 Dec 2026). */
+/* Hover: each button keeps its own colour and gains a ring of that colour
+   around it, so the white one never looks like the gold one or the other
+   way round (Ian, 9 Dec 2026). The words stay slate; `.t-dark .t-btn` is
+   spelled out because the general rule that turns links gold on a dark
+   band would otherwise win and put gold words on a pale pill. */
 .t-dark .t-btn:hover,.t-dark .t-btn:focus-visible{color:var(--slate)}
-.t-btn:hover::before{background:var(--gold)}
-.t-btn-gold:hover::before{background:#fff}
+.t-btn:hover::before{box-shadow:0 0 0 3px var(--slate),0 0 0 5.5px #fff}
+.t-btn-gold:hover::before{box-shadow:0 0 0 3px var(--slate),0 0 0 5.5px var(--gold)}
 .t-btn span{position:relative}
 .t-evmeta{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--sea)}
 .t-hs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
