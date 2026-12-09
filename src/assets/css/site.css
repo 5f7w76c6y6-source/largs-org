@@ -2332,6 +2332,10 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    so it is coral. Both say so in words. */
 .whatson-section .on-now{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;margin-right:4px;border-radius:999px;background:var(--slate);color:#fff;font-size:14px;font-weight:600}
 .whatson-section .on-now::before{content:"";width:8px;height:8px;border-radius:50%;background:#7CF0B5}
+/* "Today" and "Finished" (9 Dec 2026): outlined, quieter than "On now",
+   which is the only one of the three that is live. */
+.whatson-section .on-today,.whatson-section .on-over{display:inline-block;padding:1px 10px;margin-right:4px;border-radius:999px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600}
+.whatson-section .on-over{border-style:dashed}
 .whatson-section .cancelled-flag{display:inline-block;padding:2px 10px;margin-right:4px;border-radius:999px;background:var(--coral,#FF7A59);color:var(--slate);font-size:14px;font-weight:800}
 
 /* Regular classes: the time is a sea-green pill. */
@@ -2348,4 +2352,5 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .whatson-section .event-list .event,#regulars .regular{flex-direction:column;gap:12px;padding:16px}
   .whatson-section .event-list .event .when,#regulars .regular .regular-time{align-self:flex-start}
   #regulars .regular .regular-time{white-space:normal;font-size:15px}
+  .wo-pill{padding:0 14px}
 }

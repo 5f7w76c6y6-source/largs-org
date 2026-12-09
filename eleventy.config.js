@@ -301,7 +301,31 @@ module.exports = function (eleventyConfig) {
         if (e.cancelled !== undefined && e.cancelled !== true)
           throw new Error(`events.json item "${e.title}" (${e.date}): cancelled must be true or left out, got ${JSON.stringify(e.cancelled)}`);
         const onNow = !e.cancelled && e.date <= today && (e.until || e.date) >= today && openToday;
-        return Object.assign({}, e, { farOut, onNow, badgeTop: badgeTop(e.date, farOut), badgeYear: badgeYear(e.date, p.year) });
+        // WHAT TODAY'S EVENT IS DOING NOW (9 Dec 2026, Ian). `onNow` only
+        // ever meant "dated today", and was printed as "On now" at 17:33
+        // on a sing-along that ended at 15:00. dayState is what the page
+        // prints instead:
+        //   "now"    the time is a plain start-end and the Largs clock is
+        //            between them;
+        //   "over"   the same, and the end has passed;
+        //   "today"  anything else dated today: not started, or a time
+        //            with no end the site can read ("14:00", "11:00
+        //            onwards", a multi-day run with its own hours).
+        // It claims no more than the listing's own words support. Worked
+        // out at each build, so it is at most 15 minutes behind.
+        let dayState = "";
+        if (onNow) {
+          dayState = "today";
+          const oneDay = !e.until || e.until === e.date;
+          const m = /^(\d\d:\d\d)\s*[\u2013-]\s*(\d\d:\d\d)$/.exec(String(e.time || "").trim());
+          if (oneDay && m && m[1] < m[2]) {
+            const c = ukParts(new Date(), { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+            const clock = `${c.hour}:${c.minute}`;
+            if (clock >= m[2]) dayState = "over";
+            else if (clock >= m[1]) dayState = "now";
+          }
+        }
+        return Object.assign({}, e, { farOut, onNow, dayState, badgeTop: badgeTop(e.date, farOut), badgeYear: badgeYear(e.date, p.year) });
       })
       // Date order, whatever order events.json is in: a show moved a year
       // (Rod Stewart Songbook, 5 Oct 2026) otherwise kept its old place

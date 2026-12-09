@@ -18,8 +18,12 @@ subtitle: Events in and around the town, every one checked before it goes up.
   to the stage. All listings are checked before they go up. Free to submit.</p>
   {# Three buttons, not three underlined links (stage 2, 9 Dec 2026): a
      44px target each, the first one filled. #}
-  <p class="wo-jump"><a class="wo-pill wo-pill-solid" href="#events">Upcoming events ({{ events.items | upcoming | length }})</a>
-  <a class="wo-pill" href="#regulars">Regular classes and groups ({{ events.regulars | length }})</a>
+  {# 9 Dec 2026: short names so the first two share a line on a phone, and
+     the classes count is what the page lists (running now or starting
+     soon), not every class on file. #}
+  {%- set regShown = [] %}{% for g in (events.regulars | regularsByDay) %}{% for r in g.items %}{% set regShown = (regShown.push(1), regShown) %}{% endfor %}{% endfor %}
+  <p class="wo-jump"><a class="wo-pill wo-pill-solid" href="#events">Events ({{ events.items | upcoming | length }})</a>
+  <a class="wo-pill" href="#regulars">Classes &amp; groups ({{ regShown | length }})</a>
   <a class="wo-pill" href="#submit-h">Add yours</a></p>
 </section>
 
@@ -82,7 +86,7 @@ subtitle: Events in and around the town, every one checked before it goes up.
       {% if e.image %}<a class="event-poster" href="{{ e.poster or e.image }}" data-poster data-gallery="event-{{ loop.index }}" data-title="{{ e.title }}" data-description="{{ e.venue }} · {{ e.time }}" aria-label="See the picture for {{ e.title }} full size"><img class="event-img" src="{{ e.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
       <div class="event-body">
         <h3>{% if e.cancelled %}<span class="visually-hidden">Cancelled: </span>{% endif %}{{ e.title }}</h3>
-        <div class="meta">{% if e.cancelled %}<span class="cancelled-flag">Cancelled</span> {% elif e.onNow %}<span class="on-now">On now</span> {% endif %}{{ e.venue }} · {{ e.time }}</div>
+        <div class="meta">{% if e.cancelled %}<span class="cancelled-flag">Cancelled</span> {% elif e.dayState == "now" %}<span class="on-now">On now</span> {% elif e.dayState == "over" %}<span class="on-over">Finished</span> {% elif e.dayState == "today" %}<span class="on-today">Today</span> {% endif %}{{ e.venue }} · {{ e.time }}</div>
         {# Over 150 characters, a phone shows three lines and "More" (site.css,
            14 Nov 2026). Shorter blurbs are printed plain and never cut. #}
         {% if (e.blurb | length) > 150 %}<p><label class="clamp"><input type="checkbox" class="clamp-toggle visually-hidden" aria-label="Show all of this description"><span class="clamp-text">{{ e.blurb }}</span><span class="clamp-more" aria-hidden="true"></span></label></p>{% else %}<p>{{ e.blurb }}</p>{% endif %}
