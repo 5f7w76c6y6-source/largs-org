@@ -7,17 +7,20 @@ pageTitle: "What's on in Largs today and this weekend: events and classes"
 description: "Events in Largs in date order: shows at Barrfields Theatre, concerts, talks and community events, plus weekly clubs and classes by day. Every listing is checked."
 permalink: /whats-on/
 heading: What's on
+headerIcon: whatson
 subtitle: Events in and around the town, every one checked before it goes up.
 ---
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap whatson-intro" aria-labelledby="page-title">
   <div class="kicker">
     <span class="stamp">Free to list · verified before publishing</span>
   </div>
   <p class="page-intro">Upcoming events in and around Largs — from the seafront
   to the stage. All listings are checked before they go up. Free to submit.</p>
-  <p class="sub"><strong><a href="#events">Upcoming events ({{ events.items | upcoming | length }})</a> ·
-  <a href="#regulars">Regular classes and groups ({{ events.regulars | length }})</a> ·
-  <a href="#submit-h">Add yours</a></strong></p>
+  {# Three buttons, not three underlined links (stage 2, 9 Dec 2026): a
+     44px target each, the first one filled. #}
+  <p class="wo-jump"><a class="wo-pill wo-pill-solid" href="#events">Upcoming events ({{ events.items | upcoming | length }})</a>
+  <a class="wo-pill" href="#regulars">Regular classes and groups ({{ events.regulars | length }})</a>
+  <a class="wo-pill" href="#submit-h">Add yours</a></p>
 </section>
 
 <section class="wrap whatson-section" id="events" aria-label="Upcoming events">
@@ -79,7 +82,7 @@ subtitle: Events in and around the town, every one checked before it goes up.
       {% if e.image %}<a class="event-poster" href="{{ e.poster or e.image }}" data-poster data-gallery="event-{{ loop.index }}" data-title="{{ e.title }}" data-description="{{ e.venue }} · {{ e.time }}" aria-label="See the picture for {{ e.title }} full size"><img class="event-img" src="{{ e.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
       <div class="event-body">
         <h3>{% if e.cancelled %}<span class="visually-hidden">Cancelled: </span>{% endif %}{{ e.title }}</h3>
-        <div class="meta">{% if e.cancelled %}<span class="cancelled-flag">Cancelled</span> · {% elif e.onNow %}<span class="on-now">On now</span> · {% endif %}{{ e.venue | upper }} · {{ e.time | upper }}</div>
+        <div class="meta">{% if e.cancelled %}<span class="cancelled-flag">Cancelled</span> {% elif e.onNow %}<span class="on-now">On now</span> {% endif %}{{ e.venue }} · {{ e.time }}</div>
         {# Over 150 characters, a phone shows three lines and "More" (site.css,
            14 Nov 2026). Shorter blurbs are printed plain and never cut. #}
         {% if (e.blurb | length) > 150 %}<p><label class="clamp"><input type="checkbox" class="clamp-toggle visually-hidden" aria-label="Show all of this description"><span class="clamp-text">{{ e.blurb }}</span><span class="clamp-more" aria-hidden="true"></span></label></p>{% else %}<p>{{ e.blurb }}</p>{% endif %}
@@ -138,14 +141,14 @@ subtitle: Events in and around the town, every one checked before it goes up.
      labels, which was right with one regular; with dozens they are what
      people navigate by. Larger, dark, a rule above, and sticky: the day
      stays at the top of the screen until the next one pushes it off. */
-  .regular-day{margin-bottom:28px}
+  /* 9 Dec 2026 (stage 2): the day in the headings' serif, no longer a
+     spaced-out capital label. Still sticky. */
   .regular-dayname{
     position:sticky;top:0;z-index:2;
-    background:var(--paper,#FBF8F1);
-    font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:1rem;letter-spacing:.18em;
-    text-transform:uppercase;font-weight:700;color:var(--slate);
-    margin:0 0 4px;padding:12px 0 8px;
-    border-top:2px solid var(--teal);
+    background:var(--paper,#FBF8F2);
+    font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;
+    letter-spacing:0;text-transform:none;color:var(--slate);
+    margin:0;padding:12px 0 10px;
   }
 </style>
 

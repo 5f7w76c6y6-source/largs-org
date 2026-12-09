@@ -2278,3 +2278,74 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .tiles-slim{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .tile-slim .tile-thumb[src$="/walks-2.png"]{max-height:44px}
+
+
+/* ================= STAGE 2: WHAT'S ON (9 Dec 2026) =================
+   The redesign, page by page. What's on is the first: it takes the pieces
+   agreed on Today (today-2.css) and nothing new. Everything is scoped to
+   this page (.whatson-intro, .whatson-section, #regulars) or to the title
+   band, so no other page moves. The rules above this block that these
+   replace (the 14 Nov 2026 phone cards, the date chip, the grey capital
+   venue line) are left in place for the pages that still use them. */
+
+/* The title band: a page that sets `headerIcon` (base.njk). */
+.page-band{background:var(--foam-tint);padding-top:26px;padding-bottom:24px}
+.page-band .page-title{font-size:clamp(30px,3vw,38px);line-height:1;display:flex;align-items:center;gap:12px}
+.page-band .page-title::before{content:"";flex:0 0 40px;height:40px;border-radius:50%;background:var(--slate) var(--pt-icon,none) center/22px no-repeat}
+.page-band .page-subtitle{color:var(--ink);font-size:17px;margin-top:10px;max-width:none}
+.page-band + .board{padding-top:20px}
+.pt-whatson{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+
+/* The label is a badge; the jump links are buttons with a 44px target.
+   Hover gives a ring, as on Today's buttons. */
+.whatson-intro .kicker{margin-bottom:12px}
+.whatson-intro .kicker .stamp{display:inline-block;padding:3px 10px;border-radius:999px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0}
+.wo-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:none}
+.wo-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none}
+.wo-pill-solid{background:var(--slate);color:#fff}
+.wo-pill:hover,.wo-pill:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+
+/* EVERY LISTING ITS OWN TILE (Ian, 9 Dec 2026: separate tiles help tell
+   them apart). One box for every listing, as always: same tile, same
+   picture square, no ranking. */
+.whatson-section .event-list,#regulars .regular-day{display:flex;flex-direction:column;gap:12px}
+#regulars .regular-day{margin-bottom:28px}
+.whatson-section .event-list .event,#regulars .regular{
+  display:flex;gap:16px;background:#fff;border:0;border-radius:22px;padding:20px;margin:0;box-shadow:none;
+}
+.whatson-section .event-list .event:last-of-type,#regulars .regular:last-of-type{border:0}
+.whatson-section .event-list .event .when{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  width:64px;min-height:64px;height:fit-content;padding:6px 0;margin:0;
+  border-radius:16px;background:var(--foam);line-height:1.1;
+}
+.whatson-section .event-list .when .dow{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate)}
+.whatson-section .event-list .when .dom{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.whatson-section .event-list .event .when .yr{display:block;font-size:12px;letter-spacing:0;color:var(--slate);margin:1px 0 0}
+.whatson-section .event-img,#regulars .event-img,.whatson-section .event-poster,#regulars .event-poster{border-radius:16px}
+.whatson-section .event-list .event h3,#regulars .regular .regular-title{font-size:20px;line-height:1.25}
+.whatson-section .event .meta,#regulars .regular-meta{font-size:16px;font-weight:600;color:var(--slate);margin:4px 0 8px}
+.whatson-section .event p,#regulars .regular-blurb{font-size:17px}
+.whatson-section .event-link{display:inline-block;margin-top:8px;font-size:16px;font-weight:700;color:var(--slate)}
+.whatson-section .clamp-more,#regulars .clamp-more{color:var(--slate)}
+/* "On now" is live, so it wears the Live badge; "Cancelled" is bad news,
+   so it is coral. Both say so in words. */
+.whatson-section .on-now{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;margin-right:4px;border-radius:999px;background:var(--slate);color:#fff;font-size:14px;font-weight:600}
+.whatson-section .on-now::before{content:"";width:8px;height:8px;border-radius:50%;background:#7CF0B5}
+.whatson-section .cancelled-flag{display:inline-block;padding:2px 10px;margin-right:4px;border-radius:999px;background:var(--coral,#FF7A59);color:var(--slate);font-size:14px;font-weight:800}
+
+/* Regular classes: the time is a sea-green pill. */
+#regulars h2,.whatson-submit h2{font-size:clamp(28px,2.6vw,34px);margin-bottom:10px}
+#regulars .rule,.whatson-submit .rule{display:none}
+#regulars .regular .regular-time{
+  flex:none;display:inline-block;width:auto;min-width:64px;height:fit-content;margin:0;
+  background:var(--foam);border-radius:999px;padding:4px 12px;
+  font-size:15px;font-weight:700;color:var(--slate);line-height:1.45;white-space:nowrap;
+}
+#regulars .regular-contact{font-size:16px;color:var(--ink)}
+.whatson-submit{border-top-width:1.5px}
+@media (max-width:600px){
+  .whatson-section .event-list .event,#regulars .regular{flex-direction:column;gap:12px;padding:16px}
+  .whatson-section .event-list .event .when,#regulars .regular .regular-time{align-self:flex-start}
+  #regulars .regular .regular-time{white-space:normal;font-size:15px}
+}

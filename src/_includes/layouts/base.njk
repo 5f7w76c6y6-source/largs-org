@@ -122,6 +122,17 @@
     {% if subtitle %}<p class="page-subtitle">{{ subtitle }}</p>{% endif %}
   </div>
 </div>
+{% elif heading and headerIcon and not hideHeading %}
+{# TITLE BAND WITH AN ICON (stage 2, 9 Dec 2026). A page that sets
+   `headerIcon` opens with the same pale band and round slate-and-gold
+   icon as the section headings on Today. The icon is drawn by site.css
+   (.pt-<name>); What's on is the first page to use it. #}
+<div class="page-head page-band">
+  <div class="wrap">
+    <h1 class="page-title pt-{{ headerIcon }}" id="page-title">{{ heading }}</h1>
+    {% if subtitle %}<p class="page-subtitle">{{ subtitle }}</p>{% endif %}
+  </div>
+</div>
 {% elif heading %}
 <div class="wrap page-head{% if hideHeading %} visually-hidden{% endif %}">
   <h1 class="page-title" id="page-title">{{ heading }}</h1>
