@@ -2801,3 +2801,95 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .tp-page .fy-table th,.tp-page .fy-table td{padding:9px 14px}
   .tp-page .jt-stamp{font-size:13px}
 }
+
+
+/* ================= STAGE 2: BUSES (9 Dec 2026) =================
+   The ninth page of the redesign: /buses/, its operator views and the
+   stop pages. Scoped to .bus-page; the pages' own <style> blocks are
+   still there and these rules win on specificity. No coral here: the
+   page is a timetable and cannot know a bus is off. A dated operator
+   notice is gold-edged, like any notice short of a closure. */
+.bus-page .kicker{align-items:center;gap:8px 12px}
+.bus-page .kicker .stamp{display:inline-block;padding:3px 12px;border-radius:14px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0;min-width:0}
+.bus-page .kicker .badge{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;padding:2px 10px;background:var(--chip,#F1EEE6);color:var(--slate)}
+.bus-page .page-intro,.bus-page .note{font-size:17px;color:var(--ink);max-width:80ch}
+.bus-page .page-intro a,.bus-page .note a{color:var(--slate);font-weight:700}
+
+/* Notices. */
+.bus-page .bus-notice{background:#fff;border:0;border-radius:16px;padding:14px 18px;font-size:17px;max-width:none}
+.bus-page .bus-notice-alert{border:0;box-shadow:inset 0 0 0 2px var(--gold,#FFD23F)}
+.bus-page .bus-notice-title{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:19px;color:var(--slate)}
+.bus-page .bus-notice-foot{font-size:15px;color:var(--ink)}
+.bus-page .bus-notice a{color:var(--slate);font-weight:700}
+
+/* Operator filter and route numbers: pills. */
+.bus-page .bus-filter{gap:8px;margin:16px 0 12px}
+.bus-page .bus-filter a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;font-size:16px}
+.bus-page .bus-filter a[aria-current="page"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.bus-page .bus-filter a:hover,.bus-page .bus-filter a:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+.bus-page #bus-map{border:0;border-radius:22px}
+.bus-page .route-chips{gap:8px;margin:10px 0 0}
+.bus-page .route-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px 0 12px;border:1.5px solid var(--slate);font-size:16px;font-weight:700}
+.bus-page .bus-legend{font-size:15px;color:var(--ink);margin:10px 0 16px}
+.bus-page .bus-pin{background:var(--gold,#FFD23F);border:0;box-shadow:0 0 0 1.5px #1E3239}
+.bus-page .bus-pin.main{background:#1E3239;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1E3239}
+.bus-page .bus-pin.quiet{background:#fff;opacity:.8}
+
+/* EACH STOP ITS OWN TILE, two across on a laptop. */
+.bus-page #bus-list{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.bus-page #bus-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bus-page .bus-row{background:#fff;border:0;border-radius:22px;padding:18px 20px;min-width:0}
+.bus-page .bus-row:target{box-shadow:inset 0 0 0 2.5px var(--slate)}
+.bus-page .bus-row h3{font-size:20px;line-height:1.25}
+.bus-page .bus-row.pinned h3{font-size:20px}
+.bus-page .bus-where{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+.bus-page .bus-next{font-size:17px;margin:10px 0 4px}
+.bus-page .bus-next .dep{display:block}
+.bus-page .bus-next .sep{display:none}
+.bus-page .bus-next .big{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-right:8px}
+.bus-page .bus-next .mono{font-size:inherit;font-weight:700}
+.bus-page .bus-next .op{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0;color:var(--slate);background:var(--chip,#F1EEE6);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.bus-page .bus-next .last{font-size:16px;color:var(--ink);margin-top:6px}
+.bus-page .bus-none{color:var(--ink);font-style:normal;font-weight:700}
+.bus-page .bus-row .meta{font-size:16px;color:var(--ink);margin:4px 0 -10px}
+.bus-page .bus-row .meta a{display:inline-flex;align-items:center;min-height:44px;color:var(--slate);font-weight:700}
+
+/* The folded key. */
+.bus-page .updates-note{border-top:0;padding-top:0;margin:16px 0 8px}
+.bus-page .updates-note summary{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);padding:10px 0}
+.bus-page .badge-key li,.bus-page .updates-foot{font-size:16px}
+.bus-page .badge-key .mono{font-size:14px;color:var(--ink)}
+
+/* STOP PAGES. */
+.bus-page .stop-summary{gap:8px;margin:12px 0 14px;font-size:15px;color:var(--slate)}
+.bus-page .stop-summary > span{display:inline-block;padding:4px 12px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;font-weight:600}
+.bus-page .stop-summary .mono{font-weight:800}
+.bus-page .stop-table{max-width:640px;background:#fff;border-radius:22px;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:17px}
+.bus-page .stop-table th{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--band,#E2EEE9);padding:10px 12px;border-bottom:0}
+.bus-page .stop-table td{padding:10px 12px;border-bottom:1.5px solid var(--sand)}
+.bus-page .stop-table th:first-child,.bus-page .stop-table td:first-child{padding-left:18px}
+.bus-page .stop-table tr:last-child td{border-bottom:0}
+.bus-page .stop-table td.mono{font-weight:800;font-size:18px}
+.bus-page .stop-table td small{font-family:inherit;font-weight:500;font-size:14px;color:var(--ink)}
+.bus-page .stop-table td.op{font-size:13px;letter-spacing:0;color:var(--ink);padding-right:18px}
+.bus-page .stop-table tr.arrives td{color:var(--ink)}
+.bus-page .stop-table tr.next td{background:var(--sea,#C5DDD3)}
+.bus-page .stop-table tr.next td:first-child{border-left:0;padding-left:18px;box-shadow:inset 5px 0 0 var(--slate)}
+@media (max-width:600px){
+  .bus-page #bus-list{gap:10px}
+  .bus-page .bus-row{padding:14px 16px 12px}
+  .bus-page .bus-row h3{font-size:19px}
+  .bus-page .bus-where{font-size:15px}
+  .bus-page .bus-next{margin:6px 0 2px}
+  .bus-page .bus-next .big{font-size:23px;margin-right:6px}
+  .bus-page .bus-next .op{background:none;padding:0;margin-left:6px;font-size:13px;color:var(--ink);vertical-align:0}
+  .bus-page .bus-next .last{font-size:15px;margin-top:4px}
+  .bus-page .bus-row .meta{margin:0 0 -8px}
+  .bus-page .bus-filter a{padding:0 14px}
+  .bus-page .kicker .stamp{font-size:13px}
+  .bus-page .stop-table{font-size:16px}
+  .bus-page .stop-table th,.bus-page .stop-table td{padding:9px 5px}
+  .bus-page .stop-table th:first-child,.bus-page .stop-table td:first-child,.bus-page .stop-table tr.next td:first-child{padding-left:12px}
+  .bus-page .stop-table td.mono{font-size:17px}
+  .bus-page .stop-table td.op{font-size:12px;padding-right:10px}
+}

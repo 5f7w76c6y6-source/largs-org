@@ -11,6 +11,7 @@ permalink: "/buses/stop/{{ stop.id }}/"
 # stop pages, on a new domain with one page indexed. The pages stay live and
 # linked from /buses/, so Google can still reach them by links. See sitemap.njk.
 excludeFromSitemap: true
+headerArt: /assets/img/bus.png
 eleventyComputed:
   title: "{{ stop.name | safe }} · Buses from Largs"
   pageTitle: "{{ stop.name | safe }}, Largs: bus times today"
@@ -28,7 +29,7 @@ eleventyComputed:
    national NaPTAN/ATCO code, so the bustimes.org link at the foot is the
    same physical stop in an independent source — the referee. #}
 {% set b = buses %}
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap bus-page" aria-labelledby="page-title">
 
   <div class="kicker">
     <span class="stamp" id="stop-stamp">Timetable for {{ b.dateLabel }}</span>

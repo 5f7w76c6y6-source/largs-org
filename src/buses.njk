@@ -16,6 +16,7 @@ eleventyComputed:
   description: "{% if view.key == 'all' %}Today's bus timetable from every stop in Largs: the local 40 and McGill's 901 and 906, with the next two buses from each stop and the last one tonight.{% elif view.key == 'mcgills' %}Today's McGill's bus times from every stop in Largs: the 901 and 906 to Greenock and Glasgow, the 904 and the 578, with the next two buses and the last one tonight.{% elif view.key == 'shuttle' %}Today's times for the Largs local buses, the 40 and the 50, from every stop in the town, with the next two buses and the last one tonight.{% endif %}"
   heading: Buses from Largs
   subtitle: Every stop in the town, with the next two buses and the last one tonight.
+headerArt: /assets/img/bus.png
 ---
 {# Build-time filter pages, the same mechanism as Fuel: one rendering per
    entry in `buses.views` — All, then one per operator — each at its own
@@ -46,7 +47,7 @@ eleventyComputed:
 {% set loadedOps = [] %}{% set pendingOps = [] %}
 {% for k, o in b.operators %}{% if o.loaded == false %}{% set pendingOps = (pendingOps.push(k), pendingOps) %}{% else %}{% set loadedOps = (loadedOps.push(k), loadedOps) %}{% endif %}{% endfor %}
 {% set viewPending = false %}{% if b.operators[op] and b.operators[op].loaded == false %}{% set viewPending = true %}{% endif %}
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap bus-page" aria-labelledby="page-title">
 
   {% if b.ok %}
 
