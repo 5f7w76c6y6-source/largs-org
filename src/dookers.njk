@@ -32,7 +32,7 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
 {% set ov = today.overflows %}
 {% set ev = today.tides.events %}
 
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap dk-page" aria-labelledby="page-title">
   <div class="kicker">
     <span>Right now</span>
     <span class="stamp">
@@ -64,7 +64,7 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
       {% endif %}
     </div>
 
-    <div class="tile">
+    <div class="tile dk-wide{% if ov and ov.ok %}{% if ov.active.length %} is-active{% elif ov.recent.length %} is-recent {{ ov.recent[0].recency }}{% endif %}{% endif %}">
       <div class="label">Outfalls {% if ov and ov.ok %}<span class="badge live">live</span>{% endif %}</div>
       {% if ov and ov.ok %}
         {% if ov.active.length %}
@@ -81,7 +81,7 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
       {% endif %}
     </div>
 
-    <div class="tile">
+    <div class="tile dk-wide">
       <div class="label">Bathing water <span class="badge annual">annual</span></div>
       <div class="figure compact">{{ bathing.site }}: {{ bathing.grade }}</div>
       <div class="sub">SEPA classification for {{ bathing.year }} · {{ bathing.seasonLine | safe }} ·<a href="{{ bathing.url }}">SEPA →</a></div>
@@ -144,8 +144,8 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
   "use strict";
   var ASSETS = {{ ov.assets | dump | safe }};
   if (!window.L) return;
-  var FILL = { 13: "#C03B2B", 14: "#B07A1F", 15: "#25655C", 16: "#FBF8F1" };
-  var OLDER = "#DCBE7A"; // 12-48 h: the paler amber, as in the legend
+  var FILL = { 13: "#FF7A59", 14: "#FFD23F", 15: "#C5DDD3", 16: "#FFFFFF" };
+  var OLDER = "#FFEDAE"; // 12-48 h: the paler gold, as in the legend
   var WORD = { 13: "Overflowing now", 14: "Overflowed in the last 48 h", 15: "Nothing in 48 h", 16: "No data" };
   var map = L.map("dk-map", { scrollWheelZoom: false });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -162,8 +162,8 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
   ASSETS.forEach(function (a, i) {
     if (a.lat == null || a.lon == null) return;
     var marker = L.circleMarker([a.lat, a.lon], {
-      radius: a.status === 13 ? 11 : 9, color: a.status === 16 ? "#849295" : "#FBF8F1", weight: 2,
-      fillColor: (a.status === 14 && a.recency === "older") ? OLDER : (FILL[a.status] || "#849295"), fillOpacity: 0.95
+      radius: a.status === 13 ? 11 : 9, color: "#1E3239", weight: 1.5,
+      fillColor: (a.status === 14 && a.recency === "older") ? OLDER : (FILL[a.status] || "#FFFFFF"), fillOpacity: 1
     }).addTo(map);
     var lines = ["<strong>" + a.name + "</strong>", a.water, WORD[a.status] || ""];
     if (a.status === 16 && a.why) lines[2] += " — " + a.why;
