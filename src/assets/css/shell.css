@@ -156,7 +156,10 @@ footer.t-foot{margin-top:44px}
   background-size:150px 46px;
 }
 .t-sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.t-sky img{position:absolute;bottom:24%;transform:translateX(-50%);max-width:none;width:auto}
+/* margin:0 because the ferry's class, `fy`, is also the ferry page's class
+   in site.css, whose margin lifted the boat off the water on every page
+   but Today (9 Dec 2026). */
+.t-sky img{position:absolute;bottom:24%;transform:translateX(-50%);max-width:none;width:auto;margin:0}
 .t-sky .fy{left:47%;height:38px}
 .t-sky .pc{left:84%;height:60px}
 
