@@ -2939,3 +2939,7 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .fuel-page .fuel-filter a{padding:0 14px}
   .fuel-page .fuel-where{margin-left:0}
 }
+
+/* Choosing another fuel lands back at the buttons, not the top of the page
+   (the buttons link to #fuel-pick). A little air above them. */
+.fuel-page #fuel-pick{scroll-margin-top:14px}

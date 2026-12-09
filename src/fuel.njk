@@ -51,9 +51,9 @@ headerArt: /assets/img/fuel-2.png
   Kilbirnie and Beith. <strong>The map shows where; the list below is cheapest
   first.</strong></p>
 
-  <nav class="fuel-filter" aria-label="Choose a fuel">
+  <nav class="fuel-filter" id="fuel-pick" aria-label="Choose a fuel">
     {% for g in f.views %}
-    <a href="{{ g.path }}"{% if g.key == view.key %} aria-current="page"{% endif %}>{{ g.label }}</a>
+    <a href="{{ g.path }}#fuel-pick"{% if g.key == view.key %} aria-current="page"{% endif %}>{{ g.label }}</a>
     {% endfor %}
   </nav>
 
