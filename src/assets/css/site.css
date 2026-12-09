@@ -3054,3 +3054,58 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .na-page .agenda-row{grid-template-columns:1fr;padding:14px 16px}
   .na-page .agenda-ahead{padding-left:16px}
 }
+
+
+/* ================= STAGE 2: OFFERS AND WALKS (9 Dec 2026) =================
+   Scoped to .of-page and .wk-page. Both pages keep their own <style>
+   blocks; these rules win on specificity. */
+.pt-offers{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 12.5V4.5h8l9 9-8 8-9-9z'/%3E%3Ccircle cx='8' cy='9' r='1.4'/%3E%3C/svg%3E")}
+
+/* ---- Local offers: the directory's tile, the same for everyone ---- */
+.of-page,.wk-page{padding-top:20px}
+.of-page .rule,.wk-page .rule{display:none}
+.of-page h2,.wk-page > h2{font-size:clamp(26px,2.5vw,32px);margin:28px 0 10px}
+.of-page .page-intro,.of-page .note,.wk-page .page-intro,.wk-page .note{font-size:17px;color:var(--ink);max-width:80ch}
+.of-page .note a,.wk-page .note a{color:var(--slate);font-weight:700}
+.of-page .offer-list{margin-top:16px}
+.of-page .directory-item{background:#fff;border:0;border-radius:22px;box-shadow:none;padding:20px;margin:0 0 12px}
+.of-page .directory-item .directory-name{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin:0}
+.of-page .offer-poster img{border:0;border-radius:14px;background:var(--paper)}
+.of-page .offer-poster span{font-size:15px;font-weight:700;color:var(--slate);margin-top:6px}
+.of-page .offer-line{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+.of-page .offer-normally{font-weight:500;color:var(--ink);letter-spacing:0}
+.of-page .offer-until{display:inline-block;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);padding:2px 12px;border:1.5px solid var(--slate);border-radius:999px;margin:0 0 10px}
+.of-page .directory-body p{font-size:17px}
+.of-page .directory-body .directory-meta{font-size:16px;font-weight:600}
+.of-page .directory-body a{color:var(--slate)}
+.of-page .directory-body .directory-social a{font-size:16px;font-weight:700}
+
+/* ---- Walks ---- */
+.wk-page .walk-layout{gap:20px;margin-top:16px}
+.wk-page .walk-mapbox{background:#fff;border:0;border-radius:22px;padding:12px}
+.wk-page #walks-map{border-radius:14px}
+.wk-page .walk-legend{font-size:16px;padding:2px 6px 10px;gap:4px 18px}
+.wk-page .walk-legend label{min-height:44px;font-weight:600;color:var(--slate)}
+.wk-page .walk-legend input{width:20px;height:20px;accent-color:#1E3239}
+.wk-page .key-note{font-size:15px;color:var(--ink)}
+.wk-page .walk-under{padding:10px 6px 2px}
+.wk-page .walk-me{background:var(--slate);font-size:16px;min-height:44px;padding:0 18px}
+.wk-page .walk-me:hover,.wk-page .walk-me:focus-visible{background:var(--slate);box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--slate)}
+.wk-page .walk-me-note{font-size:16px;color:var(--ink)}
+.wk-page .walk-area{font-size:24px;align-items:center;margin:0 0 10px}
+.wk-page .walk-lists .walk-area:not(:first-child){margin-top:26px}
+.wk-page .walk-count{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--sea,#C5DDD3);border-radius:999px;padding:2px 10px}
+/* EACH PATH ITS OWN TILE. */
+.wk-page .walk-list{background:none;border:0;border-radius:0;display:grid;gap:8px}
+.wk-page .walk{background:#fff;border:0;border-radius:18px;padding:12px 16px;max-width:none}
+.wk-page .walk.is-shown{background:#fff;box-shadow:inset 0 0 0 2.5px var(--slate)}
+.wk-page .walk-name{font-size:17px}
+.wk-page .walk-meta{font-size:15px;letter-spacing:0;color:var(--ink);margin-top:2px}
+.wk-page .walk-prop{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--chip,#F1EEE6);border-radius:999px;padding:1px 9px}
+.wk-page .walk-show{font-size:16px;font-weight:700;color:var(--slate);min-height:44px}
+@media (max-width:600px){
+  .of-page .directory-item{padding:16px}
+  .of-page .directory-item .directory-name{font-size:20px}
+  .wk-page .walk-mapbox{padding:8px}
+  .wk-page .walk{padding:10px 14px}
+}
