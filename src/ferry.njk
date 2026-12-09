@@ -19,7 +19,7 @@ headerArt: /assets/img/ferry-2.png
    they are right between builds; with JavaScript off the first and last
    sailings stand and the full timetable is below. #}
 {% set f = ferry %}
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap tp-page" aria-labelledby="page-title">
 {% if f.ok and f.times %}
   <div class="fy" id="fy" data-ferry='{{ { "times": f.times, "noService": f.noService, "sundayOn": f.sundayOn } | dump }}'>
     <div class="jt-head">
@@ -120,8 +120,10 @@ headerArt: /assets/img/ferry-2.png
           note.textContent = left.length === 1 ? "This is the last boat today"
             : "Then " + left.slice(1, 3).join(" and ") + " \u00b7 last boat " + last;
           row.classList.toggle("fy-last", left.length === 1);
+          row.classList.remove("fy-gone");
         } else {
           row.classList.remove("fy-last");
+          row.classList.add("fy-gone");
           time.textContent = "\u2014";
           note.textContent = (today ? "No more sailings today" : "No ferry today")
             + (tomorrow ? " \u00b7 first tomorrow " + tomorrow[side][0] : " \u00b7 no ferry tomorrow");

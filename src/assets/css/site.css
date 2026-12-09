@@ -2716,3 +2716,88 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .dk-page .tiles .tile{padding:16px}
   .dk-page .kicker .stamp{font-size:13px}
 }
+
+
+/* ================= STAGE 2: FERRY AND TRAINS (9 Dec 2026) =================
+   The seventh and eighth pages of the redesign. Scoped to .tp-page, the
+   class both pages' sections carry. Coral is for a cancelled train and for
+   "no more boats today" only; gold marks a late train and the last boat. */
+.tp-page .jt-head{align-items:center;margin-bottom:12px}
+.tp-page .jt-head h2,.tp-page .tr-sub{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate)}
+.tp-page .jt-stamp{display:inline-block;padding:3px 12px;border-radius:14px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600}
+.tp-page .dk-h{font-size:clamp(26px,2.5vw,32px);margin:34px 0 10px}
+.tp-page .page-intro,.tp-page .note{font-size:17px;color:var(--ink);max-width:80ch}
+.tp-page .page-intro a,.tp-page .note a,.tp-page .fy-src a{color:var(--slate);font-weight:700}
+.tp-page .fy-src{font-size:15px;color:var(--ink);max-width:80ch}
+
+/* The caveat, and the way out to the operator's live page as a button. */
+.tp-page .fy-warn{font-size:17px;max-width:80ch;margin:14px 0 0}
+.tp-page .fy-warn a{display:block;width:fit-content;max-width:100%;padding:9px 18px;margin-top:10px;line-height:1.4;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none}
+.tp-page .fy-warn a::first-letter{text-transform:uppercase}
+.tp-page .fy-warn a:hover,.tp-page .fy-warn a:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+
+/* FERRY. The two figures. */
+.tp-page .fy-grid{gap:12px}
+.tp-page .jt-row{background:#fff;border:0;border-radius:22px;padding:18px 20px;box-shadow:none}
+.tp-page .jt-name{font-size:19px;color:var(--slate)}
+.tp-page .jt-name span{color:var(--ink)}
+.tp-page .jt-time{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:44px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--slate)}
+.tp-page .jt-time small{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;color:var(--ink);margin-left:6px}
+.tp-page .jt-note{font-size:16px;color:var(--ink);margin-top:6px}
+.tp-page .fy-last .jt-note::before{background:var(--gold,#FFD23F);box-shadow:0 0 0 1.5px var(--slate)}
+.tp-page .jt-row.fy-gone{background:var(--coral,#FF7A59)}
+.tp-page .jt-row.fy-gone .jt-name span,.tp-page .jt-row.fy-gone .jt-note{color:var(--slate)}
+.tp-page .jt-row.fy-gone .jt-note{font-weight:700}
+
+/* Fares and timetable: rounded white tables. */
+.tp-page .fy-fares,.tp-page .fy-tt{gap:16px 20px;margin:10px 0 12px}
+.tp-page .fy-table{border:0;border-radius:22px;border-collapse:separate;border-spacing:0}
+.tp-page .fy-table caption{font-size:18px;font-weight:700;color:var(--slate);padding:0 0 8px 4px}
+.tp-page .fy-table th,.tp-page .fy-table td{padding:10px 18px;border-bottom:1.5px solid var(--sand);font-size:17px}
+.tp-page .fy-table thead th{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--band,#E2EEE9);border-bottom:0}
+.tp-page .fy-table td{font-size:17px;font-weight:700;color:var(--slate)}
+.tp-page .fy-table tbody th{color:var(--ink)}
+.tp-page .fy-table tr:last-child th,.tp-page .fy-table tr:last-child td{border-bottom:0}
+/* a table with a caption does not clip its top corners, so the heading cells are rounded themselves */
+.tp-page .fy-table thead th:first-child{border-top-left-radius:22px}
+.tp-page .fy-table thead th:last-child{border-top-right-radius:22px}
+.tp-page .fy-times td{font-weight:600}
+.tp-page .fy-days{list-style:none;background:#fff;border-radius:22px;padding:10px 20px;margin:10px 0 0;max-width:80ch}
+.tp-page .fy-days li{margin:0;padding:10px 0;border-bottom:1.5px solid var(--sand);font-size:17px;max-width:none}
+.tp-page .fy-days li:last-child{border-bottom:0}
+
+/* TRAINS. Each train a tile. */
+.tp-page .tr-list,.tp-page .tr-msg{max-width:860px}
+.tp-page .tr-list{gap:12px}
+.tp-page .tr-row,.tp-page .tr-none{max-width:none}
+.tp-page .tr-row,.tp-page .tr-none{background:#fff;border:0;border-radius:22px;padding:18px 20px}
+.tp-page .tr-none{font-size:17px;max-width:none}
+.tp-page .tr-none a{color:var(--slate);font-weight:700}
+.tp-page .tr-time{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--slate)}
+.tp-page .tr-status{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--sea,#C5DDD3);color:var(--slate);font-size:15px;font-weight:800}
+.tp-page .tr-row.is-late .tr-status{background:var(--gold,#FFD23F);color:var(--slate)}
+.tp-page .tr-row.is-late .tr-status::before{content:none}
+.tp-page .tr-row.is-off{background:var(--coral,#FF7A59)}
+.tp-page .tr-row.is-off .tr-status{background:var(--slate);color:#fff}
+.tp-page .tr-row.is-off .tr-time{color:var(--slate)}
+.tp-page .tr-to,.tp-page .tr-arr{font-size:16px;color:var(--ink);margin-top:4px}
+.tp-page .tr-to{font-weight:700;color:var(--slate);margin-top:8px}
+.tp-page .tr-why{font-size:16px;color:var(--slate);margin-top:4px}
+.tp-page .tr-row.is-off .tr-to,.tp-page .tr-row.is-off .tr-arr{color:var(--slate)}
+.tp-page .tr-calls summary{display:inline-flex;align-items:center;min-height:44px;color:var(--slate);font-size:16px;font-weight:700}
+.tp-page .tr-calls summary::after{content:"\25BE";margin-left:6px}
+.tp-page .tr-calls[open] summary::after{content:"\25B4"}
+.tp-page .tr-calls li{font-size:16px}
+.tp-page .tr-calls li span{font-size:inherit;font-weight:700}
+.tp-page .tr-calls li em{color:var(--ink)}
+.tp-page .tr-msg{background:#fff;border-radius:16px;padding:12px 16px;margin:0 0 12px;box-shadow:inset 0 0 0 2px var(--gold,#FFD23F);font-size:16px}
+.tp-page .tr-sub{margin:22px 0 10px}
+@media (max-width:600px){
+  .tp-page .jt-row,.tp-page .tr-row,.tp-page .tr-none{padding:16px}
+  .tp-page .jt-row{grid-template-columns:1fr}
+  .tp-page .jt-time{font-size:40px;grid-row:auto;grid-column:1;margin:8px 0 2px}
+  .tp-page .tr-time{font-size:32px}
+  .tp-page .tr-row{gap:4px 14px}
+  .tp-page .fy-table th,.tp-page .fy-table td{padding:9px 14px}
+  .tp-page .jt-stamp{font-size:13px}
+}
