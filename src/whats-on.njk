@@ -23,7 +23,7 @@ subtitle: Events in and around the town, every one checked before it goes up.
      soon), not every class on file. #}
   {%- set regShown = [] %}{% for g in (events.regulars | regularsByDay) %}{% for r in g.items %}{% set regShown = (regShown.push(1), regShown) %}{% endfor %}{% endfor %}
   <p class="wo-jump"><a class="wo-pill wo-pill-solid" href="#events">Events ({{ events.items | upcoming | length }})</a>
-  <a class="wo-pill" href="#regulars">Classes &amp; groups ({{ regShown | length }})</a>
+  <a class="wo-pill" href="#regulars">Regular classes &amp; groups ({{ regShown | length }})</a>
   <a class="wo-pill" href="#submit-h">Add yours</a></p>
 </section>
 

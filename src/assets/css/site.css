@@ -2352,5 +2352,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .whatson-section .event-list .event,#regulars .regular{flex-direction:column;gap:12px;padding:16px}
   .whatson-section .event-list .event .when,#regulars .regular .regular-time{align-self:flex-start}
   #regulars .regular .regular-time{white-space:normal;font-size:15px}
-  .wo-pill{padding:0 14px}
+  /* 15px and tighter, so "Events" and "Regular classes & groups" share
+     a line from 375px wide. */
+  .wo-pill{padding:0 12px;font-size:15px}
+  .wo-jump{gap:6px}
 }
