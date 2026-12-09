@@ -2893,3 +2893,49 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .bus-page .stop-table td.mono{font-size:17px}
   .bus-page .stop-table td.op{font-size:12px;padding-right:10px}
 }
+
+
+/* ================= STAGE 2: FUEL (9 Dec 2026) =================
+   The tenth page of the redesign. Scoped to .fuel-page. The page's rule
+   stands: every forecourt and every pin identical, no colour band and no
+   highlight on the cheapest. No coral or gold on a forecourt, ever. */
+.fuel-page .kicker .stamp{display:inline-block;padding:3px 12px;border-radius:14px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0}
+.fuel-page .page-intro,.fuel-page .note{font-size:17px;color:var(--ink);max-width:80ch}
+.fuel-page .note a{color:var(--slate);font-weight:700}
+.fuel-page .fuel-notice{background:#fff;border:0;border-radius:16px;box-shadow:inset 0 0 0 2px var(--gold,#FFD23F);padding:14px 18px;font-size:17px;max-width:none}
+.fuel-page .fuel-notice strong{color:var(--slate)}
+.fuel-page .fuel-filter a{min-height:44px;padding:0 18px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;font-size:16px}
+.fuel-page .fuel-filter a[aria-current="page"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.fuel-page .fuel-filter a:hover,.fuel-page .fuel-filter a:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+.fuel-page .fuel-legend{font-size:15px;letter-spacing:0;color:var(--ink);gap:6px 16px}
+.fuel-page .fuel-legend .swatch{width:13px;height:13px;border:0;box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--slate);margin-right:8px}
+.fuel-page .swatch.sells{background:var(--slate)}
+.fuel-page #fuel-map{border:0;border-radius:22px;margin:12px 0 16px}
+.fuel-page .fuel-pin{background:#1E3239;color:#fff;border:2px solid #fff;font-size:12px;font-weight:700}
+
+/* EACH FORECOURT ITS OWN TILE. One column: the list is cheapest first,
+   and a second column would muddle which way "first" runs. */
+.fuel-page #fuel-list{display:grid;gap:10px}
+.fuel-page .fuel-row{background:#fff;border:0;border-radius:22px;padding:16px 20px;gap:18px;align-items:center;max-width:860px}
+.fuel-page .fuel-row.nosell{margin-top:10px}
+.fuel-page .fuel-row:target{background:#fff;border-radius:22px;box-shadow:inset 0 0 0 2.5px var(--slate)}
+.fuel-page .fuel-price{min-width:104px;font-weight:800;font-size:30px;letter-spacing:-.02em;line-height:1}
+.fuel-page .fuel-price .pence{font-size:16px;font-weight:600;color:var(--ink);margin-left:2px}
+.fuel-page .fuel-price .pval,.fuel-page .fuel-price.none{color:#B9C2C0}
+.fuel-page .fuel-price.has-price .pval{color:var(--slate)}
+.fuel-page .fuel-main{min-width:0}
+.fuel-page .fuel-main h3{font-size:19px;line-height:1.25}
+.fuel-page .fuel-where{display:inline-block;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);background:var(--chip,#F1EEE6);border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:2px}
+.fuel-page .fuel-main .meta{font-size:16px;color:var(--ink);margin-top:4px}
+.fuel-page .fuel-main .meta .map-link{color:var(--slate);font-weight:700;white-space:nowrap}
+.fuel-page .fuel-row.nosell .fuel-main h3{color:var(--ink);font-weight:600}
+.fuel-page .fuel-sub{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);margin:26px 0 4px}
+.fuel-page .updates-note{border-top:0;padding-top:0;margin:16px 0 8px}
+.fuel-page .updates-note summary{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);padding:10px 0}
+.fuel-page .badge-key li,.fuel-page .updates-foot{font-size:16px}
+@media (max-width:600px){
+  .fuel-page .fuel-row{padding:14px 16px;gap:12px;align-items:flex-start}
+  .fuel-page .fuel-price{min-width:84px;font-size:25px;padding-top:2px}
+  .fuel-page .fuel-filter a{padding:0 14px}
+  .fuel-page .fuel-where{margin-left:0}
+}
