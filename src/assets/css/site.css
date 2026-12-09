@@ -2357,3 +2357,103 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .wo-pill{padding:0 12px;font-size:15px}
   .wo-jump{gap:6px}
 }
+
+
+/* ================= STAGE 2: ROADWORKS (9 Dec 2026) =================
+   The second page of the redesign. Three parts: the notices and the
+   title band, which apply to every page that has them; and the
+   Roadworks page itself, scoped to .rw-page or to classes only it uses
+   (.road-answer, .page-jumps, .cam-row). */
+
+/* NOTICES, as on Today (today-2.css): a closure, a flood warning or a
+   power cut is coral; anything short of that is cream with a gold label.
+   The label always says which in words. */
+.power-notice{
+  display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;
+  background:var(--coral,#FF7A59);color:var(--slate);border:0;border-radius:16px;padding:12px 16px;
+}
+.power-notice-badge{
+  flex:none;font-size:14px;font-weight:800;letter-spacing:0;text-transform:none;
+  border-radius:999px;padding:3px 11px;background:var(--slate);color:#fff;
+}
+.power-notice-text{font-size:16px;flex:1 1 320px;min-width:0;color:var(--slate)}
+.power-notice-text a{font-weight:700;color:var(--slate)}
+.power-notice-src{flex:0 1 auto;min-width:0;margin-left:auto;font-size:14px;color:var(--slate)}
+.flood-notice.flood-alert,.trunk-notice.trunk-incident,.planned-notice{background:#fff;box-shadow:inset 0 0 0 2px var(--gold,#FFD23F)}
+.flood-notice.flood-alert .power-notice-badge,.trunk-notice.trunk-incident .power-notice-badge,.planned-notice .power-notice-badge{background:var(--gold,#FFD23F);color:var(--slate)}
+.planned-notice.is-closed{background:var(--coral,#FF7A59);box-shadow:none}
+.planned-notice.is-closed .power-notice-badge{background:var(--slate);color:#fff}
+.notice-clamp .clamp-more{color:var(--slate)}
+
+/* THE TITLE BAND WITH A DRAWING (pages that set `headerArt`): the larger
+   title and darker description of the redesign. No round icon here: with
+   the drawing as well the title ran to three lines on a phone. */
+.page-hero{border-bottom:0}
+.page-hero .page-title{font-size:clamp(30px,3vw,38px);line-height:1.08}
+.page-hero .page-subtitle{color:var(--ink);font-size:17px}
+
+/* THE ANSWER. A white tile; coral when Traffic Scotland reports the road
+   closed, a gold outline for an incident short of that. */
+.road-answer{border:0;border-radius:22px;padding:22px 24px;margin:20px 0 8px;background:#fff}
+.road-answer h2{font-size:clamp(24px,2.4vw,30px);margin:0 0 10px}
+.road-answer-line{font-size:19px}
+.road-answer-src,.road-answer-also{color:var(--ink)}
+.road-answer-others{border-top:1.5px solid var(--sand);font-size:16px;margin-top:14px;padding-top:12px}
+.road-answer.is-closed{background:var(--coral,#FF7A59)}
+.road-answer.is-closed .road-answer-others{border-top-color:var(--slate)}
+.road-answer.is-incident{box-shadow:inset 0 0 0 3px var(--gold,#FFD23F)}
+
+/* Jump links and the road camera. */
+.page-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;font-size:16px;line-height:1.2}
+.page-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none}
+.page-jumps a:hover,.page-jumps a:focus-visible,.rw-page .works-filter a:hover,.rw-page .works-filter a:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+.cam-row{background:#fff;border:0;border-radius:22px;padding:18px 20px;box-shadow:none;column-gap:16px}
+.cam-art{width:64px;height:64px}
+.cam-kicker{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);padding:2px 10px;border:1.5px solid var(--slate);border-radius:999px}
+.cam-row .cam-link{font-size:19px;color:var(--slate)}
+.cam-src{font-size:16px;color:var(--ink)}
+
+/* Journey times: each one a tile, the minutes in the bold figure face. */
+.rw-page .jt-head h2{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate)}
+.rw-page .jt-stamp{font-size:14px;color:var(--ink)}
+.rw-page .jt-row{border:0;border-radius:22px;padding:16px 20px;box-shadow:none}
+.rw-page .jt-time{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rw-page .jt-time small{font-family:inherit;font-weight:600;font-size:16px;letter-spacing:0;color:var(--ink)}
+.rw-page .jt-time.jt-shut{font-size:24px;color:var(--slate)}
+.rw-page .jt-note,.rw-page .jt-foot{font-size:16px;color:var(--ink)}
+.rw-page .jt-note.slow::before{background:var(--gold,#FFD23F);box-shadow:0 0 0 1.5px var(--slate)}
+.rw-page .jt-note.shut::before{background:var(--coral,#FF7A59);box-shadow:0 0 0 1.5px var(--slate)}
+.rw-page .jt-how summary{color:var(--slate);font-size:16px;font-weight:700}
+
+/* Stamp, legend, filters, map. Coral is under way, gold is planned. */
+.rw-page .kicker .stamp{display:inline-block;padding:3px 10px;border-radius:999px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0}
+.rw-page .works-legend{font-size:15px;letter-spacing:0;color:var(--ink);gap:6px 16px}
+.rw-page .works-legend .swatch{width:13px;height:13px;border:0;margin-right:6px}
+.rw-page .swatch.active{background:var(--coral,#FF7A59);box-shadow:0 0 0 1.5px var(--slate)}
+.rw-page .swatch.planned{background:var(--gold,#FFD23F);box-shadow:0 0 0 1.5px var(--slate)}
+.rw-page .works-filter a{min-height:44px;padding:0 18px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;font-size:16px}
+.rw-page .works-filter a[aria-current="page"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.rw-page .works-filter .n{font-size:15px;opacity:.8}
+.rw-page #works-map{border:0;border-radius:22px}
+.rw-page .updates-note{border-top:0;padding-top:0;margin:6px 0 16px}
+.rw-page .updates-note summary{font-size:16px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);padding:10px 0}
+
+/* EACH WORK ITS OWN TILE, as on What's on. */
+.rw-page .work-row{background:#fff;border:0;border-radius:22px;padding:18px 20px;margin:0 0 12px;gap:16px;align-items:flex-start;box-shadow:none}
+.rw-page .work-row:last-of-type{border:0}
+.rw-page .work-row .chip{min-width:98px;text-align:center;border-radius:999px;padding:4px 12px;margin-top:1px;font-size:14px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--slate)}
+.rw-page .chip.active{background:var(--coral,#FF7A59)}
+.rw-page .chip.planned{background:var(--gold,#FFD23F)}
+.rw-page .work-main h3,.rw-page .work-main h4{font-size:20px;line-height:1.25}
+.rw-page .work-main .meta{font-family:inherit;font-size:16px;font-weight:500;color:var(--ink);margin-top:4px}
+.rw-page .work-main .meta .map-link{font-weight:700;color:var(--slate)}
+.rw-page .work-main .work-gloss,.rw-page .work-buses{font-size:16px;color:var(--ink)}
+.rw-page .coming-up h2{font-size:clamp(24px,2.4vw,30px)}
+.rw-page .coming-up-group{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);margin:22px 0 10px}
+.rw-page .coming-up-more summary{color:var(--slate);font-weight:700}
+@media (max-width:600px){
+  .rw-page .work-row{flex-direction:column;gap:10px;padding:16px}
+  .rw-page .work-row .chip{align-self:flex-start}
+  .road-answer{padding:18px}
+  .page-jumps a,.rw-page .works-filter a{padding:0 14px}
+}

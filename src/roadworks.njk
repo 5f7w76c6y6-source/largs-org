@@ -86,12 +86,13 @@ eleventyComputed:
 {% if view.key == "all" %}{% include "road-answer.njk" %}{% endif %}
 {% include "planned-notice.njk" %}
 {% include "trunk-notice.njk" %}
-<section class="board wrap" aria-labelledby="page-title">
+<section class="board wrap rw-page" aria-labelledby="page-title">
   {# On this page (30 Nov 2026): the main view is long, and the map is what
      many come for. Plain anchors, no script. #}
   {% if view.key == "all" %}
-  <nav class="page-jumps" aria-label="On this page">On this page:
-    {% if today.journeys and today.journeys.ok %}<a href="#jt-h">Journey times</a> · {% endif %}<a href="#road-camera">Road camera</a>{% if rw.ok and rw.ahead %} · <a href="#coming-up">Road closures coming up</a>{% endif %} · <a href="#works-map">Map of works in Largs</a>
+  {# 9 Dec 2026 (stage 2): buttons, not a line of links. #}
+  <nav class="page-jumps" aria-label="On this page">
+    {% if today.journeys and today.journeys.ok %}<a href="#jt-h">Journey times</a>{% endif %}<a href="#road-camera">Road camera</a>{% if rw.ok and rw.ahead %}<a href="#coming-up">Road closures coming up</a>{% endif %}<a href="#works-map">Map of works in Largs</a>
   </nav>
   {% endif %}
   {# The one part of this page that changes through the day, so it comes
@@ -126,14 +127,14 @@ eleventyComputed:
   {% elif isRoute %}
   <p class="page-intro">Works registered on the Haylie Brae road — the A760 —
   from Largs over the hill, through Kilbirnie and Lochwinnoch, to the A737 at
-  Roadhead. <strong>Red</strong> is under way now; <strong>amber</strong> is
+  Roadhead. <strong>Orange</strong> is under way now; <strong>yellow</strong> is
   planned. These are planned works from the Scottish Road Works Register:
   a closure for snow or an accident on the day is not in this record.</p>
   {% else %}
   <p class="page-intro">Every registered occupation of a Largs street, from the
   Scottish Road Works Register — the statutory record all utilities and the
-  council must file into. <strong>Red</strong> is under way now;
-  <strong>amber</strong> is planned, so you can route round it before it
+  council must file into. <strong>Orange</strong> is under way now;
+  <strong>yellow</strong> is planned, so you can route round it before it
   arrives. The map shows where; the list below has the detail.</p>
   {% endif %}
 
@@ -303,11 +304,13 @@ eleventyComputed:
     if (w.lat == null || w.lng == null) return;
     var active = w.status === "active";
     var marker = L.circleMarker([w.lat, w.lng], {
+      // 9 Dec 2026: coral under way, gold planned, the same as the pills
+      // in the list; a slate edge so the gold shows on the map.
       radius: 9,
-      color: "#FBF8F1",
-      weight: 2,
-      fillColor: active ? "#C03B2B" : "#B07A1F",
-      fillOpacity: 0.9
+      color: "#1E3239",
+      weight: 1.5,
+      fillColor: active ? "#FF7A59" : "#FFD23F",
+      fillOpacity: 1
     }).addTo(map);
     var lines = ["<strong>" + (w.what || "Road works") + "</strong>"];
     if (w.where) lines.push(w.where);
