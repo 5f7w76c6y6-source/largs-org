@@ -2516,3 +2516,72 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .bins-page .bin-now .bin-pic-lg{height:104px}
   .bins-page .bin-now-colour{font-size:40px}
 }
+
+
+/* ================= STAGE 2: DIRECTORY (9 Dec 2026) =================
+   The fourth page of the redesign: the hub and the sixteen category
+   pages. Scoped to .dir-page (both templates' section) or to the
+   directory's own classes. These rules replace the <style> block that
+   was at the foot of directory.njk. */
+.pt-directory{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5zM5 17a3 3 0 0 1 3-3h11M9 8.5h6'/%3E%3C/svg%3E")}
+.dir-page{padding-top:20px}
+.dir-page .rule{display:none}
+.dir-page h2{font-size:clamp(26px,2.5vw,32px);margin:26px 0 10px}
+.dir-page .page-intro,.dir-page > p,.dir-page > ul li{font-size:17px;color:var(--ink)}
+.dir-page > ul{padding-left:1.2em;margin:8px 0}
+
+/* THE HUB: a tile for each category, the count in a sea-green pill. */
+.dir-page .dir-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 16px}
+.dir-page .dir-index-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;
+  background:#fff;border:0;border-radius:22px;padding:14px 16px;
+  font-size:17px;font-weight:700;line-height:1.2;color:var(--slate);text-decoration:none;
+}
+.dir-page .dir-index-item:hover,.dir-page .dir-index-item:focus-visible{color:var(--slate);box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+.dir-page .dir-index-sub,.dir-page .dir-index-item:hover .dir-index-sub{flex:none;font-size:14px;font-weight:600;color:var(--slate);padding:2px 10px;border-radius:999px;background:var(--foam)}
+.dir-page .dir-index-label{min-width:0;hyphens:auto}
+/* Two across needs room for "Accommodation" beside its count: a little
+   smaller on a phone, and one across on the narrowest. */
+@media (max-width:600px){
+  .dir-page .dir-index-item{font-size:15.5px;padding:12px;gap:8px}
+  .dir-page .dir-index-sub{padding:2px 8px}
+}
+@media (max-width:379px){.dir-page .dir-index{grid-template-columns:1fr}}
+.dir-page .more{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:4px 8px 4px 0;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none}
+.dir-page .more:hover,.dir-page .more:focus-visible{text-decoration:none;box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+
+/* A CATEGORY: each entry its own tile. EVERY entry gets the identical
+   tile and the identical logo box, with or without a logo, so the tile
+   confers no rank. The logo box is square, like an app icon; the spec
+   that matters is content, not size: the mark only, cropped close, no
+   wordmark, because the name is already the heading beside it. */
+.directory-list{--logo:64px}
+.directory-item{background:#fff;border:0;border-radius:22px;padding:16px;margin:0 0 12px;box-shadow:none}
+.directory-name{display:flex;align-items:center;gap:16px}
+.directory-item .directory-name{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:20px;line-height:1.25;margin:0;color:var(--slate)}
+.directory-item .directory-name a{color:var(--slate);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.directory-logo{width:var(--logo);height:var(--logo);object-fit:contain;flex:none;border-radius:14px}
+.directory-logo-gap{width:var(--logo);height:var(--logo);flex:none}
+.directory-body{margin-left:0;margin-top:10px}
+.directory-item .directory-body > :first-child{margin-top:0}
+.directory-item .directory-body > :last-child{margin-bottom:0}
+.directory-body p{font-size:17px;max-width:80ch}
+.directory-body .directory-kind{display:inline-block;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--slate);padding:2px 10px;border:1.5px solid var(--slate);border-radius:999px;margin:0 0 10px}
+.directory-body .directory-meta{font-size:16px;font-weight:600;margin-top:8px}
+.directory-meta a{color:var(--slate)}
+.directory-social{margin-top:3px}
+.directory-body .directory-social a{font-size:16px;font-weight:700;color:var(--slate)}
+.directory-body .directory-note,.dir-page .directory-note,.dir-page .logo-note{font-size:16px;color:var(--ink)}
+.dir-page .care-caution{margin:18px 0 22px;border-left:4px solid var(--gold,#FFD23F);padding-left:12px}
+@media (min-width:601px){
+  .directory-list{--logo:84px}
+  .directory-item{padding:20px}
+  .directory-item .directory-name{font-size:22px}
+  /* The words line up under the name, not under the logo. */
+  .directory-body{margin-left:calc(var(--logo) + 16px);margin-top:0}
+  .directory-body .directory-kind{margin-top:-6px}
+}
+@media (min-width:900px){
+  .dir-page .dir-index{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dir-page .dir-index-item{font-size:18px;padding:16px 18px}
+}

@@ -7,6 +7,7 @@ pagination:
   # Every page of this set joins collections.all, so the sitemap lists them all (Eleventy's default is the first page only).
   addAllPagesToCollections: true
 permalink: "/directory/{{ cat.slug }}/"
+headerIcon: directory
 eleventyComputed:
   title: "{{ cat.label | safe }} · Largs"
   pageTitle: "{{ cat.label | safe }} in Largs · town directory"
@@ -36,7 +37,7 @@ eleventyComputed:
    somebody who runs a group will notice it is absent and say so, which
    is how the gaps get filled. #}
 
-<section class="wrap council-page" aria-labelledby="page-title">
+<section class="wrap council-page dir-page" aria-labelledby="page-title">
   <div class="rule" aria-hidden="true"></div>
 
   {% if cat.entries | length %}
@@ -176,50 +177,8 @@ eleventyComputed:
 
 {# TRIAL STYLING for the logo experiment — scoped here rather than site.css
    so it lifts out with the block above if the answer is no. #}
-<style>
-  .directory-name{display:flex;align-items:center;gap:12px}
-  /* Square, like an app icon. Fixed box so every mark gets the same room,
-     and the spec that matters is CONTENT not size: the mark only, cropped
-     close, no wordmark. The business name is already the heading beside it,
-     so a logo carrying its own name renders that name twice and shrinks the
-     mark to fit. */
-  .directory-list{--logo:80px}
-  .directory-logo{width:var(--logo);height:var(--logo);object-fit:contain;flex:none}
-  .directory-logo-gap{width:var(--logo);height:var(--logo);flex:none}
-  /* Body text lines up under the name rather than the page margin, so
-     each entry reads as one block instead of an L shape: logo box
-     + the 12px flex gap, from the one --logo value above. */
-  .directory-body{margin-left:calc(var(--logo) + 12px)}
-  .directory-kind{
-    font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:.72rem;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--muted);margin:-4px 0 6px;
-  }
-  .directory-social{margin-top:3px}
-  .directory-social a{font-size:.94rem}
-  @media (max-width:600px){
-    .directory-list{--logo:56px}
-  }
-
-  /* ENTRIES AS CARDS (15 Nov 2026). The entries ran together down the page
-     with very large underlined names. Each is now a card, the same one as
-     What's on and the council register. EVERY entry gets the identical card
-     and the identical logo box, with or without a logo, so the card confers
-     no rank -- the same test the logo trial above has to pass. */
-  .directory-item{
-    background:var(--card);border:1px solid var(--sand);border-radius:12px;
-    padding:14px 18px;margin:0 0 12px;
-    box-shadow:0 1px 2px rgba(23,51,58,.07),0 8px 20px -8px rgba(23,51,58,.22);
-  }
-  .directory-item .directory-name{font-size:1.35rem;line-height:1.25;margin:0}
-  .directory-item .directory-name a{text-decoration-thickness:1px;text-underline-offset:3px}
-  .directory-item .directory-body > :first-child{margin-top:0}
-  .directory-item .directory-body > :last-child{margin-bottom:0}
-  @media (max-width:600px){
-    /* On a phone the text uses the full width of the card. The card now
-       makes each entry one block, which is what the indent was for. */
-    .directory-item{padding:12px 14px}
-    .directory-item .directory-name{font-size:1.15rem}
-    .directory-item .directory-body{margin-left:0;margin-top:8px}
-  }
-  .care-caution{margin:18px 0 22px}
-</style>
+{# 9 Dec 2026 (stage 2): this page's styles moved to site.css, in the block
+   headed STAGE 2: DIRECTORY, with the notes that were here: every entry
+   gets the identical tile and the identical logo box, with or without a
+   logo, so the tile confers no rank; a logo is the mark only, cropped
+   close, because the name is already the heading beside it. #}

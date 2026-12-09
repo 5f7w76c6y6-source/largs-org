@@ -4,6 +4,7 @@ permalink: /directory/
 title: Town directory · Largs
 pageTitle: "Largs directory: clubs, groups, churches, shops and local businesses"
 heading: Town directory
+headerIcon: directory
 subtitle: Clubs, groups, churches, places and businesses in Largs.
 ---
 {# The front door the category pages never had. Council corner has /council/,
@@ -14,7 +15,7 @@ subtitle: Clubs, groups, churches, places and businesses in Largs.
    list to find out. The "getting listed" invitation lives here once rather
    than being repeated nine times. #}
 
-<section class="wrap council-page" aria-labelledby="page-title">
+<section class="wrap council-page dir-page" aria-labelledby="page-title">
   <div class="rule" aria-hidden="true"></div>
 
   <p class="page-intro">A list of what is in the town, put together by hand.
@@ -37,12 +38,12 @@ subtitle: Clubs, groups, churches, places and businesses in Largs.
   {# Local offers (5 Dec 2026): linked from here only while one is live.
      The rules are in src/_data/offers.cjs. #}
   {% if offers.live.length %}
-  <a class="more" href="/offers/">Local offers from businesses in the directory ({{ offers.live.length }}) →</a>
+  <a class="more" href="/offers/">Local offers ({{ offers.live.length }}) →</a>
   {% endif %}
 
   {# Walks (7 Dec 2026): not a business, but people looking for somewhere
      to eat or stay are often looking for something to do as well. #}
-  <div><a class="more" href="/walks/">Walks around Largs: the council’s core paths on a map →</a></div>
+  <a class="more" href="/walks/">Walks on a map →</a>
 
   <div class="rule" aria-hidden="true"></div>
 
