@@ -3157,3 +3157,42 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm .gm-note{border-top:1.5px solid var(--sand);color:var(--ink);font-size:16px;max-width:80ch}
 .gm .gm-note a{color:var(--slate);font-weight:700}
 .gm .gm-credit{font-size:15px}
+
+
+/* ================= STAGE 2: OVERHEAD AND ON THE WATER (9 Dec 2026) =================
+   Scoped to .lv-page, the class both sections carry. Both pages keep
+   their own <style> blocks; these rules win on specificity. Nothing here
+   is an alert, so no coral and no gold. Map symbols and their colours
+   are drawn by the pages' scripts and are not changed. */
+.pt-water{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v10M12 4l6 8H12M4 15h16l-2.5 4h-11z'/%3E%3C/svg%3E")}
+.lv-page .kicker .stamp{display:inline-block;padding:3px 12px;border-radius:14px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.lv-page .page-intro{font-size:17px;color:var(--ink);max-width:80ch}
+.lv-page #ac-map,.lv-page #sh-map{border:0;border-radius:22px;margin:12px 0 6px;background:var(--band,#E2EEE9)}
+
+/* EACH AIRCRAFT / VESSEL ITS OWN TILE. */
+.lv-page .ac-list,.lv-page .sh-list{gap:12px;margin:16px 0 24px;max-width:860px}
+.lv-page .ac-row,.lv-page .sh-row{background:#fff;border:0;border-radius:22px;padding:16px 20px;gap:4px 12px;align-items:center;max-width:none}
+.lv-page .ac-row:target,.lv-page .sh-row:target{outline:0;box-shadow:inset 0 0 0 2.5px var(--slate)}
+.lv-page .ac-who,.lv-page .sh-who{font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--slate)}
+.lv-page .ac-type,.lv-page .sh-type{color:var(--slate);font-weight:600;font-size:17px}
+.lv-page .ac-type-unknown,.lv-page .sh-type-unknown{color:var(--ink);font-weight:500;font-style:normal}
+.lv-page .ac-where,.lv-page .sh-where{font-size:17px;margin-top:4px}
+.lv-page .ac-where .ac-meta,.lv-page .sh-where .sh-meta{color:var(--ink);font-size:16px}
+.lv-page .ac-route,.lv-page .sh-dest{font-weight:700}
+.lv-page .ac-stale .ac-who,.lv-page .ac-stale .ac-type,.lv-page .sh-stale .sh-who,.lv-page .sh-stale .sh-type{color:#6E7D80}
+.lv-page .ac-tag,.lv-page .sh-tag{font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--slate);border:0;border-radius:999px;padding:2px 11px;background:var(--chip,#F1EEE6)}
+.lv-page .ac-tag-service{background:var(--sea,#C5DDD3)}
+.lv-page .ac-tag-ground{background:#fff;box-shadow:inset 0 0 0 1.5px var(--slate)}
+.lv-page .ac-more{margin-top:4px}
+.lv-page .ac-more summary{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:700;color:var(--slate)}
+.lv-page .ac-more dl{font-size:16px;gap:4px 16px;margin:2px 0 4px}
+.lv-page .ac-more dt{color:var(--ink)}
+.lv-page .ac-photo{font-size:16px;font-weight:700;color:var(--slate)}
+.lv-page .ac-empty,.lv-page .ac-down,.lv-page .sh-empty,.lv-page .sh-down{background:#fff;border-radius:22px;padding:18px 20px;font-size:17px;font-style:normal;color:var(--ink);max-width:860px}
+.lv-page .ac-about,.lv-page .sh-about{margin-top:26px}
+.lv-page .ac-credit,.lv-page .sh-credit{font-size:15px;color:var(--ink);max-width:80ch}
+.lv-page .ac-credit a,.lv-page .sh-credit a{color:var(--slate);font-weight:700}
+@media (max-width:600px){
+  .lv-page .ac-row,.lv-page .sh-row{padding:14px 16px}
+  .lv-page .ac-who,.lv-page .sh-who{font-size:19px}
+}
