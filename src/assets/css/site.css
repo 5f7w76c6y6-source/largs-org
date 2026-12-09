@@ -2943,3 +2943,6 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 /* Choosing another fuel lands back at the buttons, not the top of the page
    (the buttons link to #fuel-pick). A little air above them. */
 .fuel-page #fuel-pick{scroll-margin-top:14px}
+
+/* The same for the operator buttons on Buses and the filter on Roadworks. */
+.bus-page #bus-pick,.rw-page #rw-pick{scroll-margin-top:14px}

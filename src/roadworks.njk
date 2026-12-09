@@ -159,12 +159,12 @@ eleventyComputed:
   <p class="works-legend"><span>tap a dot for details</span></p>
   {% endif %}
 
-  <nav class="works-filter" aria-label="Filter the works">
-    <a href="/roadworks/"{% if view.key == "all" %} aria-current="page"{% endif %}>All works <span class="n">{{ countAll }}</span></a>
-    <a href="/roadworks/under-way/"{% if view.key == "active" %} aria-current="page"{% endif %}>Under way <span class="n">{{ countActive }}</span></a>
-    <a href="/roadworks/starting-soon/"{% if view.key == "soon" %} aria-current="page"{% endif %}>Starting soon <span class="n">{{ countSoon }}</span></a>
-    {% if rw.ahead %}<a href="/roadworks/coming-up/"{% if isAhead %} aria-current="page"{% endif %}>Coming up <span class="n">{{ aheadCount }}</span></a>{% endif %}
-    {% if rt %}<a href="/roadworks/a760/"{% if isRoute %} aria-current="page"{% endif %}>Haylie Brae road (A760) <span class="n">{{ rt.items | length }}</span></a>{% endif %}
+  <nav class="works-filter" id="rw-pick" aria-label="Filter the works">
+    <a href="/roadworks/#rw-pick"{% if view.key == "all" %} aria-current="page"{% endif %}>All works <span class="n">{{ countAll }}</span></a>
+    <a href="/roadworks/under-way/#rw-pick"{% if view.key == "active" %} aria-current="page"{% endif %}>Under way <span class="n">{{ countActive }}</span></a>
+    <a href="/roadworks/starting-soon/#rw-pick"{% if view.key == "soon" %} aria-current="page"{% endif %}>Starting soon <span class="n">{{ countSoon }}</span></a>
+    {% if rw.ahead %}<a href="/roadworks/coming-up/#rw-pick"{% if isAhead %} aria-current="page"{% endif %}>Coming up <span class="n">{{ aheadCount }}</span></a>{% endif %}
+    {% if rt %}<a href="/roadworks/a760/#rw-pick"{% if isRoute %} aria-current="page"{% endif %}>Haylie Brae road (A760) <span class="n">{{ rt.items | length }}</span></a>{% endif %}
   </nav>
 
   {% if view.key == "soon" %}

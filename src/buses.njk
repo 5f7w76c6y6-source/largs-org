@@ -80,9 +80,9 @@ headerArt: /assets/img/bus.png
   </div>
   {% endfor %}
 
-  <nav class="bus-filter" aria-label="Choose an operator">
+  <nav class="bus-filter" id="bus-pick" aria-label="Choose an operator">
     {% for v in b.views %}
-    <a href="{{ v.path }}"{% if v.key == view.key %} aria-current="page"{% endif %}>{{ v.label }}{% if b.operators[v.key] and b.operators[v.key].loaded == false %} <small>(not loaded yet)</small>{% endif %}</a>
+    <a href="{{ v.path }}#bus-pick"{% if v.key == view.key %} aria-current="page"{% endif %}>{{ v.label }}{% if b.operators[v.key] and b.operators[v.key].loaded == false %} <small>(not loaded yet)</small>{% endif %}</a>
     {% endfor %}
   </nav>
 
