@@ -2587,3 +2587,58 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .dir-page .dir-index{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dir-page .dir-index-item{font-size:18px;padding:16px 18px}
 }
+
+
+/* ================= STAGE 2: FLOODS (9 Dec 2026) =================
+   The fifth page of the redesign, reordered as well as restyled: status,
+   a help strip, then the dates, then the explanations (floods.njk).
+   Scoped to .fl-page. */
+.pt-floods{--pt-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD23F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2.5 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1.5-4 4-7zM3 18c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0M3 21.5c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0'/%3E%3C/svg%3E")}
+.fl-page .dk-h{font-size:clamp(26px,2.5vw,32px);margin:30px 0 10px}
+.fl-page .page-intro,.fl-page .note{font-size:17px;color:var(--ink);max-width:80ch}
+.fl-page .kicker{letter-spacing:0;text-transform:none;font-size:18px;font-weight:700;color:var(--slate);align-items:center}
+.fl-page .kicker .stamp{display:inline-block;padding:3px 10px;border-radius:999px;border:1.5px solid var(--slate);color:var(--slate);font-size:14px;font-weight:600;letter-spacing:0}
+
+/* The status. Quiet is a white tile; Floodline unreachable has a gold
+   edge. In force: a Warning is coral, an Alert white with a gold edge. */
+.fl-page .fw-status{background:#fff;border:0;border-radius:22px;padding:20px 22px;max-width:none}
+.fl-page .fw-status-h{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.2;letter-spacing:-.01em;color:var(--slate)}
+.fl-page .fw-status .sub{font-size:17px;color:var(--ink);margin-top:6px}
+.fl-page .fw-status-down{box-shadow:inset 0 0 0 3px var(--gold,#FFD23F)}
+.fl-page .dk-card{background:#fff;border:0;border-radius:22px;padding:18px 20px;box-shadow:none}
+.fl-page .dk-list:not(.bt-list) .dk-card.s13{background:var(--coral,#FF7A59)}
+.fl-page .dk-list:not(.bt-list) .dk-card.s14{box-shadow:inset 0 0 0 3px var(--gold,#FFD23F)}
+.fl-page .dk-list:not(.bt-list) .chip{background:var(--slate);color:#fff}
+.fl-page .dk-list:not(.bt-list) .chip.s14{background:var(--gold,#FFD23F);color:var(--slate)}
+.fl-page .dk-name{font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.fl-page .dk-card .chip{border-radius:999px;padding:3px 11px;margin:8px 0 6px;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.fl-page .dk-card .sub{font-size:16px;color:var(--ink);margin-top:4px}
+.fl-page .dk-card .sub .mono{font-size:inherit}
+
+/* The help strip: three 44px buttons. 999 is the filled one. */
+.fl-help{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;max-width:none}
+.fl-call{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.fl-call-999{background:var(--slate);color:#fff}
+.fl-call:hover,.fl-call:focus-visible{box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--slate)}
+
+/* THE DATES. A king tide has a coral edge and label, a big spring tide a
+   gold label (Ian's ruling: as the old page's red and amber). The
+   small label beside the date said the same as the pill and is dropped. */
+.fl-page .bt-list{grid-template-columns:1fr;gap:12px;margin-top:14px}
+.fl-page .bt-list .dk-name small{display:none}
+.fl-page .bt-list .dk-card.bt-king{border:0;box-shadow:inset 0 0 0 3px var(--coral,#FF7A59)}
+.fl-page .bt-list .chip{background:var(--gold,#FFD23F);color:var(--slate)}
+.fl-page .bt-list .chip.s13{background:var(--coral,#FF7A59);color:var(--slate)}
+.bt-more{display:none}
+@media (min-width:601px){.fl-page .bt-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.fl-page .bt-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+  /* The next three dates, and a button for the rest. */
+  .fl-page .bt-toggle:not(:checked) ~ .bt-list li:nth-child(n+4){display:none}
+  .fl-page .bt-more{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-top:12px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-weight:700;cursor:pointer}
+  .fl-page .bt-more::after{content:"Show all " attr(data-n) " dates \25BE"}
+  .fl-page .bt-toggle:checked ~ .bt-more::after{content:"Show fewer \25B4"}
+  .fl-page .bt-toggle:focus-visible ~ .bt-more{outline:3px solid var(--slate);outline-offset:2px}
+  .fl-page .clamp-more{color:var(--slate)}
+  .fl-help .fl-call{padding:0 14px}
+}
