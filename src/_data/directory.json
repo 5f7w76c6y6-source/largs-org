@@ -1060,6 +1060,18 @@
           "checked": "2026-08-30"
         },
         {
+          "name": "Calm Centre Therapies",
+          "blurb": "Reiki, hypnotherapy, mindfulness and Story Massage with Aly Townley, a former head teacher who set up Calm Centre Therapies in 2012 and moved to Largs in 2023. Sessions are for adults and children, from her therapy base in Largs, in your own home or online. She also teaches Reiki courses and runs workshops for children. The first consultation is free; book by phone.",
+          "checked": "2026-12-10",
+          "phone": "07867 520442",
+          "url": "https://www.calmcentretherapies.co.uk",
+          "logo": "/assets/img/logo-calm-centre-therapies-2.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/calmcentretherapies"
+          }
+        },
+        {
           "name": "Isle View Spa",
           "blurb": "Thai massage and wellness treatments on Bath Street. Open Monday to Saturday 9.30am–6pm and Sunday 10am–6pm; book online or by phone, and gift vouchers are available.",
           "checked": "2026-09-03",
