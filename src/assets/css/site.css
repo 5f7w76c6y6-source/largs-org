@@ -3250,3 +3250,14 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 @media (max-width:600px){
   .rp-page .report-emergency,.rp-page .report-item,.rp-page .report-lcc{padding:16px}
 }
+
+
+/* ================= WEE WURD COLOURS (10 Dec 2026) =================
+   Green for the right place, amber for the wrong place, grey for not in
+   the word. Written out here, not taken from the page palette: the
+   redesign re-pointed --teal at slate and the "right place" tile went
+   near-black with it. Different in lightness as well as hue. The Enter
+   key stays dark; it is a button, not a result. */
+.gm .wtile.hit,.gm .gm-kb button.hit{background:#2F7D4F;border-color:#2F7D4F;color:#fff}
+.gm .wtile.gm-near,.gm .gm-kb button.gm-near{background:#FFD23F;border-color:#D9A800;color:#1E3239}
+.gm .wtile.gm-no,.gm .gm-kb button.gm-no{background:#7C8C8A;border-color:#7C8C8A;color:#fff}
