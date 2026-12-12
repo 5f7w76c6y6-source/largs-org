@@ -1310,6 +1310,14 @@
           "logo": "/assets/img/logo-largs-golf.png"
         },
         {
+          "name": "Largs Prom parkrun",
+          "blurb": "A free, timed 5k on the Prom every Saturday at 9:30am: walk, jog or run. Open to all ages and abilities, and organised entirely by volunteers.",
+          "checked": "2026-12-12",
+          "url": "https://www.facebook.com/largspromparkrun",
+          "where": "Largs Prom",
+          "logo": "/assets/img/logo-largs-prom-parkrun.jpg"
+        },
+        {
           "name": "Largs Tennis Club",
           "blurb": "Tennis club with four floodlit artificial-grass courts at the sportscotland National Centre on Burnside Road. Social mix-in sessions on Monday, Wednesday and Friday 10:00–12:00, Monday 18:00–20:00 and Sunday 13:00–15:00; coaching for junior and adult beginners; club championships, box leagues and the Ayrshire leagues. Court bookings, for members and non-members, go through the centre’s reception. A registered charity (SC053297). Email largstennisclub@gmail.com.",
           "checked": "2026-09-17",

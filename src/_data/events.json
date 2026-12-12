@@ -1858,6 +1858,23 @@
         "2026-12-31"
       ],
       "until": "2027-03-31"
+    },
+    {
+      "title": "Largs Prom parkrun",
+      "weekday": "saturday",
+      "time": "09:30",
+      "venue": "Largs Prom",
+      "image": "/assets/img/logo-largs-prom-parkrun.jpg",
+      "blurb": "A free, timed 5k every Saturday morning: walk, jog or run. Open to all ages and abilities, and organised entirely by volunteers.",
+      "contact": {
+        "label": "Largs Prom parkrun on Facebook",
+        "url": "https://www.facebook.com/largspromparkrun"
+      },
+      "org": {
+        "name": "Largs Prom parkrun",
+        "url": "https://www.facebook.com/largspromparkrun"
+      },
+      "freq": "weekly"
     }
   ]
 }
