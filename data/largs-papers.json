@@ -1,8 +1,40 @@
 {
- "collected": "2026-12-11T05:08:57+00:00",
+ "collected": "2026-12-12T05:09:20+00:00",
  "lookbackDays": 60,
  "method": "whole-word, case-insensitive \"largs\" in the text of the agenda pack; the same number the council's search reports",
  "records": [
+  {
+   "key": "2026-12-16|North Ayrshire Council|3963|Agenda Document Pack - North Ayrshire Council - 16/12/2026",
+   "committee": "North Ayrshire Council",
+   "date": "2026-12-16",
+   "meetingId": "3963",
+   "meetingUrl": "https://north-ayrshire.cmis.uk.com/north-ayrshire/CommitteesMeetings/MeetingsCalendar/tabid/70/ctl/ViewMeetingPublic/mid/397/Meeting/3963/Committee/135/Default.aspx",
+   "title": "Agenda Document Pack - North Ayrshire Council - 16/12/2026",
+   "url": "https://north-ayrshire.cmis.uk.com/north-ayrshire/Document.ashx?czJKcaeAi5tUFL1DTL2UE4zNRBcoShgo=10FcG0TPegcXdIOrdglo3zBmeTXj6hJhKMT7gZsv%2fF%2bhm%2fjyeKrv0w%3d%3d&rUzwRPf%2bZ3zd4E7Ikn8Lyw%3d%3d=pwRE6AGJFLDNlh225F5QMaQWCtPHwdhUfCZ%2fLUQzgA2uL5jNRG4jdQ%3d%3d&mCTIbCubSFfXsDGW9IXnlg%3d%3d=hFflUdN3100%3d&kCx1AnS9%2fpWZQ40DXFvdEw%3d%3d=hFflUdN3100%3d&uJovDxwdjMPoYv%2bAJvYtyA%3d%3d=ctNJFf55vVA%3d&FgPlIEJYlotS%2bYGoBi5olA%3d%3d=NHdURQburHA%3d&d9Qjj0ag1Pd993jsyOJqFvmyB7X0CSQK=ctNJFf55vVA%3d&WGewmoAfeNR9xqBux0r1Q8Za60lavYmz=ctNJFf55vVA%3d&WGewmoAfeNQ16B2MHuCpMRKZMwaG1PaO=ctNJFf55vVA%3d",
+   "pack": true,
+   "read": "2026-12-12T05:09:09+00:00",
+   "status": "ok",
+   "bytes": 2663933,
+   "pages": 110,
+   "hits": 19,
+   "pagesWithHits": 7
+  },
+  {
+   "key": "2026-12-16|North Ayrshire Council|4084|Agenda Document Pack - North Ayrshire Council - 16/12/2026",
+   "committee": "North Ayrshire Council",
+   "date": "2026-12-16",
+   "meetingId": "4084",
+   "meetingUrl": "https://north-ayrshire.cmis.uk.com/north-ayrshire/CommitteesMeetings/MeetingsCalendar/tabid/70/ctl/ViewMeetingPublic/mid/397/Meeting/4084/Committee/135/Default.aspx",
+   "title": "Agenda Document Pack - North Ayrshire Council - 16/12/2026",
+   "url": "https://north-ayrshire.cmis.uk.com/north-ayrshire/Document.ashx?czJKcaeAi5tUFL1DTL2UE4zNRBcoShgo=0HKPD34L4yt1EUm%2bT3e1hPup%2fCxQ5k1tc9PQRuJZb1yjrvkkn5hwgw%3d%3d&rUzwRPf%2bZ3zd4E7Ikn8Lyw%3d%3d=pwRE6AGJFLDNlh225F5QMaQWCtPHwdhUfCZ%2fLUQzgA2uL5jNRG4jdQ%3d%3d&mCTIbCubSFfXsDGW9IXnlg%3d%3d=hFflUdN3100%3d&kCx1AnS9%2fpWZQ40DXFvdEw%3d%3d=hFflUdN3100%3d&uJovDxwdjMPoYv%2bAJvYtyA%3d%3d=ctNJFf55vVA%3d&FgPlIEJYlotS%2bYGoBi5olA%3d%3d=NHdURQburHA%3d&d9Qjj0ag1Pd993jsyOJqFvmyB7X0CSQK=ctNJFf55vVA%3d&WGewmoAfeNR9xqBux0r1Q8Za60lavYmz=ctNJFf55vVA%3d&WGewmoAfeNQ16B2MHuCpMRKZMwaG1PaO=ctNJFf55vVA%3d",
+   "pack": true,
+   "read": "2026-12-12T05:09:17+00:00",
+   "status": "ok",
+   "bytes": 4545189,
+   "pages": 44,
+   "hits": 1,
+   "pagesWithHits": 1
+  },
   {
    "key": "2026-12-16|North Ayrshire Council|3963|261216 Minute Volume",
    "committee": "North Ayrshire Council",
