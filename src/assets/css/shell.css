@@ -227,3 +227,9 @@ footer.t-foot{margin-top:44px}
   .t-nav .t-wide{display:flex}
   .t-more{display:none}
 }
+
+/* The Facebook line in the footer (13 Dec 2026). Meta's own white logo,
+   unaltered, beside the words; the whole line is the link, 44px tall for
+   a thumb. */
+.t-fb a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.t-fb img{width:24px;height:24px;flex:none}
