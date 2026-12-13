@@ -36,6 +36,8 @@ is public, so no address is ever written in a file:
 Without the first three, the script says so and does nothing.
 
 Try it without sending:  ALERT_DRY_RUN=1 python3 scripts/incident-alert.py
+Send one test email:     Actions tab, Build and deploy, Run workflow, tick
+                         the test box (sets ALERT_TEST=true for that run).
 """
 import json, os, smtplib, ssl, sys
 from datetime import datetime, timezone
@@ -136,16 +138,30 @@ def send(subject, body, cfg):
             s.send_message(msg)
         return True
     except Exception as err:  # never fail the build, never print a secret
-        warn("could not send (%s); it will be tried again on the next build" % type(err).__name__)
+        code = getattr(err, "smtp_code", None)
+        warn("could not send (%s%s); it will be tried again on the next build"
+             % (type(err).__name__, " %s" % code if isinstance(code, int) else ""))
         return False
 
 
 def main():
-    cfg = {"user": os.environ.get("ALERT_SMTP_USER", ""), "pass": os.environ.get("ALERT_SMTP_PASS", ""),
-           "to": os.environ.get("ALERT_TO", "")}
-    cfg["from"] = os.environ.get("ALERT_FROM", "") or cfg["user"]
+    # Trimmed: a secret pasted into GitHub often carries a space or a line
+    # break, and an app password is shown in groups with spaces between.
+    cfg = {"user": os.environ.get("ALERT_SMTP_USER", "").strip(),
+           "pass": "".join(os.environ.get("ALERT_SMTP_PASS", "").split()),
+           "to": os.environ.get("ALERT_TO", "").strip()}
+    cfg["from"] = os.environ.get("ALERT_FROM", "").strip() or cfg["user"]
     if not DRY and not (cfg["user"] and cfg["pass"] and cfg["to"]):
         log("not set up (ALERT_SMTP_USER, ALERT_SMTP_PASS and ALERT_TO are needed); nothing done")
+        return
+
+    # The test switch: "Run workflow" with the box ticked. One email, and
+    # nothing remembered or forgotten.
+    if os.environ.get("ALERT_TEST") == "true":
+        ok = send("[largs.scot] Test alert", "This is a test of the incident email, sent because the\n"
+                  "test box was ticked on a manual run. Nothing is wrong on the roads\n"
+                  "as far as this message knows.\n\nOn the site: " + PAGE + "\n", cfg)
+        log("test email " + ("sent" if ok else "NOT sent"))
         return
 
     today = load_json(DATA)

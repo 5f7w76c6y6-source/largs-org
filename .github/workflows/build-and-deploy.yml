@@ -43,6 +43,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      alert_test:
+        description: Send the maintainer a test incident email
+        type: boolean
+        default: false
   schedule:
     - cron: "2,17,32,47 * * * *"
 
@@ -154,3 +159,4 @@ jobs:
           ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          ALERT_TEST: ${{ inputs.alert_test }}
