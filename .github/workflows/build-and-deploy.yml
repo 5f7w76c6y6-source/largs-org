@@ -187,3 +187,17 @@ jobs:
           ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
+
+      # A TRIAL, to the end of January 2027. Would a "closure starts
+      # tomorrow" post have been right? It posts NOTHING anywhere: it
+      # emails the maintainer what it would have posted, then what the
+      # register and Traffic Scotland show the morning after, with a
+      # running tally. Remove this step and the script when it is over.
+      - name: Planned-closure trial (emails the maintainer only)
+        continue-on-error: true
+        run: python3 scripts/planned-closures-trial.py
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
