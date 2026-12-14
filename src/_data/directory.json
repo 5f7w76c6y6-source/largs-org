@@ -199,6 +199,18 @@
           "note": "Email lkc.largskarateclub@gmail.com."
         },
         {
+          "name": "Largs Pickleball Club",
+          "blurb": "Pickleball for anyone aged 18 or over, at every level, with coaching for beginners. Social sessions for all standards are at Largs Academy on Mondays 7pm–9pm and Wednesdays 6pm–9pm, and there is a competitive session at Garnock Community Campus on Thursdays 7pm–9pm. Places are limited and sessions are booked through the Spond app; the club’s website explains how to join.",
+          "checked": "2026-12-14",
+          "url": "https://www.largspickleball.org",
+          "where": "Largs Academy and Garnock Community Campus",
+          "logo": "/assets/img/logo-largs-pickleball.jpg",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/largspickleballclub"
+          }
+        },
+        {
           "name": "Largs TAGB",
           "blurb": "Taekwondo at the Community Sport Hub, under the Tang Soo Do Association of Great Britain.",
           "checked": "2026-08-29"
