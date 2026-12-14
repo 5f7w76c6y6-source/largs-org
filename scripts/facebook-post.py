@@ -270,11 +270,14 @@ def already_posted(entry, cfg, now):
     saved (a push arriving, GitHub dropping the cache). The next build would
     then post the same closure a second time. So before posting, look at the
     Page's last few posts: one made in the last DUPLICATE_HOURS that opens
-    with the same headline is adopted instead. If the Page cannot be read,
+    with the same headline is adopted instead. The read is of
+    published_posts, the Page's own posts only: reading the whole feed
+    would need pages_read_user_content, a permission to read what the
+    public write there, which this app does not hold and should not. If the Page cannot be read,
     carry on and post: a closure missing is worse than a closure twice."""
     first = closure_message(entry).split("\n")[0]
     try:
-        reply = graph("GET", "%s/feed" % cfg["page"], {"fields": "id,message,created_time", "limit": "10"}, cfg["token"])
+        reply = graph("GET", "%s/published_posts" % cfg["page"], {"fields": "id,message,created_time", "limit": "10"}, cfg["token"])
     except GraphError as err:
         warn("could not read the Page to check for an earlier post (%s); posting anyway" % err.summary)
         return None
@@ -312,7 +315,7 @@ def edit(post_id, message, cfg):
 def token_test(cfg):
     """Make, edit and delete a post that is never published."""
     try:
-        graph("GET", "%s/feed" % cfg["page"], {"fields": "id", "limit": "1"}, cfg["token"])
+        graph("GET", "%s/published_posts" % cfg["page"], {"fields": "id", "limit": "1"}, cfg["token"])
         log("token test: Page read")
         made = graph("POST", "%s/feed" % cfg["page"],
                      {"message": "Token test from the largs.scot build. Not published.", "published": "false"},
