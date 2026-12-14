@@ -29,6 +29,11 @@
 #   ALERT_SMTP_PASS,         scripts/incident-alert.py). A Fastmail login,
 #   ALERT_TO                 an app password for sending, and where to send.
 #                            Absent = no emails; nothing else changes.
+#   FB_PAGE_ID,            — closures posted to the Largs.scot Facebook Page
+#   FB_PAGE_TOKEN            (see scripts/facebook-post.py). The Page's numeric
+#                            ID and a Page access token for the Meta app
+#                            "Largs.scot site posts". Absent = no posts;
+#                            nothing else changes.
 #
 # Two GitHub quirks worth knowing:
 #   - Jobs scheduled on the hour queue behind everyone else's; the odd
@@ -46,6 +51,10 @@ on:
     inputs:
       alert_test:
         description: Send the maintainer a test incident email
+        type: boolean
+        default: false
+      facebook_test:
+        description: Test the Facebook token (nothing appears on the Page)
         type: boolean
         default: false
   schedule:
@@ -160,3 +169,21 @@ jobs:
           ALERT_TO: ${{ secrets.ALERT_TO }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
           ALERT_TEST: ${{ inputs.alert_test }}
+
+      # Closures on the A78 / A737, posted to the Largs.scot Facebook Page
+      # and edited to "NOW OPEN" when Traffic Scotland stops reporting
+      # them. Closures only, in the site's own words, Traffic Scotland
+      # credited; the rules are at the top of the script. The ALERT_
+      # settings are passed so a failure can be emailed to the maintainer.
+      # It can never fail the build.
+      - name: Closure post to the Facebook Page
+        continue-on-error: true
+        run: python3 scripts/facebook-post.py
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_TEST: ${{ inputs.facebook_test }}
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
