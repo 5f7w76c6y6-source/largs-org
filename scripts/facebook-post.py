@@ -35,6 +35,11 @@ RULES (the same caution as scripts/incident-alert.py)
   - If Facebook refuses, the closure stays unposted and the next build
     tries again. The maintainer is emailed about a failure, at most once
     every six hours, using the incident email's settings.
+  - Once a day it checks that the token still works, with one small read
+    of the Page's own posts. If Facebook refuses the token the maintainer
+    is emailed, once that day, so a dead token is found before a closure
+    and not during one. A network fault is not a refusal: it tries again
+    on the next build.
   - It never fails the build. Every problem is a warning in the log.
   - The token is sent in the request body or a header, never in an
     address, and is never printed.
@@ -64,6 +69,7 @@ except Exception:  # no time zone data: say so in the times rather than guess
 
 DATA = os.environ.get("FB_DATA_FILE", "src/_data/today.json")
 STATE = os.environ.get("FB_STATE_FILE", ".cache/facebook-posts.json")
+TOKEN_STATE = os.environ.get("FB_TOKEN_STATE_FILE", ".cache/facebook-token-check.json")
 SCHEMA = 1
 CLEAR_AFTER = 2            # builds in a row a closure must be missing
 FAIL_EMAIL_HOURS = 6
@@ -337,6 +343,38 @@ def token_test(cfg):
         warn("token test FAILED (%s)" % err.summary)
 
 
+def daily_token_check(cfg, now):
+    """On the first build of each day (UTC), make sure the token still works."""
+    if DRY:
+        return
+    day = now.strftime("%Y-%m-%d")
+    seen = load_json(TOKEN_STATE)
+    if isinstance(seen, dict) and seen.get("day") == day:
+        return
+    ok = True
+    try:
+        graph("GET", "%s/published_posts" % cfg["page"], {"fields": "id", "limit": "1"}, cfg["token"])
+    except GraphError as err:
+        parts = err.summary.split()
+        refused = len(parts) > 1 and parts[0] == "HTTP" and parts[1].isdigit() and 400 <= int(parts[1]) < 500
+        if not refused:
+            warn("daily token check could not get an answer from Facebook (%s); it will be tried on the next build"
+                 % err.summary)
+            return
+        ok = False
+        warn("daily token check FAILED (%s)" % err.summary)
+        email_failure({}, "use its access token", err.summary, now)
+    else:
+        log("daily token check passed")
+    try:
+        os.makedirs(os.path.dirname(TOKEN_STATE) or ".", exist_ok=True)
+        with open(TOKEN_STATE, "w", encoding="utf-8") as f:
+            json.dump({"day": day, "ok": ok}, f)
+            f.write("\n")
+    except OSError:
+        warn("could not remember today's token check; it will run again on the next build")
+
+
 def main():
     cfg = {"page": os.environ.get("FB_PAGE_ID", "").strip(),
            "token": "".join(os.environ.get("FB_PAGE_TOKEN", "").split())}
@@ -353,6 +391,8 @@ def main():
         else:
             token_test(cfg)
         return
+
+    daily_token_check(cfg, datetime.now(timezone.utc))
 
     today = load_json(DATA)
     trunk = (today or {}).get("trunk")
