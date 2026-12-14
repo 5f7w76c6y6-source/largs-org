@@ -49,10 +49,22 @@ headerArt: /assets/img/train-2.png
     function clock(iso) {
       try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)); } catch (e) { return ""; }
     }
+    // True when a time on the board has already passed (either side of midnight).
+    function gone(hhmm) {
+      if (!/^\d\d:\d\d$/.test(hhmm || "")) return false;
+      var now = clock(new Date().toISOString());
+      if (!/^\d\d:\d\d$/.test(now)) return false;
+      var n = Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) - (Number(now.slice(0, 2)) * 60 + Number(now.slice(3, 5)));
+      if (n < -720) n += 1440;
+      if (n > 720) n -= 1440;
+      return n < 0;
+    }
+    // A train still listed after its time has not been reported as gone.
+    var WAITING = " \u00b7 not yet reported as left";
     function status(s) {
       if (s.cancelled) return ["is-off", "Cancelled"];
-      if (s.expected === "On time") return ["", "On time"];
-      if (/^\d\d:\d\d$/.test(s.expected || "")) return ["is-late", "Expected " + s.expected];
+      if (s.expected === "On time") return ["", "On time" + (gone(s.time) ? WAITING : "")];
+      if (/^\d\d:\d\d$/.test(s.expected || "")) return ["is-late", "Expected " + s.expected + (gone(s.expected) ? WAITING : "")];
       return ["is-late", s.expected || "No report"];
     }
     function row(s) {

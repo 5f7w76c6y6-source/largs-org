@@ -178,12 +178,19 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
               return /^\d\d:\d\d$/.test(t) ? Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5)) : null;
             } catch (e) { return null; }
           }
-          function away(hhmm) {
+          // Minutes from now to a time on the board: negative once it has
+          // passed, null when it cannot be told.
+          function mins(hhmm) {
             var now = nowMins();
-            if (now === null || !/^\d\d:\d\d$/.test(hhmm || "")) return "";
+            if (now === null || !/^\d\d:\d\d$/.test(hhmm || "")) return null;
             var n = Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5)) - now;
             if (n < -720) n += 1440;           // a train after midnight
-            if (n < 0) return "";
+            if (n > 720) n -= 1440;            // a late train, looked at after midnight
+            return n;
+          }
+          function away(hhmm) {
+            var n = mins(hhmm);
+            if (n === null || n < 0) return "";
             return n < 1 ? "now" : n < 60 ? "in " + n + " min" : "in " + Math.floor(n / 60) + " h " + (n % 60) + " min";
           }
           function txt(s) { return document.createTextNode(s); }
@@ -204,6 +211,7 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
             var to = "To " + String(t.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 ";
             fig.className = "big train-fig";
             lbl.hidden = false;
+            lbl.textContent = "Next";
             if (t.cancelled) {
               el.classList.add("is-alert");
               var gone = document.createElement("s"); gone.textContent = t.time; fig.appendChild(gone);
@@ -215,11 +223,17 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
             }
             fig.textContent = t.time;
             var late = /^\d\d:\d\d$/.test(t.expected || "");
+            // A late train still on the board after its time: "Next" above a
+            // time that has gone reads wrongly. The board has not said it left.
+            var left = mins(late ? t.expected : t.time);
+            var due = left !== null && left < 0;
+            if (due) lbl.textContent = "Due";
             var gap = away(late ? t.expected : t.time);
             if (gap) { inn.textContent = gap; inn.hidden = false; }
             sub.appendChild(txt(to));
             if (t.expected === "On time") sub.appendChild(strong("on time", "ok"));
             else sub.appendChild(strong(late ? "expected " + t.expected : (t.expected || "no report").toLowerCase()));
+            if (due) sub.appendChild(txt(" \u00b7 not yet reported as left"));
             if (next) {
               sub.appendChild(txt(" \u00b7 then " + next.time + (next.cancelled ? " " : "")));
               if (next.cancelled) sub.appendChild(strong("cancelled"));
