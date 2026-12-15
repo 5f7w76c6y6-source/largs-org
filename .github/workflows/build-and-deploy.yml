@@ -201,3 +201,18 @@ jobs:
           ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
+
+      # A TRIAL. What would power-cut posts on the Facebook Page look like?
+      # It posts NOTHING anywhere: each KA30 fault SP Energy Networks lists
+      # is emailed to the maintainer as the post it would have been, with
+      # its voltage and how long it lasted, so a rule for which cuts are
+      # worth posting can be set from real faults. It reads the site's own
+      # /api/power. Remove this step and the script when it is over.
+      - name: Power-cut trial (emails the maintainer only)
+        continue-on-error: true
+        run: python3 scripts/power-cut-trial.py
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
