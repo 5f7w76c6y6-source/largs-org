@@ -500,6 +500,19 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter("isUkToday", (day) =>
     ukParts(new Date(), { weekday: "long" }).weekday.toLowerCase() === String(day || "").toLowerCase());
+  // ROADWORKS, PLANNED WORKS FOLD ON A PHONE (16 Dec 2026)
+  // markPlanned(works) -> the same list in the same order, each work that
+  // is not under way marked `foldPlanned`, and the first of them
+  // `foldFirst`, which is where roadworks.njk puts the row that opens them.
+  eleventyConfig.addFilter("markPlanned", (items) => {
+    let seen = false;
+    return (items || []).map((w) => {
+      const foldPlanned = w.status !== "active";
+      const foldFirst = foldPlanned && !seen;
+      if (foldPlanned) seen = true;
+      return { ...w, foldPlanned, foldFirst };
+    });
+  });
 
   // ---- Issue register filters -------------------------------------
   // The register spans a year, so the Council corner pages need to slice

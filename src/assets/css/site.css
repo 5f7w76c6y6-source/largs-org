@@ -3301,3 +3301,12 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .fold-sub{font-size:15px;font-weight:500}
   .fold-later .fold-n{font-size:20px}
 }
+
+/* ==== ROADWORKS, PLANNED WORKS FOLD ON A PHONE (16 Dec 2026) ====
+   The same dark row as What's on (.fold-row.fold-later, above). On the main
+   Roadworks view the works under way stay open and the planned ones fold
+   behind it. A checkbox and its label, so it works with JavaScript off. */
+@media (max-width:599px){
+  .rw-page > .fold-later{margin:2px 0 14px}
+  .rw-page > .fold-toggle:not(:checked) ~ .work-later{display:none}
+}

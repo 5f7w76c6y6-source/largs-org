@@ -64,6 +64,10 @@ eleventyComputed:
 {% set aheadCount = (rw.ahead.items | aheadNow | length) if rw.ahead else 0 %}
 {% set shownMain = (rt.items if rt else []) if isRoute else (rw.items | filterWorks(view.key, rw.dataDate)) %}
 {% set shown = [] if isAhead else shownMain %}
+{# ROADWORKS, PLANNED WORKS FOLD ON A PHONE (16 Dec 2026): on the main view only,
+   the works not yet under way are marked so a phone can fold them under
+   one row (site.css). Same list, same order: the map's indices hold. #}
+{% if view.key == "all" %}{% set shown = shown | markPlanned %}{% endif %}
 {% set countAll = rw.items | length %}
 {% set countActive = rw.items | filterWorks("active", rw.dataDate) | length %}
 {% set countSoon = rw.items | filterWorks("soon", rw.dataDate) | length %}
@@ -211,7 +215,8 @@ eleventyComputed:
   {% endif %}
 
   {% for w in shown %}
-  <article class="work-row">
+  {% if w.foldFirst %}{% set plannedN = shown | selectattr("foldPlanned") | length %}<input type="checkbox" class="fold-toggle visually-hidden" id="fold-planned" aria-label="Show the planned works"><label class="fold-row fold-later" for="fold-planned"><span class="fold-name"><span class="fold-big">{{ plannedN }} planned work{% if plannedN != 1 %}s{% endif %}</span><span class="fold-sub">not started yet</span></span><span class="fold-n" aria-hidden="true"></span></label>{% endif %}
+  <article class="work-row{% if w.foldPlanned %} work-later{% endif %}">
     <span class="chip {{ w.status }}">{% if w.status == "active" %}Under way{% else %}Planned{% endif %}</span>
     <div class="work-main">
       <h3>{{ w.what }}{% if w.what and w.where %} — {% endif %}{{ w.where }}</h3>
