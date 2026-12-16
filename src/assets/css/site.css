@@ -3310,3 +3310,9 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .rw-page > .fold-later{margin:2px 0 14px}
   .rw-page > .fold-toggle:not(:checked) ~ .work-later{display:none}
 }
+
+/* ==== CAMERA CARD IN THE FOAM TINT (16 Dec 2026) ====
+   The road camera card sat under the white journey-time cards in the same
+   white. It is a link to pictures, not a measurement, so it is tinted to
+   tell it apart (Ian chose this over a band across the page). All widths. */
+.rw-page .cam-row{background:var(--foam-tint)}
