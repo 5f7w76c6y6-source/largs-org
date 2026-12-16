@@ -469,6 +469,30 @@ module.exports = function (eleventyConfig) {
     })).filter((g) => g.items.length);
   });
 
+  // WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026)
+  // markLater(events) -> the same list, each item marked `later` when it
+  // starts more than FOLD_AFTER_DAYS ahead. On a phone those fold under one
+  // row on What's on (site.css); the first of them carries `laterFirst` and
+  // the words for that row. Computed at every build, never stored.
+  // isUkToday("Wednesday") -> whether that is today's weekday in Largs,
+  // so today's classes are the ones left open.
+  const FOLD_AFTER_DAYS = 21;
+  eleventyConfig.addFilter("markLater", (items) => {
+    const limit = new Date(Date.parse(ukToday() + "T12:00:00Z") + FOLD_AFTER_DAYS * 86400000).toISOString().slice(0, 10);
+    let seen = false;
+    return (items || []).map((e) => {
+      const later = String(e.date) > limit;
+      const laterFirst = later && !seen;
+      if (later) seen = true;
+      const laterFrom = laterFirst
+        ? new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/London" })
+        : "";
+      return { ...e, later, laterFirst, laterFrom };
+    });
+  });
+  eleventyConfig.addFilter("isUkToday", (day) =>
+    ukParts(new Date(), { weekday: "long" }).weekday.toLowerCase() === String(day || "").toLowerCase());
+
   // ---- Issue register filters -------------------------------------
   // The register spans a year, so the Council corner pages need to slice
   // it three ways: by status (the filter pages), by meeting date (the

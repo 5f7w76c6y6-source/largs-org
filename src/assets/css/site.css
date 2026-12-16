@@ -3261,3 +3261,45 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .gm .wtile.hit,.gm .gm-kb button.hit{background:#2F7D4F;border-color:#2F7D4F;color:#fff}
 .gm .wtile.gm-near,.gm .gm-kb button.gm-near{background:#FFD23F;border-color:#D9A800;color:#1E3239}
 .gm .wtile.gm-no,.gm .gm-kb button.gm-no{background:#7C8C8A;border-color:#7C8C8A;color:#fff}
+
+/* ==== WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026) ====
+   The page was 61 phone screens: 78 cards, each three-quarters of a screen,
+   nearly half of that the picture. Under 600px only:
+   - the picture is a 64px square in the card's top corner (tap opens it
+     full size, as before). Same box for every listing, so no ranking;
+   - regular classes fold by day, today's open; events more than three
+     weeks ahead fold under one "Later" row. Every listing stays on the
+     page. The folds are checkboxes and labels (whats-on.njk, regulars.njk),
+     so they work with JavaScript off, and a link to a day (#regulars-monday)
+     opens it.
+   At 600px and wider the labels are plain words and nothing folds. */
+.fold-n,.fold-today,.fold-later{display:none}
+@media (min-width:600px){.fold-toggle{display:none}}
+@media (max-width:599px){
+  .whatson-section .event-list .event,#regulars .regular{position:relative}
+  .whatson-section .event-list .event-poster,#regulars .regular .event-poster{
+    position:absolute;top:20px;right:20px;width:64px;height:64px;margin:0;border-radius:12px;overflow:hidden;
+  }
+  .whatson-section .event-list .event-poster .event-img,#regulars .regular .event-poster .event-img{
+    width:64px;height:64px;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:12px;
+  }
+  .whatson-section .event-list .event-poster::after,#regulars .regular .event-poster::after{content:none}
+  #regulars .regular.has-pic .regular-time{margin-bottom:28px}
+
+  .fold-row{
+    display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;
+    background:#fff;color:var(--slate);border-radius:18px;cursor:pointer;
+    font-family:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;line-height:1.2;
+  }
+  .fold-n{display:inline;margin-left:auto;font-size:16px;font-weight:600;white-space:nowrap}
+  .fold-n::after{content:" \25BE"}
+  .fold-today{display:inline;font-size:13px;font-weight:700;background:var(--gold,#FFD23F);color:var(--slate);border-radius:999px;padding:3px 9px}
+  .fold-toggle:checked + .regular-dayname .fold-row,.fold-toggle:checked + .fold-later{background:var(--slate);color:#fff}
+  .fold-toggle:checked + .regular-dayname .fold-n::after,.fold-toggle:checked + .fold-later .fold-n::after{content:" \25B4"}
+  .fold-toggle:focus-visible + .regular-dayname .fold-row,.fold-toggle:focus-visible + .fold-later{outline:2px solid var(--teal);outline-offset:2px}
+
+  #regulars .regular-dayname{position:static;padding:0;background:none}
+  #regulars .regular-day{margin-bottom:10px}
+  #regulars .regular-day:not(:target) > .fold-toggle:not(:checked) ~ .regular{display:none}
+  .whatson-section .event-list > .fold-toggle:not(:checked) ~ .event-later{display:none}
+}

@@ -35,9 +35,13 @@
      so the two always match. 6 Oct 2026. #}
   {% for group in byDay %}
   <div class="regular-day" id="regulars-{{ group.day | lower }}">
-    <h3 class="regular-dayname">{{ group.day }}</h3>
+    {# WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026): the day name is also the
+       label of a checkbox that opens and closes the day on a phone. #}
+    {% set dayToday = group.day | isUkToday %}
+    <input type="checkbox" class="fold-toggle visually-hidden" id="fold-{{ group.day | lower }}" aria-label="Show {{ group.day }}'s classes and groups"{% if dayToday %} checked{% endif %}>
+    <h3 class="regular-dayname"><label class="fold-row" for="fold-{{ group.day | lower }}"><span class="fold-name">{{ group.day }}</span>{% if dayToday %}<span class="fold-today">today</span>{% endif %}<span class="fold-n" aria-hidden="true">{{ group.items | length }}</span></label></h3>
     {% for r in group.items %}
-    <article class="regular">
+    <article class="regular{% if r.image %} has-pic{% endif %}">
       {% if r.time %}<div class="regular-time">{{ r.time }}</div>{% endif %}
       {# Same column order as a dated event — see .event-main in site.css. #}
       <div class="event-main">
