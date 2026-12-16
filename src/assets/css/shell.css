@@ -253,3 +253,11 @@ footer.t-foot{margin-top:44px}
   .civic-has-short .civic-band-close{order:3;width:34px;height:34px}
   .page-hero-in{padding-top:10px;padding-bottom:10px}
 }
+
+/* ---------- STATUS BAR (16 Dec 2026) ----------
+   iPhone Safari colours the strip behind the clock (and its own bar at the
+   foot) from the body's background COLOUR. Today's is slate; site.css gives
+   every other page the paper, which left a pale band above the lights. So
+   the colour is slate here too, and the paper is painted over it as a flat
+   image: the page looks the same, the phone's strips go dark. */
+body:not(.t2){background-color:var(--slate);background-image:linear-gradient(var(--paper),var(--paper))}
