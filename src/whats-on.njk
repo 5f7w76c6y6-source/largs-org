@@ -31,7 +31,7 @@ subtitle: Events in and around the town, every one checked before it goes up.
 
   {# Separate upcoming events into those with and without images #}
   {# WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026): markLater flags the events more
-     than three weeks ahead, which a phone folds under one row. #}
+     after the end of next month, which a phone folds under one row. #}
   {% set allEvents = events.items | upcoming | markLater %}
 
   {% if allEvents | length == 0 %}
@@ -66,7 +66,7 @@ subtitle: Events in and around the town, every one checked before it goes up.
   {% for e in allEvents %}
   {# CANCELLED: an item with `cancelled: true` stays listed, marked, until
      its date has passed. See the `upcoming` filter in eleventy.config.js. #}
-  {% if e.laterFirst %}<input type="checkbox" class="fold-toggle visually-hidden" id="fold-later" aria-label="Show the later events"><label class="fold-row fold-later" for="fold-later"><span class="fold-name">Later, from {{ e.laterFrom }}</span><span class="fold-n" aria-hidden="true">{{ allEvents | selectattr("later") | length }}</span></label>{% endif %}
+  {% if e.laterFirst %}<input type="checkbox" class="fold-toggle visually-hidden" id="fold-later" aria-label="Show the later events">{% set laterN = allEvents | selectattr("later") | length %}<label class="fold-row fold-later" for="fold-later"><span class="fold-name"><span class="fold-big">{{ laterN }} more event{% if laterN != 1 %}s{% endif %}</span><span class="fold-sub">{{ e.laterSpan }}</span></span><span class="fold-n" aria-hidden="true"></span></label>{% endif %}
   <article class="event{% if e.cancelled %} event-cancelled{% endif %}{% if e.later %} event-later{% endif %}">
     <div class="when">
       <div class="dow">{{ e.badgeTop }}</div>

@@ -471,23 +471,31 @@ module.exports = function (eleventyConfig) {
 
   // WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026)
   // markLater(events) -> the same list, each item marked `later` when it
-  // starts more than FOLD_AFTER_DAYS ahead. On a phone those fold under one
-  // row on What's on (site.css); the first of them carries `laterFirst` and
-  // the words for that row. Computed at every build, never stored.
+  // starts after the END OF NEXT MONTH (in December: February onwards).
+  // On a phone those fold under one row on What's on (site.css); the first
+  // of them carries `laterFirst` and `laterSpan`, the months the folded
+  // events cover ("February to May"). Computed at every build, never stored.
+  // It was 21 days ahead for an hour on 16 Dec 2026; a month end is a rule
+  // a reader can predict (Ian).
   // isUkToday("Wednesday") -> whether that is today's weekday in Largs,
   // so today's classes are the ones left open.
-  const FOLD_AFTER_DAYS = 21;
   eleventyConfig.addFilter("markLater", (items) => {
-    const limit = new Date(Date.parse(ukToday() + "T12:00:00Z") + FOLD_AFTER_DAYS * 86400000).toISOString().slice(0, 10);
+    const [y, m] = ukToday().split("-").map(Number);
+    // Day 0 of the month after next is the last day of next month.
+    const limit = new Date(Date.UTC(y, m + 1, 0, 12)).toISOString().slice(0, 10);
+    const monthOf = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { month: "long", timeZone: "Europe/London" });
+    const dates = (items || []).map((e) => String(e.date)).filter((d) => d > limit).sort();
+    let span = "";
+    if (dates.length) {
+      const a = dates[0], b = dates[dates.length - 1];
+      span = a.slice(0, 7) === b.slice(0, 7) ? monthOf(a) : monthOf(a) + " to " + monthOf(b);
+    }
     let seen = false;
     return (items || []).map((e) => {
       const later = String(e.date) > limit;
       const laterFirst = later && !seen;
       if (later) seen = true;
-      const laterFrom = laterFirst
-        ? new Date(e.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/London" })
-        : "";
-      return { ...e, later, laterFirst, laterFrom };
+      return { ...e, later, laterFirst, laterSpan: laterFirst ? span : "" };
     });
   });
   eleventyConfig.addFilter("isUkToday", (day) =>

@@ -3268,8 +3268,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    - PICTURES BACK TO FULL SIZE (same day): a 64px corner picture was
      tried and withdrawn. It was too small to read and had no zoom badge.
      The picture is as it was, before the words;
-   - regular classes fold by day, today's open; events more than three
-     weeks ahead fold under one "Later" row. Every listing stays on the
+   - regular classes fold by day, today's open; events after the end of
+     next month fold under one dark "more events" row. Every listing stays on the
      page. The folds are checkboxes and labels (whats-on.njk, regulars.njk),
      so they work with JavaScript off, and a link to a day (#regulars-monday)
      opens it.
@@ -3293,4 +3293,11 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   #regulars .regular-day{margin-bottom:10px}
   #regulars .regular-day:not(:target) > .fold-toggle:not(:checked) ~ .regular{display:none}
   .whatson-section .event-list > .fold-toggle:not(:checked) ~ .event-later{display:none}
+  /* The "more events" row is dark, open or closed, so it is not taken for
+     one more white card and scrolled past (Ian, 16 Dec 2026). Two lines:
+     how many, then the months they cover. */
+  .fold-later{min-height:68px;margin:6px 0;background:var(--slate);color:#fff}
+  .fold-later .fold-name{display:flex;flex-direction:column;gap:2px}
+  .fold-sub{font-size:15px;font-weight:500}
+  .fold-later .fold-n{font-size:20px}
 }
