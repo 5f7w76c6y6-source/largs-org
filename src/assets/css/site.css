@@ -3265,8 +3265,9 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 /* ==== WHAT'S ON, SHORTER ON A PHONE (16 Dec 2026) ====
    The page was 61 phone screens: 78 cards, each three-quarters of a screen,
    nearly half of that the picture. Under 600px only:
-   - the picture is a 64px square in the card's top corner (tap opens it
-     full size, as before). Same box for every listing, so no ranking;
+   - PICTURES BACK TO FULL SIZE (same day): a 64px corner picture was
+     tried and withdrawn. It was too small to read and had no zoom badge.
+     The picture is as it was, before the words;
    - regular classes fold by day, today's open; events more than three
      weeks ahead fold under one "Later" row. Every listing stays on the
      page. The folds are checkboxes and labels (whats-on.njk, regulars.njk),
@@ -3276,16 +3277,6 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 .fold-n,.fold-today,.fold-later{display:none}
 @media (min-width:600px){.fold-toggle{display:none}}
 @media (max-width:599px){
-  .whatson-section .event-list .event,#regulars .regular{position:relative}
-  .whatson-section .event-list .event-poster,#regulars .regular .event-poster{
-    position:absolute;top:20px;right:20px;width:64px;height:64px;margin:0;border-radius:12px;overflow:hidden;
-  }
-  .whatson-section .event-list .event-poster .event-img,#regulars .regular .event-poster .event-img{
-    width:64px;height:64px;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:12px;
-  }
-  .whatson-section .event-list .event-poster::after,#regulars .regular .event-poster::after{content:none}
-  #regulars .regular.has-pic .regular-time{margin-bottom:28px}
-
   .fold-row{
     display:flex;align-items:center;gap:10px;min-height:56px;padding:0 18px;
     background:#fff;color:var(--slate);border-radius:18px;cursor:pointer;

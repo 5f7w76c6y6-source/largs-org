@@ -41,7 +41,7 @@
     <input type="checkbox" class="fold-toggle visually-hidden" id="fold-{{ group.day | lower }}" aria-label="Show {{ group.day }}'s classes and groups"{% if dayToday %} checked{% endif %}>
     <h3 class="regular-dayname"><label class="fold-row" for="fold-{{ group.day | lower }}"><span class="fold-name">{{ group.day }}</span>{% if dayToday %}<span class="fold-today">today</span>{% endif %}<span class="fold-n" aria-hidden="true">{{ group.items | length }}</span></label></h3>
     {% for r in group.items %}
-    <article class="regular{% if r.image %} has-pic{% endif %}">
+    <article class="regular">
       {% if r.time %}<div class="regular-time">{{ r.time }}</div>{% endif %}
       {# Same column order as a dated event — see .event-main in site.css. #}
       <div class="event-main">
