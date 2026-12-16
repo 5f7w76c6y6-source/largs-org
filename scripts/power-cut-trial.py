@@ -121,6 +121,15 @@ def said(raw, today):
         return clock
 
 
+def spen_page(f):
+    """SP Energy Networks' own page for this fault, or "" if the id is not in
+    the form their site uses. A link only: nothing is read from that page."""
+    ref = str(f.get("id") or "")
+    if ref.startswith("INCD-") and len(ref) < 40 and all(c.isalnum() or c == "-" for c in ref):
+        return "https://powercuts.spenergynetworks.co.uk/incident?ref=" + ref + "&postcode="
+    return ""
+
+
 def post_text(f, today):
     area = " and ".join(f["sectors"])
     lines = ["POWER CUT in the %s area of Largs." % area, ""]
@@ -239,6 +248,8 @@ def main():
             "  reported:  %s" % (f.get("reported") or "not given"),
             "  estimate:  %s" % (f.get("etr") or "not given"),
             "  fault id:  %s" % (f.get("id") or "not given"),
+            "  SPEN page: %s" % (spen_page(f) or "no link: the id is not in the form their site uses"),
+            "             (open it: does it show this cut, and how many postcodes?)",
             "  first seen by the site at %s" % clock,
             "",
             "If you know how big this cut is (a street, a district, the town), tell Claude:",
