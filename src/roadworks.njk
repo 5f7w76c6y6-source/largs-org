@@ -120,7 +120,6 @@ eleventyComputed:
     </span>
   </p>
   {% endif %}
-  {% if view.key == "all" %}{% include "coming-up-short.njk" %}{% endif %}
   <div class="kicker">
     {% if rw.ok %}
     <span class="stamp">Register data to {{ rw.dataDate | dom }} {{ rw.dataDate | monthShort }} · refreshed overnight</span>
@@ -177,6 +176,12 @@ eleventyComputed:
 
   {% if isAhead %}{% include "coming-up-list.njk" %}{% else %}
   <div id="works-map" role="application" aria-label="Map of road works {% if isRoute %}on the A760 between Largs and the A737{% else %}in Largs{% endif %}. The same information is listed below."></div>
+  {# MAP UP, AND NO ONE-FINGER DRAG (16 Dec 2026). The short list of road
+     closures sat above the map and pushed it two-thirds of a phone screen
+     further down. A closure that is close is already said at the top of
+     the page, on Today and on Facebook; what is left here is weeks away.
+     So it follows the map (Ian). Its jump button is unchanged. #}
+  {% if view.key == "all" %}{% include "coming-up-short.njk" %}{% endif %}
 
   {# The register's work-type labels are load-bearing jargon — each names a
      specific traffic arrangement, and plain substitutes lose the distinction.
@@ -287,7 +292,18 @@ eleventyComputed:
   var WORKS = {{ shown | dump | safe }};
   if (!window.L) return; // CDN unreachable: the list above stands alone.
 
-  var map = L.map("works-map", { scrollWheelZoom: false });
+  /* MAP UP, AND NO ONE-FINGER DRAG (16 Dec 2026). On a touch screen one
+     finger scrolls the page, even over the map: with dragging on, a
+     thumb passing over it carried the map off to Inverkip (Ian's phone).
+     Two fingers still move and zoom it, and the buttons, the dots and
+     "show on map" all work. A mouse drags it as before. */
+  var coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  var map = L.map("works-map", { scrollWheelZoom: false, dragging: !coarse });
+  if (coarse) {
+    document.querySelectorAll(".works-legend span").forEach(function (s) {
+      if (s.textContent === "tap a dot for details") s.textContent = "tap a dot for details \u00b7 two fingers to move the map";
+    });
+  }
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
