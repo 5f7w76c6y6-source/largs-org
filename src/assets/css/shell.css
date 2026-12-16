@@ -233,3 +233,23 @@ footer.t-foot{margin-top:44px}
    a thumb. */
 .t-fb a{display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .t-fb img{width:24px;height:24px;flex:none}
+
+/* ---------- PHONE FIRST SCREEN (16 Dec 2026) ----------
+   On a phone the header, the skyline and the notice took half the first
+   screen before any fact. Under 600px only: the skyline is lower on Today
+   and not shown elsewhere; a notice with a `short` label is one row; the
+   title band is a little tighter. Nothing changes at 600px and wider. */
+.civic-short{display:none}
+@media (max-width:599px){
+  .t-sky{height:58px}
+  .t-sky .fy{height:27px}
+  .t-sky .pc{height:42px}
+  body:not(.t2) .t-sky{display:none}
+  .civic-has-short .civic-short{display:inline}
+  .civic-has-short .civic-full,.civic-has-short .civic-more{display:none}
+  .civic-has-short .civic-band-inner{flex-wrap:nowrap;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
+  .civic-has-short .civic-band-text{flex:1 1 0;margin:0;font-size:15px;line-height:1.25}
+  .civic-has-short .civic-band-btn{order:2;margin:0;padding:0 12px;min-height:36.5px;font-size:15px;white-space:nowrap}
+  .civic-has-short .civic-band-close{order:3;width:34px;height:34px}
+  .page-hero-in{padding-top:10px;padding-bottom:10px}
+}
