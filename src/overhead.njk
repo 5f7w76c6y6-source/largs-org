@@ -39,6 +39,7 @@ headerArt: /assets/img/overhead.png
   can't do. Everything else on the site works without it.</p></noscript>
 
   <div id="ac-map" aria-hidden="true"></div>
+  <p class="map-hint touch-only">Two fingers move the map.</p>
 
   <ol class="ac-list" id="ac-list" aria-live="polite" aria-label="Aircraft currently overhead, closest first"></ol>
   <p class="ac-empty" id="ac-empty" hidden>Nothing broadcasting within thirty
@@ -202,7 +203,8 @@ headerArt: /assets/img/overhead.png
   var emptyEl = document.getElementById("ac-empty");
   var downEl = document.getElementById("ac-down");
 
-  var map = L.map("ac-map", { scrollWheelZoom: false }).setView(HOME, 9);
+  /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+  var map = L.map("ac-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) }).setView(HOME, 9);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 12,
     attribution: "&copy; OpenStreetMap contributors"

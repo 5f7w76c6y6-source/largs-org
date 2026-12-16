@@ -60,7 +60,7 @@ headerArt: /assets/img/fuel-2.png
   <p class="fuel-legend">
     <span><span class="swatch sells"></span>{{ view.sold | length }} selling {{ view.label | lower }}</span>
     {% if view.notSold | length %}<span>{{ view.notSold | length }} don't stock it — listed below</span>{% endif %}
-    <span>tap a pin for details</span>
+    <span>tap a pin for details<span class="touch-only"> · two fingers to move the map</span></span>
   </p>
 
   <noscript>
@@ -258,7 +258,8 @@ headerArt: /assets/img/fuel-2.png
   function drawMap(priced) {
     if (!window.L) return;   // CDN unreachable: the list stands alone.
     if (!map) {
-      map = L.map("fuel-map", { scrollWheelZoom: false });
+      /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+      map = L.map("fuel-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

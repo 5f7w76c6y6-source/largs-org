@@ -107,7 +107,7 @@ headerArt: /assets/img/bus.png
     <button type="button" class="route-chip" data-route="{{ r.n }}" aria-pressed="false"><span class="swatch{% if r.dash %} dashed{% endif %}" style="border-color:{{ r.colour }}"></span>{{ r.n }}</button>
     {% endif %}{% endfor %}
   </div>
-  <p class="bus-legend"><span>tap a stop for its next buses · lines are the routes, from the operators' own route data · tap a route number to bring it forward</span><span>{{ b.stops | length }} stops · {{ b.departures }} departures today</span></p>
+  <p class="bus-legend"><span>tap a stop for its next buses · lines are the routes, from the operators' own route data · tap a route number to bring it forward<span class="touch-only"> · two fingers to move the map</span></span><span>{{ b.stops | length }} stops · {{ b.departures }} departures today</span></p>
 
   <div id="bus-list">
   {% for s in b.stops %}
@@ -359,7 +359,8 @@ headerArt: /assets/img/bus.png
      most readers mean; stops with nothing today are faded, not hidden. */
   function drawMap() {
     if (!window.L) return;
-    map = L.map("bus-map", { scrollWheelZoom: false });
+    /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+    map = L.map("bus-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

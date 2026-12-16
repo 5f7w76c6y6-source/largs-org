@@ -3316,3 +3316,14 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    white. It is a link to pictures, not a measurement, so it is tinted to
    tell it apart (Ian chose this over a band across the page). All widths. */
 .rw-page .cam-row{background:var(--foam-tint)}
+
+/* ==== ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026) ====
+   On a touch screen a finger scrolling past a map dragged the map away. The
+   maps now leave one finger to the page; this hint, shown on touch screens
+   only, says how to move them. Roadworks swaps its own hint in script. */
+.touch-only{display:none}
+.map-hint{color:var(--muted);font-size:15px;margin:6px 0 0}
+@media (pointer:coarse){
+  span.touch-only{display:inline}
+  p.touch-only{display:block}
+}

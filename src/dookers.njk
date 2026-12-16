@@ -96,7 +96,7 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
     <span><span class="swatch s14 older"></span>ended 12–48 h ago</span>
     <span><span class="swatch s15"></span>nothing in 48 h</span>
     <span><span class="swatch s16"></span>no data</span>
-    <span>tap a dot for details</span>
+    <span>tap a dot for details<span class="touch-only"> · two fingers to move the map</span></span>
   </p>
   <div id="dk-map" aria-hidden="true"></div>
 
@@ -147,7 +147,8 @@ subtitle: Sea temperature, the tide, and what the sewer outfalls along the shore
   var FILL = { 13: "#FF7A59", 14: "#FFD23F", 15: "#C5DDD3", 16: "#FFFFFF" };
   var OLDER = "#FFEDAE"; // 12-48 h: the paler gold, as in the legend
   var WORD = { 13: "Overflowing now", 14: "Overflowed in the last 48 h", 15: "Nothing in 48 h", 16: "No data" };
-  var map = L.map("dk-map", { scrollWheelZoom: false });
+  /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+  var map = L.map("dk-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

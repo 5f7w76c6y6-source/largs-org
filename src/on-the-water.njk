@@ -37,6 +37,7 @@ headerIcon: water
   can't do. Everything else on the site works without it.</p></noscript>
 
   <div id="sh-map" aria-hidden="true"></div>
+  <p class="map-hint touch-only">Two fingers move the map.</p>
 
   <ol class="sh-list" id="sh-list" aria-live="polite" aria-label="Vessels on the water now, closest first"></ol>
   <p class="sh-empty" id="sh-empty" hidden>Nothing broadcasting within fifteen
@@ -153,7 +154,8 @@ headerIcon: water
   var emptyEl = document.getElementById("sh-empty");
   var downEl = document.getElementById("sh-down");
 
-  var map = L.map("sh-map", { scrollWheelZoom: false }).setView(HOME, 10);
+  /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+  var map = L.map("sh-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) }).setView(HOME, 10);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 13,
     attribution: "&copy; OpenStreetMap contributors"

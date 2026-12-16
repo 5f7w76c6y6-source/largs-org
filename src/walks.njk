@@ -39,6 +39,7 @@ headerArt: /assets/img/walks-2.png
         <span class="key-note"><span class="key key-prop"></span> proposed, not yet a path</span>
       </div>
       <div id="walks-map" role="application" aria-label="Map of core paths around Largs. The same paths are listed on this page."></div>
+      <p class="map-hint touch-only">Two fingers move the map.</p>
       <div class="walk-under">
         <button class="walk-me" id="walk-me" type="button" hidden>Show where I am</button>
         <span class="walk-me-note" id="walk-me-note" role="status"></span>
@@ -126,7 +127,8 @@ headerArt: /assets/img/walks-2.png
   if (!window.L) return; // CDN unreachable: the list stands alone.
 
   var TEAL = "#25655C", OCHRE = "#C98A1B";
-  var map = L.map("walks-map", { scrollWheelZoom: false });
+  /* ONE FINGER SCROLLS, TWO MOVE THE MAP (16 Dec 2026): see roadworks.njk. */
+  var map = L.map("walks-map", { scrollWheelZoom: false, dragging: !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches) });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · paths: Improvement Service, OGL'
