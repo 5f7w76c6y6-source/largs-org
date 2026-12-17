@@ -184,7 +184,7 @@ def closure_message(entry):
         "",
         entry["reported"],
         "",
-        "Latest on largs.scot: " + PAGE,
+        "Latest: " + PAGE,
         CREDIT,
     ])
 
@@ -197,7 +197,7 @@ def open_message(entry, now, still_listed):
         "",
         "Earlier: " + headline(entry["road"], entry.get("phrase") or "", "closed" + way(entry)) + " " + entry["reported"],
         "",
-        "Latest on largs.scot: " + PAGE,
+        "Latest: " + PAGE,
         CREDIT,
     ])
 

@@ -172,7 +172,7 @@ def post_text(b):
         "Registered by %s. Dates in the roadworks register often move, especially in bad weather."
         % (b["promoter"] or "the promoter"),
         "",
-        "Latest on largs.scot: " + PAGE,
+        "Latest: " + PAGE,
     ]
     return "\n".join(lines)
 
