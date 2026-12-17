@@ -316,7 +316,8 @@ def page_put(cfg, post_id, message, now):
             fb.graph("POST", post_id, {"message": message}, cfg["token"])
             did = "The Page's post has been edited to say this."
         else:
-            reply = fb.graph("POST", "%s/feed" % cfg["page"], {"message": message, "link": BOARD}, cfg["token"])
+            # Words only, no link card (ruling of 17 Dec 2026). The link is in the text.
+            reply = fb.graph("POST", "%s/feed" % cfg["page"], {"message": message}, cfg["token"])
             post_id = str(reply.get("id") or "") or None
             if not post_id:
                 return None, "\n\nON THE PAGE: Facebook gave no post back. Nothing may be there; the next build tries again."

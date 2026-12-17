@@ -307,7 +307,9 @@ def publish(entry, cfg, now):
     if earlier:
         log("this closure is already on the Page (a build was cut short after posting); using that post")
         return earlier
-    reply = graph("POST", "%s/feed" % cfg["page"], {"message": message, "link": PAGE}, cfg["token"])
+    # Words only, no link card (ruling of 17 Dec 2026: the card is too big and
+    # reads as selling). The link is in the message text.
+    reply = graph("POST", "%s/feed" % cfg["page"], {"message": message}, cfg["token"])
     return str(reply.get("id") or "") or None
 
 
