@@ -171,9 +171,16 @@ def reported_line(created):
         return "Reported by Traffic Scotland."
 
 
+def way(entry):
+    """' southbound' when the closure is worded for one direction, else ''.
+    The direction comes from the build (fetch-data.mjs, `dir`); 17 Dec 2026."""
+    d = str(entry.get("dir") or "")
+    return " " + d if d in ("northbound", "southbound", "eastbound", "westbound") else ""
+
+
 def closure_message(entry):
     return "\n".join([
-        headline(entry["road"], entry.get("phrase") or "", "CLOSED"),
+        headline(entry["road"], entry.get("phrase") or "", "CLOSED" + way(entry)),
         "",
         entry["reported"],
         "",
@@ -188,7 +195,7 @@ def open_message(entry, now, still_listed):
     return "\n".join([
         first,
         "",
-        "Earlier: " + headline(entry["road"], entry.get("phrase") or "", "closed") + " " + entry["reported"],
+        "Earlier: " + headline(entry["road"], entry.get("phrase") or "", "closed" + way(entry)) + " " + entry["reported"],
         "",
         "Latest on largs.scot: " + PAGE,
         CREDIT,
@@ -423,7 +430,7 @@ def main():
             if old.get("post") or old.get("post") is None and not old.get("retry"):
                 continue  # already posted, or noted quietly on a first run
         road = item.get("road") or "Trunk road"
-        entry = {"road": road, "phrase": place_phrase(road, item.get("text") or ""),
+        entry = {"road": road, "phrase": place_phrase(road, item.get("text") or ""), "dir": str(item.get("dir") or ""),
                  "reported": reported_line(item.get("created")), "post": None, "missing": 0, "retry": True}
         try:
             post_id = publish(entry, cfg, now)

@@ -2812,7 +2812,7 @@ async function loadFloods() {
  * so the content cannot be trusted as current and nothing is shown. */
 const TS_BASE = "https://datex2.trafficscotland.org/rest/2.3/publications/UnplannedEvents/";
 const TS_CACHE_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".cache", "trunk.json");
-const TS_SCHEMA = 3; // 3: items keep `place`, the span named in the sentence // 2: items keep `lat`, the span of the event (20 Nov 2026) // bump when the kept shape or the filter changes: forces one fresh download
+const TS_SCHEMA = 4; // 4: closures keep `dir`, and "all lanes closed" is a closure (17 Dec 2026) // 3: items keep `place`, the span named in the sentence // 2: items keep `lat`, the span of the event (20 Nov 2026) // bump when the kept shape or the filter changes: forces one fresh download
 const TS_HEARTBEAT_MIN = 30;
 const TS_ROADS = [
   // Ardrossan to Greenock (the Bullring roundabout is at 55.948, -4.757).
@@ -2871,6 +2871,20 @@ function tsTag(block, tag) {
   return m ? m[1].trim() : "";
 }
 
+/* ONE DIRECTION (17 Dec 2026). "All lanes closed Southbound" on the A737
+ * was shown as an incident, because only "is closed" / "are closed"
+ * counted. It is a closure for anyone driving that way, so it counts now,
+ * and a closure keeps the one direction its wording names so that the
+ * badge, the answer and the Page post all say it. No direction is kept
+ * when the wording names none, names more than one, or says "both
+ * directions": then it is simply closed. The same reading of the words
+ * as tsMarkClosed below. */
+function tsDirection(text) {
+  if (/\bboth\s+directions\b/i.test(text)) return "";
+  const named = new Set((String(text).match(/\b(?:north|south|east|west)bound\b/gi) || []).map((w) => w.toLowerCase()));
+  return named.size === 1 ? [...named][0] : "";
+}
+
 /* The whole feed in, the local events out. */
 function tsParse(xml) {
   if (!/<payloadPublication\b/.test(xml)) throw new Error("Traffic Scotland response is not a DATEX publication");
@@ -2890,10 +2904,13 @@ function tsParse(xml) {
       points.some(([lat, lon]) => lat >= r.box.latMin && lat <= r.box.latMax && lon >= r.box.lonMin && lon <= r.box.lonMax));
     if (!hit) continue;
     const created = tsTag(b, "situationRecordCreationTime");
-    const closed = tsTag(b, "roadOrCarriagewayOrLaneManagementType") === "roadClosed" || /\b(?:is|are)\s+(?:currently\s+)?closed\b/i.test(text);
+    // "All lanes closed": the road is shut that way. Not when the sentence
+    // is about a slip road or the hard shoulder: the main road runs.
+    const allLanes = /\ball\s+lanes\s+(?:are\s+)?(?:currently\s+)?closed\b/i.test(text) && !/\bslip\b|\bhard\s+shoulder\b/i.test(text);
+    const closed = tsTag(b, "roadOrCarriagewayOrLaneManagementType") === "roadClosed" || /\b(?:is|are)\s+(?:currently\s+)?closed\b/i.test(text) || allLanes;
     items.push({
       id: (b.match(/<situationRecord\b[^>]*\bid="([^"]+)"/) || [])[1] || "",
-      road: hit.road, lead: hit.lead, closed, text,
+      road: hit.road, lead: hit.lead, closed, dir: closed ? tsDirection(text) : "", text,
       // South and north ends of the event. Both roads run near enough
       // south to north that latitude places an event along them.
       lat: [Math.min(...points.map((p) => p[0])), Math.max(...points.map((p) => p[0]))],
@@ -2925,7 +2942,7 @@ function tsDress(kept) {
           whenValue = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" }).format(d);
         }
       }
-      return { id: i.id, road: i.road, lead: i.lead, closed: i.closed, lat: i.lat || null, place: i.place || null, badge: `${i.road} ${i.closed ? "closed" : "incident"}`, text: i.text, whenLabel, whenValue, created: i.created };
+      return { id: i.id, road: i.road, lead: i.lead, closed: i.closed, dir: i.dir || "", lat: i.lat || null, place: i.place || null, badge: `${i.road} ${i.closed ? "closed" + (i.dir ? " " + i.dir : "") : "incident"}`, text: i.text, whenLabel, whenValue, created: i.created };
     })
     .sort((a, b) => Number(b.closed) - Number(a.closed) ||
       TS_ROADS.findIndex((r) => r.road === a.road) - TS_ROADS.findIndex((r) => r.road === b.road) ||

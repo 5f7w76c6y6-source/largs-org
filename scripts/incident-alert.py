@@ -85,16 +85,18 @@ def compose(kind, item):
     road = item.get("road") or "Trunk road"
     closed = bool(item.get("closed"))
     text = item.get("text") or ""
+    # One direction only (17 Dec 2026): say which, wherever "closed" is said.
+    way = " " + item["dir"] if closed and item.get("dir") in ("northbound", "southbound", "eastbound", "westbound") else ""
     if kind == "new":
-        subject = "%s %s" % (road, "CLOSED" if closed else "incident")
-        lead = "Traffic Scotland is reporting %s on the %s." % ("a closure" if closed else "an incident", road)
+        subject = "%s %s" % (road, "CLOSED" + way if closed else "incident")
+        lead = "Traffic Scotland is reporting %s on the %s." % ("a closure" + way if closed else "an incident", road)
         post = "%s: Traffic Scotland is reporting %s. Details and the latest: %s" % (
-            road, "a closure" if closed else "an incident", PAGE)
+            road, "a closure" + way if closed else "an incident", PAGE)
     elif kind == "changed":
-        subject = "%s now %s" % (road, "CLOSED" if closed else "open again, incident continues")
+        subject = "%s now %s" % (road, "CLOSED" + way if closed else "open again, incident continues")
         lead = ("The %s incident already reported is now a closure." % road if closed else
                 "The %s is no longer reported closed, but the incident is still listed." % road)
-        post = ("%s: now reported closed. Details and the latest: %s" % (road, PAGE) if closed else
+        post = ("%s: now reported closed%s. Details and the latest: %s" % (road, way, PAGE) if closed else
                 "%s: no longer reported closed, though the incident is still listed. Latest: %s" % (road, PAGE))
     else:
         subject = "%s cleared" % road

@@ -38,7 +38,7 @@
   {% else %}
   <div class="road-answer-fresh">
   {% if raNorthClosed | length %}
-  <p class="road-answer-line"><strong>Traffic Scotland reports it closed.</strong> {{ raNorthClosed[0].text }}{% if raNorthClosed[0].whenValue %} <span class="road-answer-src">· {{ raNorthClosed[0].whenLabel }} <span class="mono">{{ raNorthClosed[0].whenValue }}</span></span>{% endif %} <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
+  <p class="road-answer-line"><strong>Traffic Scotland reports it closed{% if raNorthClosed[0].dir %} {{ raNorthClosed[0].dir }}{% endif %}.</strong> {{ raNorthClosed[0].text }}{% if raNorthClosed[0].whenValue %} <span class="road-answer-src">· {{ raNorthClosed[0].whenLabel }} <span class="mono">{{ raNorthClosed[0].whenValue }}</span></span>{% endif %} <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
   {% elif raNorth | length %}
   <p class="road-answer-line"><strong>No closure is reported, but there is an incident.</strong> {{ raNorth[0].text }} <span class="road-answer-src">· checked <span class="mono">{{ today.trunk.checkedAt | hhmm }}</span></span></p>
   {% elif raPlanned | length %}
