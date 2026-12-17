@@ -216,3 +216,23 @@ jobs:
           ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
           ALERT_FROM: ${{ secrets.ALERT_FROM }}
+
+      # TRAINS BEING CANCELLED (17 Dec 2026). When National Rail's board for
+      # Largs shows two or more trains cancelled, or one with nothing else
+      # running, the facts are posted on the Largs.scot Facebook Page and
+      # that SAME post is edited when a train is reinstated, when more are
+      # cancelled, and when it is over; the maintainer is emailed each
+      # time with the post to share. It reads the site's own /api/trains
+      # and reaches Meta through scripts/facebook-post.py. TRAIN_POST "off"
+      # keeps the email and stops the posting. See scripts/train-alert.py.
+      - name: "Train cancellations: Page post and email"
+        continue-on-error: true
+        run: python3 scripts/train-alert.py
+        env:
+          TRAIN_POST: "on"
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
