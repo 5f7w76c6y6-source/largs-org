@@ -1,0 +1,46 @@
+{
+  "_comment": "Read by scripts/bus-watch.py, which explains it. This is the reading of the operators' own pages that a person last looked at and accepted. Do not edit by hand: run python3 scripts/bus-watch.py --accept and commit the result.",
+  "accepted": "2026-12-19",
+  "feed": {
+    "content-length": "1274591",
+    "etag": "\"a8f99c7318d28e6de103bdfe80cebb01\"",
+    "last-modified": "Mon, 20 Jul 2026 13:50:41 GMT"
+  },
+  "mcgills": {
+    "387da259-0e36-44e8-a2d6-250efb521108": {
+      "dates": "22nd Jul 2026 - 31st Aug 2027",
+      "routes": [
+        "901",
+        "906",
+        "906X"
+      ],
+      "text": "Due to the regeneration work taking place around the Bullring Roundabout in Greenock, a number of bus routes will be revised. Please take a moment to click on the link below to find out where you can board your desired services. Thanks for your patience and understanding. With regard to ongoing roadworks on Patrick Street, and in order to maintain the punctuality and reliability of our services, can customers please join services 531, 532 & 533 on Patrick Street at St Marys School until further notice. Thank you for your understanding More information",
+      "title": "Central Greenock Regeneration project"
+    }
+  },
+  "schema": 1,
+  "shuttle": {
+    "40": {
+      "lines": [
+        "Service 40 | Your Local Bus Services in Ayrshire | Shuttle Buses",
+        "Track our buses live using the myTrip by passenger app available",
+        "*Due to ongoing roadworks in Largs there will be a temporary timetable coming into effect from Monday 26th October until the roadworks are complete*",
+        "Back to Timetables"
+      ],
+      "pictures": [
+        "d15f86_cab53f5a80674bfcab18a37ca9e05559~mv2.jpg",
+        "d15f86_4d235320043d4476bdcd9946d181c0ef~mv2.jpg"
+      ]
+    },
+    "50": {
+      "lines": [
+        "Service 50 | Your Local Bus Services in Ayrshire | Shuttle Buses",
+        "Track our buses live using the myTrip by passenger app available",
+        "Back to Timetables"
+      ],
+      "pictures": [
+        "d15f86_dba2bc562ee944da8c47186f2a5d7bf0~mv2.jpg"
+      ]
+    }
+  }
+}

@@ -130,3 +130,27 @@ jobs:
 
       - name: Read the venue's page for each show we list
         run: python3 scripts/venue-watch.py
+
+  # Bus watch (19 Dec 2026). The Buses page shows the operators' registered
+  # timetables; a temporary timetable brought in at short notice never
+  # reaches that data (the 40 ran to one for eight weeks before we knew).
+  # This reads McGill's service updates and Shuttle Buses' pages for the 40
+  # and 50, compares them with the reading a person last accepted
+  # (data/bus-watch.json) and goes red if something is new, changed or gone.
+  # GitHub then emails the owner. It changes nothing: a person reads the
+  # operator's page, edits src/_data/busnotices.json if needed, then runs
+  # `python3 scripts/bus-watch.py --accept` and commits. The alarm repeats
+  # nightly until then. It reads each site's robots.txt first and obeys it.
+  #
+  # A separate job for the same reasons as the venue watch. Read-only.
+  bus-watch:
+    name: "Buses: has an operator changed something?"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the operators' own pages
+        run: python3 scripts/bus-watch.py

@@ -18,6 +18,17 @@
       "label": "McGill's service update",
       "starts": "2026-11-28",
       "expires": "2026-12-01"
+    },
+    {
+      "id": "shuttle-40-temporary-2026",
+      "title": "Service 40: temporary timetable in force",
+      "text": "Shuttle Buses say: “Due to ongoing roadworks in Largs there will be a temporary timetable coming into effect from Monday 26th October until the roadworks are complete.” The 40’s times below are the normal timetable and may not be what is running. The temporary one is on Shuttle Buses’ own page. Checked 19 December 2026.",
+      "href": "https://www.shuttlebuses.co.uk/service-40",
+      "label": "Shuttle Buses: service 40",
+      "starts": "2026-12-19",
+      "expires": "2027-06-30",
+      "noEnd": true,
+      "tile": "Service 40 is on a temporary timetable"
     }
   ]
 }

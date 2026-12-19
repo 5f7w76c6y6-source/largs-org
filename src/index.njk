@@ -264,13 +264,16 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
       </article>
 
       {# No figure, on purpose: the old page says why. #}
-      <article class="tile">
-        <div class="tile-top"><h3>Buses</h3><span class="bdg">Timetable</span></div>
+      {# 19 Dec 2026: while a bus notice is live (busnotices.json), the tile
+         says so and links to it. Gold ring, as on the Buses page; never coral. #}
+      {% set busNote = busnotices.notices | currentNotices %}
+      <article class="tile{% if busNote | length %} tile-note{% endif %}">
+        <div class="tile-top"><h3>Buses</h3><span class="bdg">{% if busNote | length %}Notice{% else %}Timetable{% endif %}</span></div>
         <div class="tile-mid">
-          <div class="tile-txt"><div class="tile-say">Glasgow, Greenock, Paisley and every stop in town</div></div>
+          <div class="tile-txt"><div class="tile-say">{% if busNote | length %}{{ busNote[0].tile or busNote[0].title }}{% else %}Glasgow, Greenock, Paisley and every stop in town{% endif %}</div></div>
           <div class="tile-art art-11"><img src="{{ "/assets/img/bus.png" | fx }}" alt="Silhouette of a single-deck bus" width="720" height="420" loading="lazy" decoding="async"></div>
         </div>
-        <a href="/buses/">next buses&nbsp;→</a>
+        <a href="/buses/{% if busNote | length %}#notice-{{ busNote[0].id }}{% endif %}">{% if busNote | length %}read the notice{% else %}next buses{% endif %}&nbsp;→</a>
       </article>
 
       {# FUEL. A count and a door, still no price (the old page says why).

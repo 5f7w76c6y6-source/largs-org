@@ -76,7 +76,7 @@ headerArt: /assets/img/bus.png
   <div class="bus-notice bus-notice-alert" role="status" id="notice-{{ n.id }}">
     <p class="bus-notice-title">{{ n.title }}</p>
     <p>{{ n.text }}</p>
-    <p class="bus-notice-foot"><a href="{{ n.href }}">{{ n.label }} →</a> · until {{ n.expires | dom }} {{ n.expires | monthShort }} unless updated</p>
+    <p class="bus-notice-foot"><a href="{{ n.href }}">{{ n.label }} →</a> · {% if n.noEnd %}no end date given{% else %}until {{ n.expires | dom }} {{ n.expires | monthShort }} unless updated{% endif %}</p>
   </div>
   {% endfor %}
 
