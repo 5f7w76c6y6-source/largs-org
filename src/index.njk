@@ -273,7 +273,7 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
           <div class="tile-txt"><div class="tile-say">{% if busNote | length %}{{ busNote[0].tile or busNote[0].title }}{% else %}Glasgow, Greenock, Paisley and every stop in town{% endif %}</div></div>
           <div class="tile-art art-11"><img src="{{ "/assets/img/bus.png" | fx }}" alt="Silhouette of a single-deck bus" width="720" height="420" loading="lazy" decoding="async"></div>
         </div>
-        <a href="/buses/{% if busNote | length %}#notice-{{ busNote[0].id }}{% endif %}">{% if busNote | length %}read the notice{% else %}next buses{% endif %}&nbsp;→</a>
+        <a href="/buses/{% if busNote | length %}#notice-{{ busNote[0].id }}{% endif %}">{% if busNote | length %}bus times and notice{% else %}next buses{% endif %}&nbsp;→</a>
       </article>
 
       {# FUEL. A count and a door, still no price (the old page says why).
