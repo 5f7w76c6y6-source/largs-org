@@ -149,16 +149,17 @@ eleventyComputed:
     {% endfor %}
   </ul>
   {# The logo spec that matters is CONTENT, not pixels: a file carrying its
-     own wordmark prints the business name twice — once in the artwork, once
-     as the heading beside it — and shrinks the mark to make room. Learned by
-     looking, 29 Aug 2026. Kept to two sentences so it reads as help rather
-     than a specification. #}
-  <p class="logo-note">If you're sending a logo, a square image works best —
-  just the symbol, not the version with your name in it, since your name is
-  already the heading. Anything from 256 pixels up is plenty and we'll crop it
-  to fit. No logo is no problem.</p>
-  <p>We'll check it's all current before it goes up, and we won't publish
-  anything else about you.</p>
+     own wordmark prints the business name twice and its small lettering
+     cannot be read at the size shown, so the symbol is asked for first.
+     Since 20 Dec 2026 (Ian's ruling) the full logo is fine when that is all
+     a business has, and descriptions are used in the business's own words. #}
+  <p class="logo-note">If you're sending a logo, a square image works best.
+  The symbol on its own shows up most clearly, but your full logo is fine if
+  that's what you have. Anything from 256 pixels up is plenty and we'll crop
+  it to fit. No logo is no problem.</p>
+  <p>We'll use your description in your own words. We'll check your address,
+  phone number and opening hours are current before it goes up, and we won't
+  publish anything else about you.</p>
   {% endif %}
 
   {% if cat.slug == "food-and-drink" %}
