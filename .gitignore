@@ -5,3 +5,6 @@ _site/
 __pycache__/
 # Scratch folder left by Cowork sessions on the Mac; never part of the site.
 Claude outputs/
+
+# Local handover notes for Claude Code sessions; private, never committed.
+handover/
