@@ -911,7 +911,21 @@
       "label": "Trades",
       "open": true,
       "blurb": "Builders, joiners, electricians, plumbers and other trades working in Largs.",
-      "entries": [],
+      "entries": [
+        {
+          "name": "Inspired Vision Bathrooms & Wetrooms",
+          "blurb": "Family-run bathroom and wetroom specialists with over 35 years’ experience, and showrooms on Gallowgate Street in Largs and in Prestwick. They design, supply and fit luxury bathrooms, walk-in showers, wetrooms and en-suites across Ayrshire, including replacing a bath with a walk-in shower. Book a free home survey. The Largs showroom is open Monday to Saturday, 10am–5pm, and Sunday, 11am–3pm.",
+          "logo": "/assets/img/logo-inspired-vision.png",
+          "checked": "2026-12-20",
+          "where": "2 Gallowgate Street, KA30 8LX",
+          "phone": "07493 839495",
+          "url": "https://inspired-vision.co.uk/",
+          "social": {
+            "label": "Their Facebook page",
+            "url": "https://www.facebook.com/inspiredvisionbathrooms/"
+          }
+        }
+      ],
       "asks": [
         "Your name, or the name you trade under",
         "What you do — joiner, electrician, plumber, gardener",
