@@ -2,14 +2,14 @@
    not a closure, from `news` in planned.json, which explains the fields.
    Same gold frame as a planned closure. Roadworks (`trunkAll`) carries the
    whole of it; the Today board one sentence, and only in the stages that
-   have one. Always "Amey say", never "the road is open". #}
+   have one. It says what is due to happen, never "the road is open". #}
 {% for n in planned.news | roadNews %}{% if trunkAll or n.textShort %}
 <div class="wrap">
   <div class="power-notice planned-notice" role="status" id="news-{{ n.id }}">
     <span class="power-notice-badge">{{ n.badge }}</span>
     <span class="power-notice-text">
-      {% if trunkAll %}<strong>{{ n.road }}</strong> — {{ n.text }} · <a href="{{ n.href }}">{{ n.label }} →</a>
-      {% else %}<strong>{{ n.road }}</strong> — {{ n.textShort }} · <a href="/roadworks/">Roadworks →</a>{% endif %}
+      {% if trunkAll %}<strong>{{ n.road }}:</strong> {{ n.text }} <a href="{{ n.href }}">{{ n.label }} →</a>
+      {% else %}<strong>{{ n.road }}:</strong> {{ n.textShort }} <a href="/roadworks/">Roadworks →</a>{% endif %}
     </span>
     <span class="power-notice-src">{{ n.source }}</span>
   </div>
