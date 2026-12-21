@@ -21,7 +21,7 @@ headerArt: /assets/img/train-2.png
    on purpose; see the function's header. Red is for a cancelled train
    only. The credit to National Rail is a condition of the licence. #}
 <section class="board wrap tp-page" aria-labelledby="page-title">
-  {% set fbWhat = "Train cancellations" %}{% include "fb-alerts.njk" %}
+  {% set fbWhat = "Train cancellations" %}{% set fbAlso = "When more than one train is cancelled, it's also posted on the Largs.scot Facebook Page." %}{% include "fb-alerts.njk" %}
   <div class="tr" id="tr" data-api="/api/trains">
     <div class="jt-head">
       <h2 id="tr-h">Next trains</h2>

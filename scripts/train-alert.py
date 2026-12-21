@@ -44,7 +44,9 @@ WHEN IT WRITES (the email, and the post if it is on)
   4. It is over: for TWO builds running the board has listed at least one
      train and none cancelled.
   A single cancelled train with others still running is not a disruption
-  and is not sent.
+  and is never posted. Since 21 December 2026 (Ian's ruling) it is EMAILED,
+  once per train, marked "not posted", so he can see how often it happens
+  and get an early warning of more. The site and the Page are unchanged.
 
 RULES
   - A build that could not read /api/trains changes nothing: silence is
@@ -384,6 +386,19 @@ def main():
                 save_state(state)
                 log("disruption begun (%s)%s" % (summary, "" if sent else "; the email could not be sent"))
             return
+        # One cancelled train among running ones: an email only, once per train.
+        today = now.astimezone(TZ).date().isoformat()
+        singles = [k for k in state.get("singles") or [] if isinstance(k, str) and k[:10] >= today]
+        new = [t for t in p["cancelled"] if key(t, now) not in singles]
+        if new:
+            body = ("One train from Largs is listed as cancelled, with others still running.\n"
+                    "Nothing has been posted: one cancellation is not a disruption. This email is so you can\n"
+                    "see how often it happens, and as an early warning in case more follow.\n\n"
+                    + RULE + "\n" + facts(p, now) + "\n" + RULE)
+            if send("1 cancelled from Largs, others running (not posted)", body):
+                singles += [key(t, now) for t in new]
+                log("single cancellation emailed (%s)" % summary)
+        state["singles"] = singles
         save_state(state)
         log("no disruption (%s)" % summary)
         return

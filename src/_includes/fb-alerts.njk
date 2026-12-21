@@ -1,10 +1,13 @@
 {# FACEBOOK ALERTS LINE (21 Dec 2026). One white line saying the alerts are
    also on the Largs.scot Facebook Page. Set `fbWhat` before including:
    "Road closures and train cancellations", "Train cancellations", ...
+   and `fbAlso`, what is posted: say only what scripts/facebook-post.py and
+   scripts/train-alert.py really post (21 Dec 2026: a single cancelled train
+   is not posted).
    Meta's own logo file, unaltered apart from size. Not a banner, and never
    coral: it is a pointer, not an alert. #}
 <div class="fb-alerts">
   <img src="/assets/img/facebook-logo-blue.png" alt="" width="40" height="40" loading="lazy" decoding="async">
-  <p><strong>{{ fbWhat }}</strong> show here as soon as they're reported, and are also posted on the Largs.scot Facebook Page.</p>
+  <p><strong>{{ fbWhat }}</strong> show here as soon as they're reported. {{ fbAlso }}</p>
   <a href="https://www.facebook.com/Largs.scot/" rel="noopener">Follow for alerts&nbsp;→</a>
 </div>
