@@ -34,7 +34,9 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
 
 {# ---------- EVENTS BAR ---------- #}
 {% set todayEvents = events.items | todayOnly %}
-{% set todayRegulars = events.regulars | regularsToday %}
+{# 21 Dec 2026: over Christmas only groups whose dates we know are counted. #}
+{% set todayRegulars = events.regulars | regularsToday(christmas.classes.break) %}
+{% set xmasBreak = [christmas.classes.break] | currentNotices %}
 {% set onTodayCount = (todayEvents | length) + (todayRegulars | length) %}
 <section class="t-evbar-band t-dark" aria-label="Today at a glance">
   <div class="wrap t-evbar">
@@ -267,6 +269,8 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
       {# 19 Dec 2026: while a bus notice is live (busnotices.json), the tile
          says so and links to it. Gold ring, as on the Buses page; never coral. #}
       {% set busNote = busnotices.notices | currentNotices %}
+      {# 21 Dec 2026: over Christmas the festive changes take the tile. #}
+      {% for x in [christmas.buses] | currentNotices %}{% set busNote = [{ id: x.id, tile: x.tiles[buses.date] or x.tile }] %}{% endfor %}
       <article class="tile{% if busNote | length %} tile-note{% endif %}">
         <div class="tile-top"><h3>Buses</h3><span class="bdg">{% if busNote | length %}Notice{% else %}Timetable{% endif %}</span></div>
         <div class="tile-mid">
@@ -520,7 +524,7 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
    activity. No posters here: What's on carries them. The section is
    absent on a day with nothing on, and so are the count and the
    "See what's on" button in the bar above. #}
-{% if onTodayCount > 0 %}
+{% if onTodayCount > 0 or xmasBreak | length %}
 <section class="t-b-cream" id="on-today" aria-labelledby="h-today">
   <div class="wrap t-band">
     <div class="t-sech">
@@ -566,8 +570,10 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
       </article>
       {% endif %}
       {% endfor %}
+      {% if xmasBreak | length %}<p class="t-xmas">{{ christmas.classes.today }}</p>{% endif %}
       {# One way onward for the section, landing on today (6 Oct 2026). #}
-      <a href="/whats-on/#{% if todayEvents | length %}events{% else %}regulars-{{ todayRegulars[0].weekday | lower }}{% endif %}">Today’s events on What’s on&nbsp;→</a>
+      {% if onTodayCount > 0 %}<a href="/whats-on/#{% if todayEvents | length %}events{% else %}regulars-{{ todayRegulars[0].weekday | lower }}{% endif %}">Today’s events on What’s on&nbsp;→</a>
+      {% else %}<a href="/whats-on/#regulars">Classes and groups on What’s on&nbsp;→</a>{% endif %}
     </div>
   </div>
 </section>
@@ -575,7 +581,7 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
 
 {# ---------- THE FOUR DOORS AND THE LARGS LETTER ---------- #}
 <div class="t-b-cream">
-  <div class="wrap t-after"{% if onTodayCount == 0 %} style="padding-top:40px"{% endif %}>
+  <div class="wrap t-after"{% if onTodayCount == 0 and not (xmasBreak | length) %} style="padding-top:40px"{% endif %}>
     <nav aria-label="More of Largs" class="g4d">
       <a class="t-door" href="/whats-on/">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>

@@ -434,9 +434,15 @@ module.exports = function (eleventyConfig) {
     return "starts " + d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/London" });
   }
 
-  // regularsToday(regulars) -> those running today, in Largs wall-clock time.
-  eleventyConfig.addFilter("regularsToday", (regulars) => {
+  // regularsToday(regulars, brk) -> those running today, in Largs wall-clock
+  // time. `brk` (21 Dec 2026) is a { starts, expires } break: inside it a
+  // group is counted only if it has told us its dates, that is, it has an
+  // `except` date in the break or `christmas: true`. See christmas.json.
+  eleventyConfig.addFilter("regularsToday", (all, brk) => {
     const today = ukToday();
+    const inBreak = brk && brk.starts <= today && today <= brk.expires;
+    const regulars = !inBreak ? all : (all || []).filter((r) =>
+      r.christmas === true || (r.except || []).some((d) => d >= brk.starts && d <= brk.expires));
     const dow = ukParts(new Date(), { weekday: "long" }).weekday.toLowerCase();
     return (regulars || []).filter(
       (r) => String(r.weekday || "").toLowerCase() === dow && isActive(r, today) && weekOk(r, today)

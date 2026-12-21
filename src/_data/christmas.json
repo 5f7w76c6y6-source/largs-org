@@ -1,0 +1,198 @@
+{
+  "_comment": "CHRISTMAS AND NEW YEAR 2026/27 (written 21 Dec 2026). What the feeds cannot say about the festive fortnight, in one file. Every date is bounded, so all of it ends by itself. Next December: replace the dates, from the operators' own notices, and rehearse each day before it comes. BUSES. `days` are the only dates touched; scripts/fetch-data.mjs reads them when it builds a bus day (busesPlan). Per operator: `none` = not running; `like` = run the services of the ordinary date named in `normal`; `early` = also apply that operator's `early` rules, each of which matches a route and a printed destination (`to`) by the time the journey calls at Largs Main Street: `after` that time, `then` either \"drop\" or a new destination. An operator not named on a date is left to its own data. `rows` is the list readers see on the Buses page (a row goes once its `last` date has passed) and `tiles` the words on the Today tile. SOURCES, read 21 Dec 2026: McGill's https://www.mcgillsbuses.co.uk/winter-mcgills-2026 and https://www.mcgillsbuses.co.uk/festive-guide-early-finishes; Shuttle Buses' notice (a picture) at https://www.shuttlebuses.co.uk/serviceupdates. EARLY FINISHES, McGill's words: \"The 901 last bus will be 1810 from Largs to Glasgow, 2000 from Glasgow to McInroy's Point, 2010 from Largs to Greenock\"; \"On the 906 the last bus will be 1615 from Largs to Glasgow, 1820 from Glasgow to Largs and 2000 from Largs to Greenock\"; \"On the 578 the last bus will be 2008 from Greenock and 2056 from Largs\". So the 20:10 901 is shown as going to Greenock, the evening 906 (19:15, or 19:10 on Saturday times) as going to Greenock too, and the two late 578s each way go. The 906 is a reading of their list, not their words: Monday to Wednesday their ordinary timetable already turns both of those buses at Greenock, and the list is that timetable to the minute. Their list has weekday times and one list for both dates; on 31 Dec the Saturday timetable's last bus to Glasgow is 18:00, which the page points out. CLASSES. In `break`, a weekly class or group is counted on the Today board only if we know its Christmas dates: it has an `except` date inside the break, or `\"christmas\": true` in events.json once the group has told us it is meeting. Everything stays listed on What's on, under `note`.",
+  "buses": {
+    "id": "christmas-buses",
+    "starts": "2026-12-21",
+    "expires": "2027-01-04",
+    "normal": {
+      "saturday": "2027-01-09",
+      "sunday": "2027-01-10"
+    },
+    "days": {
+      "2026-12-24": {
+        "mcgills": {
+          "early": true
+        }
+      },
+      "2026-12-25": {
+        "mcgills": {
+          "none": true
+        },
+        "shuttle": {
+          "none": true
+        }
+      },
+      "2026-12-26": {
+        "mcgills": {
+          "like": "sunday"
+        },
+        "shuttle": {
+          "none": true
+        }
+      },
+      "2026-12-27": {
+        "mcgills": {
+          "like": "sunday"
+        }
+      },
+      "2026-12-28": {
+        "mcgills": {
+          "like": "saturday"
+        }
+      },
+      "2026-12-29": {
+        "mcgills": {
+          "like": "saturday"
+        }
+      },
+      "2026-12-30": {
+        "mcgills": {
+          "like": "saturday"
+        }
+      },
+      "2026-12-31": {
+        "mcgills": {
+          "like": "saturday",
+          "early": true
+        }
+      },
+      "2027-01-01": {
+        "mcgills": {
+          "none": true
+        },
+        "shuttle": {
+          "none": true
+        }
+      },
+      "2027-01-02": {
+        "mcgills": {
+          "like": "sunday"
+        },
+        "shuttle": {
+          "none": true
+        }
+      },
+      "2027-01-03": {
+        "mcgills": {
+          "like": "sunday"
+        }
+      },
+      "2027-01-04": {
+        "mcgills": {
+          "like": "saturday"
+        }
+      }
+    },
+    "early": {
+      "mcgills": [
+        {
+          "route": "901",
+          "to": "Glasgow",
+          "after": "18:10",
+          "then": "Greenock"
+        },
+        {
+          "route": "906",
+          "to": "Glasgow",
+          "after": "16:15",
+          "then": "Greenock"
+        },
+        {
+          "route": "578",
+          "to": "Greenock",
+          "after": "20:56",
+          "then": "drop"
+        },
+        {
+          "route": "578",
+          "to": "Largs",
+          "after": "20:52",
+          "then": "drop"
+        }
+      ]
+    },
+    "tile": "Christmas changes start on Thursday",
+    "tiles": {
+      "2026-12-24": "McGill’s finish early today",
+      "2026-12-25": "No McGill’s or Shuttle buses today",
+      "2026-12-26": "Sunday times today, no 40 or 50",
+      "2026-12-27": "Sunday times today, no 40 or 50",
+      "2026-12-28": "McGill’s on Saturday times today",
+      "2026-12-29": "McGill’s on Saturday times today",
+      "2026-12-30": "McGill’s on Saturday times today",
+      "2026-12-31": "McGill’s on Saturday times, finishing early",
+      "2027-01-01": "No McGill’s or Shuttle buses today",
+      "2027-01-02": "Sunday times today, no 40 or 50",
+      "2027-01-03": "Sunday times today, no 40 or 50",
+      "2027-01-04": "McGill’s on Saturday times today"
+    },
+    "rows": [
+      {
+        "last": "2026-12-24",
+        "when": "Thursday 24 December",
+        "text": "McGill’s run weekday times but finish early: the last buses from Largs are 18:10 to Glasgow (901) and 20:56 to Greenock (578). The 40 and 50 run as normal."
+      },
+      {
+        "last": "2026-12-25",
+        "when": "Friday 25 December",
+        "text": "No McGill’s or Shuttle buses."
+      },
+      {
+        "last": "2026-12-27",
+        "when": "Saturday 26 and Sunday 27 December",
+        "text": "McGill’s run Sunday times, so no 904. No 40 or 50."
+      },
+      {
+        "last": "2026-12-30",
+        "when": "Monday 28 to Wednesday 30 December",
+        "text": "McGill’s run Saturday times. The 40 and 50 run as normal."
+      },
+      {
+        "last": "2026-12-31",
+        "when": "Thursday 31 December",
+        "text": "McGill’s run Saturday times and finish early. The last bus from Largs to Glasgow is 18:00 on that timetable; their early-finish list says 18:10, so go by the earlier one. The last to Greenock is 20:56 (578). The 40 and 50 run as normal."
+      },
+      {
+        "last": "2027-01-01",
+        "when": "Friday 1 January",
+        "text": "No McGill’s or Shuttle buses."
+      },
+      {
+        "last": "2027-01-03",
+        "when": "Saturday 2 and Sunday 3 January",
+        "text": "McGill’s run Sunday times, so no 904. No 40 or 50."
+      },
+      {
+        "last": "2027-01-04",
+        "when": "Monday 4 January",
+        "text": "McGill’s run Saturday times. The 40 and 50 run as normal."
+      }
+    ],
+    "links": [
+      {
+        "label": "McGill’s at Christmas",
+        "href": "https://www.mcgillsbuses.co.uk/winter-mcgills-2026"
+      },
+      {
+        "label": "McGill’s early finishes",
+        "href": "https://www.mcgillsbuses.co.uk/festive-guide-early-finishes"
+      },
+      {
+        "label": "Shuttle Buses’ notice",
+        "href": "https://www.shuttlebuses.co.uk/serviceupdates"
+      }
+    ],
+    "checked": "2026-12-21"
+  },
+  "classes": {
+    "starts": "2026-12-21",
+    "expires": "2027-01-04",
+    "break": {
+      "starts": "2026-12-23",
+      "expires": "2027-01-04"
+    },
+    "title": "Christmas and New Year",
+    "note": "Many weekly groups stop for a break, and most have not told us their dates. Between 23 December and 4 January, check with the group before you go. OIR Largs’s office is closed from 23 December and reopens on Tuesday 5 January.",
+    "today": "Weekly classes and groups may be on a Christmas break, so only those whose dates we know are counted here. Check with the group before you go."
+  }
+}

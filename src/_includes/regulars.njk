@@ -29,6 +29,11 @@
   meet regularly in Largs can go here, free — see below to add one.</p>
   {% endif %}
 
+  {# 21 Dec 2026: src/_data/christmas.json, ends by itself. #}
+  {% for x in [christmas.classes] | currentNotices %}
+  <div class="xmas-note"><strong>{{ x.title }}</strong><p>{{ x.note }}</p></div>
+  {% endfor %}
+
   {# Each day carries an id (regulars-monday and so on) so the home
      page's On today board can link straight to today rather than to
      Monday at the top of the list. Lowercased here and in index.njk

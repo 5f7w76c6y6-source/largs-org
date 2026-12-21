@@ -2361,6 +2361,52 @@ function busesActiveServices(slice, iso) {
   return { active, added, removed };
 }
 
+/* CHRISTMAS AND NEW YEAR (21 Dec 2026). The operators' data carries no
+ * festive timetable, so on the dates in src/_data/christmas.json, and only
+ * those, the day is built from the operators' own notices: an operator not
+ * running, running another day's services, or finishing early. The rules and
+ * their sources are explained in that file. No file, or a date it does not
+ * name, and the feeds stand as they are. */
+const BUSES_CHRISTMAS_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "_data", "christmas.json");
+async function busesChristmas() {
+  try { return JSON.parse(await readFile(BUSES_CHRISTMAS_FILE, "utf8")).buses || null; }
+  catch (error) {
+    if (error.code !== "ENOENT") console.warn(`buses: christmas.json not used — ${error.message}`);
+    return null;
+  }
+}
+// -> { active: services running, trips: { tripId: "drop" | new destination } }
+function busesPlan(slice, iso, xmas) {
+  const { active } = busesActiveServices(slice, iso);
+  const trips = {};
+  const day = xmas && xmas.days && xmas.days[iso];
+  if (!day) return { active, trips };
+  for (const [op, rule] of Object.entries(day)) {
+    const mine = (id) => id.startsWith(`${op}:`);
+    if (rule.none || rule.like) {
+      const ref = rule.like ? [...busesActiveServices(slice, xmas.normal[rule.like]).active].filter(mine) : [];
+      if (rule.like && !ref.length) {
+        console.warn(`buses: ${iso} — no ${op} services on ${xmas.normal[rule.like]} to copy; its own data kept`);
+      } else {
+        for (const id of [...active]) if (mine(id)) active.delete(id);
+        for (const id of ref) active.add(id);
+      }
+    }
+    if (rule.early) {
+      const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+      let changed = 0;
+      for (const [trip, stop, , time] of slice.calls) {
+        const t = slice.trips[trip];
+        if (stop !== BUSES_MAIN_STOP || !t || t.op !== op || !active.has(t.service)) continue;
+        const hit = (xmas.early[op] || []).find((e) => e.route === slice.routes[t.route] && e.to === t.headsign && mins(time) > mins(e.after));
+        if (hit) { trips[trip] = hit.then; changed++; }
+      }
+      console.log(`buses: ${iso} — ${op} early finish, ${changed} journeys changed`);
+    }
+  }
+  return { active, trips };
+}
+
 function busesClock(min) {
   const h = Math.floor(min / 60) % 24, m = min % 60;
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
@@ -2413,19 +2459,19 @@ function busesDestinations(slice) {
   return (trip, headsign) => (headsign === BUSES_TOWN && dest[trip]) ? dest[trip] : headsign;
 }
 
-function busesDay(slice, iso) {
-  const { active } = busesActiveServices(slice, iso);
+function busesDay(slice, iso, xmas) {
+  const { active, trips: changes } = busesPlan(slice, iso, xmas);
   const destination = busesDestinations(slice);
   const byStop = {};
   for (const [trip, stop, seq, time, pickup] of slice.calls) {
     const t = slice.trips[trip];
-    if (!t || !active.has(t.service)) continue;
+    if (!t || !active.has(t.service) || changes[trip] === "drop") continue;
     const [hh, mm] = time.split(":").map(Number);
     const m = hh * 60 + mm;
     (byStop[stop] ||= []).push({
       m, t: busesClock(m),
       route: slice.routes[t.route] || "?",
-      to: destination(trip, t.headsign),
+      to: changes[trip] || destination(trip, t.headsign),
       op: t.op,
       term: seq === t.last,
       setdown: pickup === "1",
@@ -2453,9 +2499,10 @@ async function loadBuses() {
   }
 
   const yesterday = busesIsoDay(-1), today = busesIsoDay(0), tomorrow = busesIsoDay(1);
-  const dayY = busesDay(slice, yesterday);
-  const dayT = busesDay(slice, today);
-  const dayN = busesDay(slice, tomorrow);
+  const xmas = await busesChristmas();
+  const dayY = busesDay(slice, yesterday, xmas);
+  const dayT = busesDay(slice, today, xmas);
+  const dayN = busesDay(slice, tomorrow, xmas);
   const ex = busesActiveServices(slice, today);
 
   const main = slice.stops.find((s) => s.id === BUSES_MAIN_STOP);

@@ -67,6 +67,7 @@ headerArt: /assets/img/bus.png
   {% if pendingOps.length == 1 %}is{% else %}are{% endif %} not in this data yet, so a stop
   may have more buses than are listed.{% endif %}</p>
 
+  {% include "christmas-buses.njk" %}
   {# Dated operator notices (src/_data/busnotices.json): what the timetable
      data cannot say — a road closed, a service cut back, a shuttle that is
      not in the feed. Build-time, self-expiring, at most one, the operator's

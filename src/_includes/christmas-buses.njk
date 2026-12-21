@@ -1,0 +1,22 @@
+{# CHRISTMAS BUSES (21 Dec 2026). The festive fortnight day by day, from
+   src/_data/christmas.json, which also changes the times themselves (see
+   busesPlan in scripts/fetch-data.mjs). Shown between its `starts` and
+   `expires`. The next date stands in the open and the rest fold, so the
+   buses themselves stay near the top on a phone; a row goes once its last
+   day has passed. #}
+{% for x in [christmas.buses] | currentNotices %}
+{% set xRows = [] %}{% for r in x.rows %}{% if r.last >= buses.date %}{% set xRows = (xRows.push(r), xRows) %}{% endif %}{% endfor %}
+<div class="bus-notice bus-notice-alert xmas-buses" id="notice-{{ x.id }}">
+  <p class="bus-notice-title">Christmas and New Year buses</p>
+  {% if xRows | length %}<p><strong>{{ xRows[0].when }}.</strong> {{ xRows[0].text }}</p>{% endif %}
+  {% if (xRows | length) > 1 %}<details>
+    <summary>See the other dates</summary>
+    <ul>
+      {% for r in xRows %}{% if not loop.first %}<li><strong>{{ r.when }}.</strong> {{ r.text }}</li>
+      {% endif %}{% endfor %}
+    </ul>
+  </details>{% endif %}
+  <p>The times below follow these changes on the day. Normal service is back on Tuesday 5 January. We don’t hold Stagecoach’s 585, so check that one with Stagecoach.</p>
+  <p class="bus-notice-foot">{% for l in x.links %}<a href="{{ l.href }}">{{ l.label }}&nbsp;→</a>{% if not loop.last %} · {% endif %}{% endfor %} · checked {{ x.checked | dom }} {{ x.checked | monthShort }}</p>
+</div>
+{% endfor %}
