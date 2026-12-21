@@ -16,7 +16,7 @@
       {% endif %}{% endfor %}
     </ul>
   </details>{% endif %}
-  <p>The times below follow these changes on the day. Normal service is back on Tuesday 5 January. We don’t hold Stagecoach’s 585, so check that one with Stagecoach.</p>
+  <p>The times below follow these changes on the day. Normal service is back on Tuesday 5 January. We don’t hold Stagecoach’s times: their 585A and X585 are not running on 25 or 26 December, or on 1 or 2 January.</p>
   <p class="bus-notice-foot">{% for l in x.links %}<a href="{{ l.href }}">{{ l.label }}&nbsp;→</a>{% if not loop.last %} · {% endif %}{% endfor %} · checked {{ x.checked | dom }} {{ x.checked | monthShort }}</p>
 </div>
 {% endfor %}
