@@ -35,5 +35,41 @@
       "starts": "2026-11-28",
       "expires": "2026-12-01"
     }
+  ],
+  "_news": "ROAD NEWS (21 Dec 2026): news about a road that is not a closure, such as repairs pausing or lights coming off. Kept apart from `closures` because anything there makes the Roadworks answer box say a planned closure is in force. Hand-kept, the operator's facts in our words and always attributed (\"Amey say\"): the site never says a road IS open. `stages` run in order, each from a Largs time (YYYY-MM-DDTHH:MM) until the next: `badge`, `text` for Roadworks, and `textShort` for the Today board; a stage without `textShort` is not shown on Today. `expires` is the last day the item shows. One item at a time.",
+  "news": [
+    {
+      "id": "a78-shore-road-christmas-2026",
+      "road": "A78 Shore Road, Largs to Skelmorlie",
+      "href": "https://swtrunkroads.scot/scottish-south-west-trunk-roads/a78/a78-skelmorlie-storm-boelo-carriageway-repair/",
+      "label": "Amey’s update",
+      "source": "Amey, for Transport Scotland, 21 December · not a live reading",
+      "stages": [
+        {
+          "from": "2026-12-21T00:00",
+          "badge": "Lights off from Wednesday",
+          "text": "Amey say all the temporary lights and the single lane come off at 15:00 on Wednesday 23 December, with the road back to normal in both directions over the festive period. They say the temporary lights are back from Tuesday 5 January, 24 hours a day, for the last of the repairs, with a second set from 09:30 to 15:30 moving between Largs and Meigle. A few short overnight closures may be needed too, and they will give the dates in advance.",
+          "textShort": "Amey say the temporary lights come off at 15:00 on Wednesday 23 December, with the road back to normal in both directions until Tuesday 5 January"
+        },
+        {
+          "from": "2026-12-23T15:00",
+          "badge": "Lights back on 5 January",
+          "text": "Amey said all the temporary lights and the single lane would come off at 15:00 on Wednesday 23 December, with the road back to normal in both directions over the festive period. They say the temporary lights are back from Tuesday 5 January, 24 hours a day, for the last of the repairs, with a second set from 09:30 to 15:30 moving between Largs and Meigle. A few short overnight closures may be needed too, and they will give the dates in advance."
+        },
+        {
+          "from": "2027-01-03T00:00",
+          "badge": "Lights back on Tuesday",
+          "text": "Amey say the temporary lights are back from Tuesday 5 January, 24 hours a day, for the last of the repairs, with a second set from 09:30 to 15:30 moving between Largs and Meigle. A few short overnight closures may be needed too, and they will give the dates in advance.",
+          "textShort": "Amey say the temporary lights are back from Tuesday 5 January, 24 hours a day, with a second set from 09:30 to 15:30"
+        },
+        {
+          "from": "2027-01-05T00:00",
+          "badge": "Temporary lights",
+          "text": "Amey say the temporary lights are back from Tuesday 5 January, 24 hours a day, for the last of the repairs, with a second set from 09:30 to 15:30 moving between Largs and Meigle. A few short overnight closures may be needed too, and they will give the dates in advance.",
+          "textShort": "Amey say the temporary lights are back from Tuesday 5 January, 24 hours a day, with a second set from 09:30 to 15:30"
+        }
+      ],
+      "expires": "2027-01-08"
+    }
   ]
 }

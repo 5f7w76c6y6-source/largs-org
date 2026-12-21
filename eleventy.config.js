@@ -573,6 +573,23 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  // roadNews(planned.news) -> the item to show now, with the fields of its
+  // current stage, in Largs wall-clock time (21 Dec 2026). At most one.
+  // A stage runs from its `from` until the next begins; the item goes
+  // after its `expires` day. See `_news` in planned.json.
+  eleventyConfig.addFilter("roadNews", (items) => {
+    const p = ukParts(new Date(), { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const day = `${p.year}-${p.month}-${p.day}`, now = `${day}T${p.hour}:${p.minute}`;
+    return (items || [])
+      .filter((n) => n.expires >= day)
+      .map((n) => {
+        const stage = (n.stages || []).filter((s) => s.from <= now).pop();
+        return stage ? { ...n, ...stage } : null;
+      })
+      .filter(Boolean)
+      .slice(0, 1);
+  });
+
   // monthsBetween("2025-11-20", "2026-06-18") -> 6
   // Whole months between two ISO dates, used to decide whether an item's
   // last mention is far enough behind the newest minutes to warrant the

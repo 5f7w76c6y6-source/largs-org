@@ -89,9 +89,10 @@ eleventyComputed:
 {# The planned daily closure first: it is the one a driver can plan round. #}
 {% if view.key == "all" %}{% include "road-answer.njk" %}{% endif %}
 {% include "planned-notice.njk" %}
+{% include "road-news.njk" %}
 {% include "trunk-notice.njk" %}
 {# 21 Dec 2026: below the answer and the notices, so it never pushes them down. #}
-<div class="wrap">{% set fbWhat = "Closures on the A78 and A737" %}{% set fbAlso = "They're also posted on the Largs.scot Facebook Page." %}{% include "fb-alerts.njk" %}</div>
+<div class="wrap rw-fb">{% set fbWhat = "Closures on the A78 and A737" %}{% set fbAlso = "They're also posted on the Largs.scot Facebook Page." %}{% include "fb-alerts.njk" %}</div>
 <section class="board wrap rw-page" aria-labelledby="page-title">
   {# On this page (30 Nov 2026): the main view is long, and the map is what
      many come for. Plain anchors, no script. #}
