@@ -406,7 +406,7 @@
     },
     {
       "date": "2027-03-04",
-      "title": "OIR monthly meeting: The Sundowners — OIR's Dram Group",
+      "title": "OIR monthly meeting: The Sundowners — OIR's Drama Group",
       "venue": "Largs Parish Church Hall",
       "time": "14:00",
       "image": "/assets/img/ev-oir.png",
@@ -916,6 +916,24 @@
       }
     },
     {
+      "title": "Mindful Movement",
+      "weekday": "monday",
+      "time": "10:30–11:30",
+      "venue": "Largs Parish Church, Annexe",
+      "image": "/assets/img/ev-oir-logo.jpg",
+      "blurb": "Gentle stretching, joint mobility and flowing movement with slow breathing (Dao Yin and Qigong), led by a tutor. For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
+      "contact": {
+        "label": "OIR Largs website",
+        "url": "https://oirlargs.org.uk"
+      },
+      "org": {
+        "name": "OIR Largs",
+        "url": "https://oirlargs.org.uk"
+      },
+      "freq": "weekly",
+      "from": "2026-10-19"
+    },
+    {
       "title": "Line Dancing",
       "weekday": "monday",
       "time": "10:00–12:00",
@@ -1034,8 +1052,8 @@
     },
     {
       "title": "Italian",
-      "weekday": "tuesday",
-      "time": "10:00–12:00",
+      "weekday": "thursday",
+      "time": "10:15–12:15",
       "venue": "The George Hotel",
       "image": "/assets/img/ev-oir-italian.jpg",
       "blurb": "Lessons for basic and elementary learners of Italian. For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
@@ -1047,8 +1065,8 @@
         "name": "OIR Largs",
         "url": "https://oirlargs.org.uk"
       },
-      "freq": "weekly",
-      "from": "2026-10-06"
+      "freq": "year-round",
+      "from": "2026-09-03"
     },
     {
       "title": "Keyboard",
@@ -1231,10 +1249,10 @@
     {
       "title": "Level Walking",
       "weekday": "wednesday",
-      "time": "Time TBC",
+      "time": "Morning",
       "venue": "",
       "image": "/assets/img/ev-oir-level-walking.jpg",
-      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Times and meeting place from OIR. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
+      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. OIR email the meeting point and start time the day before. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {
         "label": "OIR Largs website",
         "url": "https://oirlargs.org.uk"
@@ -1320,10 +1338,10 @@
     {
       "title": "Cycling",
       "weekday": "thursday",
-      "time": "Time TBC",
-      "venue": "",
+      "time": "10:00",
+      "venue": "Various, by arrangement",
       "image": "/assets/img/ev-oir-cycling.jpg",
-      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Times and meeting place from OIR. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
+      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge). OIR’s website says the cycling group is full, so ask before you go. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {
         "label": "OIR Largs website",
         "url": "https://oirlargs.org.uk"
@@ -1389,11 +1407,11 @@
     },
     {
       "title": "Italian — Advanced",
-      "weekday": "thursday",
-      "time": "10:15–12:15",
+      "weekday": "tuesday",
+      "time": "10:00–12:00",
       "venue": "The George Hotel",
       "image": "/assets/img/ev-oir-italian-advanced.jpg",
-      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
+      "blurb": "Conversation for people who already have some Italian. For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {
         "label": "OIR Largs website",
         "url": "https://oirlargs.org.uk"
@@ -1402,8 +1420,8 @@
         "name": "OIR Largs",
         "url": "https://oirlargs.org.uk"
       },
-      "freq": "year-round",
-      "from": "2026-09-03"
+      "freq": "weekly",
+      "from": "2026-10-06"
     },
     {
       "title": "Life Writing",
@@ -1480,7 +1498,7 @@
       "weekday": "thursday",
       "week": 4,
       "time": "14:00–16:00",
-      "venue": "Brisbane Evangelical Church, Upper Hall",
+      "venue": "Brisbane Evangelical Church, Main Hall",
       "image": "/assets/img/ev-oir-latin.jpg",
       "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {
@@ -1519,10 +1537,10 @@
     {
       "title": "Art and Chat",
       "weekday": "friday",
-      "time": "09:30–12:30",
+      "time": "13:00–16:00",
       "venue": "Douglas Park Bowling Club",
       "image": "/assets/img/ev-oir-art-chat.jpg",
-      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Moves to 13:00–16:00 from 2 October. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
+      "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. In the summer bowling season it meets 09:30–12:30 instead. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {
         "label": "OIR Largs website",
         "url": "https://oirlargs.org.uk"
@@ -1542,7 +1560,7 @@
         3
       ],
       "time": "14:00–16:00",
-      "venue": "Brisbane Evangelical Church, Upper Hall",
+      "venue": "Dunn Memorial Small Hall",
       "image": "/assets/img/ev-oir-german.jpg",
       "blurb": "For OIR members — anyone aged 50 or over can join (£15 a year plus a small attendance charge); new members welcome. Details from OIR Largs: oirlargs.org.uk, the office at 133 Main Street (weekdays 10am–noon, except over the festive period), or 07353 186946.",
       "contact": {

@@ -16,7 +16,7 @@
    sample data, which was removed on 29 Aug 2026: an invented event is worse
    than an invented listing, because somebody turns up. Nothing goes in here
    that has not been told to us by whoever runs it. #}
-{% set byDay = events.regulars | regularsByDay %}
+{% set byDay = events.regulars | regularsByDay(christmas.classes.break) %}
 <section class="wrap" id="regulars" aria-labelledby="regulars-h">
   <h2 id="regulars-h">Regular classes and groups</h2>
   <div class="rule" aria-hidden="true"></div>

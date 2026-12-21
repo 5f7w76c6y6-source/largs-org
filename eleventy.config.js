@@ -452,7 +452,8 @@ module.exports = function (eleventyConfig) {
   // regularsByDay(regulars) -> [{ day: "Monday", items: [...] }, ...]
   // Monday first, days with nothing omitted, so the page never renders
   // an empty heading. Only currently-active regulars are included.
-  eleventyConfig.addFilter("regularsByDay", (regulars) => {
+  // `brk` (21 Dec 2026) is the Christmas break, as for regularsToday.
+  eleventyConfig.addFilter("regularsByDay", (regulars, brk) => {
     const today = ukToday();
     const live = (regulars || [])
       .filter((r) => isActive(r, today) || startsSoon(r, today))
@@ -463,7 +464,10 @@ module.exports = function (eleventyConfig) {
         const day = String(r.weekday || "").toLowerCase();
         const which = Array.isArray(r.week) ? r.week.map((w) => ORDINAL[w]).join(" and ") : ORDINAL[r.week];
         const freq = r.freq || `${which} ${day.charAt(0).toUpperCase() + day.slice(1)} of the month`;
-        const n = nextOn(r, today);
+        let n = nextOn(r, today);
+        // No "next" date inside a break the group has not told us about.
+        const inBrk = (d) => brk && d >= brk.starts && d <= brk.expires;
+        if (n && inBrk(n) && r.christmas !== true && !(r.except || []).some(inBrk)) n = null;
         const nextLabel = n ? "next " + new Date(n + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/London" }) : "";
         return { ...r, freq, nextLabel };
       });
