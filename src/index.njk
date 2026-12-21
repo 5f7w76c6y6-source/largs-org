@@ -300,24 +300,20 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
       {% endif %}
 
       {# BINS. The tile takes the colour of the week's bin, and says the
-         colour in words too. Three states, as on the old page: a week whose
-         days move asserts no colour; a week with no brown shows the one
-         bin; otherwise the pair. It never says "out": the day differs
-         street by street, and the Bins page has it. #}
-      {% if bins.current.moved %}
-      <article class="tile">
-        <div class="tile-top"><h3>Bins this week</h3></div>
-        <div class="tile-mid">
-          <div class="tile-txt"><div class="big is-words">Dates move</div><div>Festive collections this week</div></div>
-          <div class="tile-art art-16"><img src="/assets/img/bins-ink.png" alt="Silhouette of a dustbin" width="560" height="420" loading="lazy" decoding="async"></div>
-        </div>
-        <a href="/bins/">bin days&nbsp;→</a>
-      </article>
-      {% elif bins.current.brownNone %}
+         colour in words too. Two states: a week with no brown shows the one
+         bin; otherwise the pair. It never says "out" for an ordinary week:
+         the day differs street by street, and the Bins page has it.
+         22 Dec 2026: when Friday's collection moves to the Sunday (bins.friday)
+         the tile keeps its colour and says where Friday's bin goes, naming
+         its colour, because at that weekend the tile is already showing the
+         week ahead. This replaces "Dates move", which gave no colour. #}
+      {% set binMove = "" %}
+      {% if bins.friday %}{% set binMove = "Friday’s " + (bins.friday.name | lower) + " bin goes out on " + bins.friday.onLabel %}{% endif %}
+      {% if bins.current.brownNone %}
       <article class="tile is-tint bin-solo bin-{{ bins.current.colour }}">
         <div class="tile-top"><h3>Bins this week</h3></div>
         <div class="tile-mid">
-          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>No brown bins this week</div></div>
+          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>{{ binMove or "No brown bins this week" }}</div></div>
           <div class="tile-art"><img src="/assets/img/bin-{{ bins.current.colour }}.png" alt="A {{ bins.current.name | lower }} dustbin at the kerb: {{ bins.current.name | lower }} for every street this week, and no brown bins" width="385" height="480" loading="lazy" decoding="async"></div>
         </div>
         <a href="/bins/">bin days&nbsp;→</a>
@@ -326,10 +322,10 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
       <article class="tile is-tint bin-{{ bins.current.colour }}">
         <div class="tile-top"><h3>Bins this week</h3></div>
         <div class="tile-mid">
-          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>Brown too, for half the town</div></div>
+          <div class="tile-txt"><div class="big">{{ bins.current.name }}</div><div>{{ binMove or "Brown too, for half the town" }}</div></div>
           <div class="tile-art art-11"><img src="{{ ("/assets/img/bins-" + bins.current.colour + "-brown.png") | fx }}" alt="Two dustbins at the kerb: {{ bins.current.name | lower }} for every street this week, brown for half the town" width="720" height="420" loading="lazy" decoding="async"></div>
         </div>
-        <a href="/bins/#brown-h">is it yours?&nbsp;→</a>
+        {% if binMove %}<a href="/bins/">bin days&nbsp;→</a>{% else %}<a href="/bins/#brown-h">is it yours?&nbsp;→</a>{% endif %}
       </article>
       {% endif %}
     </div>

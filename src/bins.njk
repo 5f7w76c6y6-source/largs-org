@@ -33,6 +33,12 @@ permalink: /bins/
       <div class="bin-now-brown">{% if bins.current.brownNone %}No brown bins this week.{% else %}Brown bin this week for half the town. <a href="#brown-h">Is it yours?</a>{% endif %}</div>
     </div>
   </div>
+  {# 22 Dec 2026: at a weekend the panel above is already on the week ahead.
+     When Friday's bin is still to go out on the Sunday, say so, and which
+     colour (bins.friday, from sundayCollections in bins.cjs). #}
+  {% if bins.friday and bins.friday.weekend %}
+  <p class="sample-note"><strong>If your bin day is Friday:</strong> your {{ bins.friday.name | lower }} bin goes out on {{ bins.friday.onLabel }} instead of {{ bins.friday.dueLabel }}.</p>
+  {% endif %}
   {% if bins.current.note %}
   <p class="sample-note">{{ bins.current.note }}</p>
   {% endif %}

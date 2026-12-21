@@ -77,21 +77,29 @@ const CONFIG = {
   // restart on 11 January." Both moved days are Fridays; the Monday and
   // Wednesday calendars show their rounds on the usual days.
   // A note no longer hides the colour (it is verified for these weeks); it is
-  // printed under it. Remember the page looks a week ahead at weekends, so on
-  // 26 and 27 December it is showing the week of the 28th: that note has to
-  // carry the Sunday 27th collection too.
+  // printed under it. A note speaks for its own week only. The page looks a
+  // week ahead at weekends, so on 26 and 27 December it is already showing
+  // the week of the 28th while Friday's bin is still to go out on the Sunday:
+  // `sundayCollections` below puts that on the page and on the tile.
   overrides: [
     { weekStart: "2026-12-21", note: "Festive week. Friday 25 December’s collection moves to Sunday 27 December; the council’s calendars show the other days as normal. Brown bins are collected up to Thursday 24 December and then stop until the week of 11 January." },
-    { weekStart: "2026-12-28", note: "Festive week. Friday 25 December’s collection is on Sunday 27 December, and Friday 1 January’s moves to Sunday 3 January; the council’s calendars show the other days as normal. No brown bins in the week of 28 December." },
+    { weekStart: "2026-12-28", note: "Festive week. Friday 1 January’s collection moves to Sunday 3 January; the council’s calendars show the other days as normal. No brown bins in the week of 28 December." },
     { weekStart: "2027-01-04", note: "No brown bins in the week of 4 January. They start again in the week of Monday 11 January, and a real Christmas tree can go out with the brown bin then." },
   ],
 
   // Weeks (Mondays) with no brown collection anywhere in the town.
   noBrownWeeks: ["2026-12-28", "2027-01-04"],
 
-  // Weeks in which a collection DAY moves. The front-page tile shows no
-  // colour for these and says "Dates move"; the Bins page has the detail.
-  movedWeeks: ["2026-12-21", "2026-12-28"],
+  // Collections moved from a Friday to the Sunday after (22 Dec 2026; this
+  // replaces `movedWeeks` and the tile's "Dates move"). `due` is the day
+  // missed, `on` the day the bins go out instead. From the Monday of that
+  // week to the Sunday, the front-page tile keeps its colour and says where
+  // Friday's bin goes. On the Saturday and Sunday, when the page is already
+  // showing the week ahead, the Bins page says so too, naming the colour.
+  sundayCollections: [
+    { due: "2026-12-25", on: "2026-12-27" },
+    { due: "2027-01-01", on: "2027-01-03" },
+  ],
 
   // A paragraph for the brown section, shown until `until` and then dropped.
   festiveBrown: {
@@ -217,7 +225,7 @@ module.exports = function () {
       brownCalendarNext: CONFIG.brownCalendars[brownOffset === 0 ? 2 : 1],
       note: overrides.get(ymd(monday)) || "",
       brownNone: CONFIG.noBrownWeeks.includes(ymd(monday)),
-      moved: CONFIG.movedWeeks.includes(ymd(monday)),
+      moved: CONFIG.sundayCollections.some((s) => ymd(mondayOf(utcDate(s.due))) === ymd(monday)),
     };
   };
 
@@ -249,6 +257,24 @@ module.exports = function () {
     return { half, thisWeek: brownWeek(half, thisMonday), last, next };
   });
 
+  // The Sunday collection that matters today, if there is one: from the
+  // Monday of the week it was due until the Sunday it goes out. `weekend` is
+  // the Saturday and Sunday, when `current` above is already the week ahead.
+  const dayAndDate = (date) =>
+    new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(date) + " " + shortDate(date);
+  const sundayNow = CONFIG.sundayCollections
+    .map((s) => ({ ...s, week: weekFor(mondayOf(utcDate(s.due))) }))
+    .find((s) => todayYmd >= s.week.weekStart && todayYmd <= s.on);
+  const friday = sundayNow
+    ? {
+        name: sundayNow.week.name,
+        colour: sundayNow.week.colour,
+        dueLabel: dayAndDate(utcDate(sundayNow.due)),
+        onLabel: dayAndDate(utcDate(sundayNow.on)),
+        weekend: todayYmd > sundayNow.due,
+      }
+    : null;
+
   return {
     verified: CONFIG.verified,
     checkerUrl: CONFIG.checkerUrl,
@@ -261,6 +287,7 @@ module.exports = function () {
     ahead: weeks.slice(1),
     brownLists,
     festiveBrown: todayYmd <= CONFIG.festiveBrown.until ? CONFIG.festiveBrown.text : "",
+    friday,
     pretend,
   };
 };

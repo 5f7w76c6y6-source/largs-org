@@ -63,10 +63,10 @@
           "textShort": "the temporary traffic lights are due back on Tuesday 5 January, day and night, while the repairs are finished. A second set will move along between Largs and Meigle from 09:30 to 15:30."
         },
         {
-          "from": "2027-01-05T00:00",
+          "from": "2027-01-06T00:00",
           "badge": "Temporary traffic lights",
-          "text": "the temporary traffic lights are due back on Tuesday 5 January, day and night, while the repairs are finished. A second set will move along between Largs and Meigle from 09:30 to 15:30. A few short overnight closures may be needed later, and Amey will give the dates in advance.",
-          "textShort": "the temporary traffic lights are due back on Tuesday 5 January, day and night, while the repairs are finished. A second set will move along between Largs and Meigle from 09:30 to 15:30."
+          "text": "the temporary traffic lights were due back on Tuesday 5 January, day and night, while the repairs are finished. A second set will move along between Largs and Meigle from 09:30 to 15:30. A few short overnight closures may be needed later, and Amey will give the dates in advance.",
+          "textShort": "the temporary traffic lights were due back on Tuesday 5 January, day and night, while the repairs are finished. A second set will move along between Largs and Meigle from 09:30 to 15:30."
         }
       ],
       "expires": "2027-01-08"
