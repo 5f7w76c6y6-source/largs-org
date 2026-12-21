@@ -261,3 +261,10 @@ footer.t-foot{margin-top:44px}
    the colour is slate here too, and the paper is painted over it as a flat
    image: the page looks the same, the phone's strips go dark. */
 body:not(.t2){background-color:var(--slate);background-image:linear-gradient(var(--paper),var(--paper))}
+
+/* FACEBOOK ALERTS LINE (21 Dec 2026): src/_includes/fb-alerts.njk. A white
+   card, one sentence, Meta's logo and a link. Wraps to stacked on a phone. */
+.fb-alerts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#fff;color:var(--slate);border-radius:22px;padding:16px 20px;margin:0 0 16px}
+.fb-alerts img{width:40px;height:40px;flex:none}
+.fb-alerts p{flex:1 1 240px;min-width:0;margin:0;font-size:18px;line-height:1.45}
+.fb-alerts a{font-weight:700;color:var(--slate);text-underline-offset:3px;white-space:nowrap}
