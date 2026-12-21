@@ -1677,7 +1677,9 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
   .regular .regular-time{display:inline-block;font-size:.8rem}
   .event-list .event-img,.regular .event-img{
     /* Three-quarters of the card, not all of it: at full width one listing
-       filled a phone screen and a group's logo dominated its card. */
+       filled a phone screen and a group's logo dominated its card. (Full
+       width again from 21 Dec 2026, now that the name comes first: see
+       "NAME BESIDE THE DATE" at the end of this file.) */
     display:block;width:75%;height:auto;aspect-ratio:1/1;object-fit:cover;margin:0 0 10px;
   }
   .event-list .event h3,.regular .regular-title{font-size:1.14rem}
@@ -3267,7 +3269,8 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
    nearly half of that the picture. Under 600px only:
    - PICTURES BACK TO FULL SIZE (same day): a 64px corner picture was
      tried and withdrawn. It was too small to read and had no zoom badge.
-     The picture is as it was, before the words;
+     Since 21 Dec it is the full width of the card, under the name: see
+     "NAME BESIDE THE DATE" at the end of this file;
    - regular classes fold by day, today's open; events after the end of
      next month fold under one dark "more events" row. Every listing stays on the
      page. The folds are checkboxes and labels (whats-on.njk, regulars.njk),
@@ -3326,4 +3329,38 @@ a,button,.chips a,.tile{transition:background-color .15s ease,border-color .15s 
 @media (pointer:coarse){
   span.touch-only{display:inline}
   p.touch-only{display:block}
+}
+
+/* ==== WHAT'S ON, NAME BESIDE THE DATE ON A PHONE (21 Dec 2026) ====
+   Under 600px only (Ian: on the mobile, not on the desktop or laptop).
+   The date had a row to itself and the name came after the picture, so a
+   reader scrolling met a poster before knowing what it was for. Now the
+   date, name and place sit together, then the picture at the full width of
+   the card, then the words. The markup is unchanged: `display:contents`
+   lets the card lay out what is inside the two wrappers. A card with no
+   picture closes up by itself. The 400px limit only bites on screens wider
+   than any phone held upright.
+   Regular classes follow the same order; their time is a pill, too wide to
+   stand beside a name, so it stays on the line above.
+   The introduction said "checked" three times: a phone keeps the line in
+   the title band and drops the badge and the paragraph. */
+@media (max-width:599px){
+  .whatson-section .event-list .event{
+    display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;
+  }
+  .whatson-section .event .event-main,.whatson-section .event .event-body{display:contents}
+  .whatson-section .event-list .event .when{grid-column:1;grid-row:1 / span 2}
+  .whatson-section .event-list .event h3{grid-column:2;grid-row:1}
+  .whatson-section .event .meta{grid-column:2;grid-row:2;margin:4px 0 0}
+  .whatson-section .event-body > :not(h3):not(.meta){grid-column:1 / -1}
+  .whatson-section .event-body > p{margin-top:12px}
+  .whatson-section .event-body > .event-link{justify-self:start}
+  .whatson-section .event-list .event-poster{grid-column:1 / -1;grid-row:3;width:auto;max-width:400px;margin:12px 0 0}
+
+  #regulars .regular .event-main{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  #regulars .regular-body{display:contents}
+  #regulars .regular .event-poster{order:1;width:auto;max-width:400px;margin:8px 0 12px}
+  #regulars .regular-blurb,#regulars .regular-contact{order:2}
+
+  .whatson-intro .kicker,.whatson-intro .page-intro{display:none}
 }
