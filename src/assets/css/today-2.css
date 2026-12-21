@@ -10,7 +10,7 @@
    - Phone first. Breakpoints: 640, 900, 1000, 1140 and 1260px.
    - No motion anywhere. Colours change at once on hover and focus.
    - Coral is for alerts only: a tile turns coral when its news is bad
-     (last boat gone, next train cancelled), and a notice that is a closure,
+     (no ferry today, next train cancelled), and a notice that is a closure,
      a warning or a power cut is coral. Gold is the accent and the amber.
    - Every button and menu link has a 44px tap area. The pill that is drawn
      is smaller (33 to 37px) and sits in the middle of it, as a ::before.

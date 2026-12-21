@@ -123,10 +123,21 @@ headerArt: /assets/img/ferry-2.png
           row.classList.remove("fy-gone");
         } else {
           row.classList.remove("fy-last");
-          row.classList.add("fy-gone");
-          time.textContent = "\u2014";
-          note.textContent = (today ? "No more sailings today" : "No ferry today")
-            + (tomorrow ? " \u00b7 first tomorrow " + tomorrow[side][0] : " \u00b7 no ferry tomorrow");
+          // 21 Dec 2026 (Ian): coral (fy-gone) only on a day with no ferry at
+          // all. After an ordinary last boat the card stays white and gives
+          // tomorrow's first sailing.
+          row.classList.toggle("fy-gone", !today);
+          if (today && tomorrow) {
+            time.textContent = tomorrow[side][0];
+            var when = document.createElement("small");
+            when.textContent = "tomorrow";
+            time.appendChild(when);
+            note.textContent = "No more sailings today";
+          } else {
+            time.textContent = "\u2014";
+            note.textContent = (today ? "No more sailings today" : "No ferry today")
+              + (tomorrow ? " \u00b7 first tomorrow " + tomorrow[side][0] : " \u00b7 no ferry tomorrow");
+          }
         }
       });
     }
