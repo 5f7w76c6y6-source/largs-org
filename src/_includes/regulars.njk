@@ -29,8 +29,9 @@
   meet regularly in Largs can go here, free — see below to add one.</p>
   {% endif %}
 
-  {# 21 Dec 2026: src/_data/christmas.json, ends by itself. #}
-  {% for x in [christmas.classes] | currentNotices %}
+  {# 21 Dec 2026: src/_data/christmas.json, ends by itself. 22 Dec: `notes`
+     is a list, each note with its own dates; at most one shows. #}
+  {% for x in christmas.classes.notes | currentNotices %}
   <div class="xmas-note"><strong>{{ x.title }}</strong><p>{{ x.note }}</p></div>
   {% endfor %}
 
