@@ -32,7 +32,7 @@ headerArt: /assets/img/train-2.png
       <li class="tr-none">Trains usually leave Largs for Glasgow Central once an hour. The live board has not loaded here: <a href="{{ site.links.rail }}">National Rail →</a></li>
     </ol>
     <div id="tr-buses"></div>
-    <p class="fy-warn">This is National Rail’s live board for Largs station, covering about the next four hours, which is as far ahead as it shows. It is read when you open the page and again every minute. The screens at the station are the authority. For later trains, other stations and tickets: <a href="{{ site.links.rail }}">National Rail →</a></p>
+    <p class="fy-warn">This is National Rail’s live board for Largs station, covering about the next four hours. When no train is due in that time, the next one after it comes from a second National Rail feed that looks a day ahead. It is read when you open the page and again every minute. The screens at the station are the authority. For later trains, other stations and tickets: <a href="{{ site.links.rail }}">National Rail →</a></p>
   </div>
 
   <h2 class="dk-h">Going further</h2>
@@ -87,13 +87,28 @@ headerArt: /assets/img/train-2.png
       }
       return h + '</div></li>';
     }
+    function ukDate() {
+      try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+      catch (e) { return ""; }
+    }
+    // Nothing on the four-hour board. `ahead` (22 Dec 2026) is National
+    // Rail's second board, a day ahead; see functions/api/trains.js.
+    function none(d) {
+      var a = d.ahead, f = a && a.first, four = d.hours === 4 ? "four" : "two";
+      var first = f ? '<strong>' + esc(f.time) + '</strong> to ' + esc(f.to || "Glasgow Central") : "";
+      if (a && a.noneToday) return "No trains leave Largs today." + (f ? " The first tomorrow is the " + first + "." : "");
+      if (f && f.date !== ukDate()) return "No more trains leave Largs tonight. The first tomorrow is the " + first + ".";
+      if (f) return "No train is due to leave Largs in the next " + four + " hours. The next is the " + first + ".";
+      if (a) return "No more trains leave Largs today.";
+      return "No train is due to leave Largs in the next " + four + " hours.";
+    }
     function draw(d) {
       if (!d || !d.ok) return;
       var open = {}, det = list.querySelectorAll("details[open]");
       for (var k = 0; k < det.length; k++) open[det[k].parentNode.parentNode.querySelector(".tr-time").textContent] = 1;
       var h = "";
       for (var i = 0; i < d.trains.length; i++) h += row(d.trains[i]);
-      list.innerHTML = h || '<li class="tr-none">No train is due to leave Largs in the next ' + (d.hours === 4 ? "four" : "two") + ' hours.</li>';
+      list.innerHTML = h || '<li class="tr-none">' + none(d) + '</li>';
       var rows = list.querySelectorAll(".tr-row");
       for (var j = 0; j < rows.length; j++) if (open[rows[j].querySelector(".tr-time").textContent]) { var x = rows[j].querySelector("details"); if (x) x.open = true; }
       var m = "";

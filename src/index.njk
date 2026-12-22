@@ -211,6 +211,11 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
           }
           function txt(s) { return document.createTextNode(s); }
           function strong(s, cls) { var b = document.createElement("strong"); if (cls) b.className = cls; b.textContent = s; return b; }
+          // Today's date in Largs, YYYY-MM-DD.
+          function ukDate() {
+            try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+            catch (e) { return ""; }
+          }
           function draw(d) {
             if (!d || !d.ok || !d.trains) return;
             var t = d.trains[0], next = d.trains[1], hours = d.hours === 4 ? 4 : 2;
@@ -219,8 +224,37 @@ subtitle: The day's essentials for the town — sea, sky, boats, trains and road
             lbl.hidden = true; inn.hidden = true;
             fig.textContent = ""; sub.textContent = "";
             if (!t) {
+              // NOTHING IN THE NEXT FOUR HOURS (22 Dec 2026). `ahead` comes
+              // from National Rail's second board, which looks a day ahead:
+              // `first` is the next train running (or null when none is left
+              // today) and `noneToday` says no train runs at all today.
+              // Without it, the four-hour answer stands.
+              var a = d.ahead, f = a && a.first;
+              var toF = f ? "To " + String(f.to || "Glasgow").replace(/ Central$/, "") + " \u00b7 " : "";
+              if (a && a.noneToday) {
+                // A day with no trains (25 December, 1 January): coral, as
+                // the Ferry tile on a day with no ferry.
+                el.classList.add("is-alert");
+                fig.className = "big is-words train-fig";
+                fig.textContent = "No trains today";
+                sub.textContent = f ? toF + "first tomorrow " + f.time : "Largs to Glasgow Central";
+                return;
+              }
+              if (f) {
+                // Stopped for the night, nothing wrong: tomorrow's first train.
+                // After midnight it is today's first, with how long until it.
+                var morrow = f.date !== ukDate();
+                fig.className = "big train-fig";
+                lbl.hidden = false;
+                lbl.textContent = morrow ? "First train tomorrow" : "Next";
+                fig.textContent = f.time;
+                var wait = morrow ? "" : away(f.time);
+                if (wait) { inn.textContent = wait; inn.hidden = false; }
+                sub.textContent = toF + (morrow ? "no more trains tonight" : "none before then");
+                return;
+              }
               fig.className = "big is-words train-fig";
-              fig.textContent = "None for " + hours + " hours";
+              fig.textContent = a ? "No more trains today" : "None for " + hours + " hours";
               sub.textContent = "Largs to Glasgow Central";
               return;
             }
