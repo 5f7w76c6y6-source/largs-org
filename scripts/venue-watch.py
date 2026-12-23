@@ -14,6 +14,14 @@ looks for four things:
 IT CHANGES NOTHING. It never edits events.json and never publishes. It
 prints what it found and exits non-zero, which turns the run red and makes
 GitHub email the owner. A person then reads the venue's page and decides.
+
+IT ALSO EMAILS THE REPORT (23 Dec 2026). GitHub's email says only that the
+job failed, and shows the report only to someone signed in to GitHub. So
+when a listing needs a look, or no page could be read at all, the report is
+sent to the maintainer with the ALERT_ settings that scripts/incident-alert.py
+uses (ALERT_SMTP_USER, ALERT_SMTP_PASS, ALERT_TO, optional ALERT_FROM).
+Without them, or if sending fails, nothing else changes. VENUE_WATCH_DRY=1
+prints the email instead of sending it.
 Each alarm repeats nightly until it is dealt with, then stops by itself:
   - cancelled show   -> mark the event `cancelled: true`
   - new show         -> add it to events.json with the venue's page as its
@@ -46,10 +54,14 @@ import html
 import json
 import os
 import re
+import smtplib
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.request
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,6 +77,18 @@ SITE_SUFFIX = ' | Barrfields Theatre'
 UA = {'User-Agent': 'largs.scot board (+https://largs.scot; hello@largs.scot)'}
 PAUSE = 2.0
 TIMEOUT = 40
+
+# The maintainer's email (23 Dec 2026): the same account and app password as
+# scripts/incident-alert.py.
+SMTP_HOST, SMTP_PORT = 'smtp.fastmail.com', 465
+WHAT_TO_DO = """What to do:
+- NEW SHOW: add it to What's on, linked to the venue's page. If it is not one to list, add its page to "ignore" in data/venue-watch.json instead.
+- VENUE SAYS CANCELLED, POSTPONED or RESCHEDULED, or PAGE GONE: read the venue's page. If the show is off, mark our listing "cancelled": true.
+- DATE NOT ON PAGE: read the venue's page and correct our date.
+Pasting this email into Claude in the largs.scot project is enough for the change to be written.
+
+This email, and GitHub's, come every night until the listing is dealt with, then stop by themselves."""
+BLIND = """No page on Barrfields' website could be read tonight, so nothing was checked. Usually their site was down for a while and tomorrow night's check will be normal. If this comes several nights running, their site may have changed how it is built."""
 
 # Words that mean "a person should look at this page".
 ALARM = re.compile(r'\b(cancel\w*|postpon\w*|reschedul\w*|no longer taking place|called off)', re.I)
@@ -162,6 +186,39 @@ def sitemap_pages():
             seen.add(norm(u))
             out.append(u)
     return out
+
+
+def email(subject, today, report, guide):
+    """Send the night's report to the maintainer. Never raises."""
+    body = ('The nightly check of Barrfields Theatre\'s website, ' + today + ':\n\n'
+            + report + '\n\n' + guide + '\n\n--\n'
+            'Sent by largs.scot\'s nightly check to its maintainer only. Nothing on the site was changed.\n')
+    subject = '[largs.scot] Barrfields: ' + subject
+    if os.environ.get('VENUE_WATCH_DRY'):
+        print('\n----- DRY RUN, not sent -----\nSubject: %s\n\n%s-----' % (subject, body))
+        return
+    user = os.environ.get('ALERT_SMTP_USER', '').strip()
+    pw = ''.join(os.environ.get('ALERT_SMTP_PASS', '').split())
+    to = os.environ.get('ALERT_TO', '').strip()
+    if not (user and pw and to):
+        print('\n(no email sent: ALERT_SMTP_USER, ALERT_SMTP_PASS and ALERT_TO are not all set here)')
+        return
+    sender = os.environ.get('ALERT_FROM', '').strip() or user
+    msg = EmailMessage()
+    msg['Subject'] = subject
+    msg['From'] = 'largs.scot alerts <%s>' % sender
+    msg['To'] = to
+    msg['Date'] = formatdate(localtime=False)
+    msg['Message-ID'] = make_msgid(domain='largs.scot')
+    msg.set_content(body)
+    try:
+        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=20, context=ssl.create_default_context()) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+        print('\n(the report was emailed to the maintainer)')
+    except Exception as err:
+        code = getattr(err, 'smtp_code', None)
+        print('\n(could not email the report: %s%s)' % (type(err).__name__, ' %s' % code if isinstance(code, int) else ''))
 
 
 def main():
@@ -262,10 +319,16 @@ def main():
             f.write('```\n' + report + '\n```\n')
 
     if attention:
+        first = attention[0].split('\n')[0]
+        if len(first) > 110:
+            first = first[:109].rstrip() + '…'
+        more = len(attention) - 1
+        email(first + (' (and %d more)' % more if more else ''), today, report, WHAT_TO_DO)
         sys.exit(1)
     # One page failing is weather; every page failing means we are blind.
     if to_check and checked == 0:
         print('\nNo page could be read at all, so nothing was checked.')
+        email("could not read the theatre's website tonight", today, report, BLIND)
         sys.exit(2)
 
 

@@ -115,6 +115,9 @@ jobs:
   # GitHub then emails the owner. It changes nothing: a person reads the
   # venue's page and edits events.json. The alarm repeats nightly until the
   # event is marked `cancelled: true` or corrected, then stops by itself.
+  # Since 23 Dec 2026 the script also emails its report to the maintainer
+  # (the ALERT_ settings, as the build's incident email), because GitHub's
+  # email says only that the job failed.
   #
   # A separate job, not a step, so that the failure email names this job and
   # is not mistaken for the council collection failing; and so that neither
@@ -130,6 +133,11 @@ jobs:
 
       - name: Read the venue's page for each show we list
         run: python3 scripts/venue-watch.py
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
 
   # Bus watch (19 Dec 2026). The Buses page shows the operators' registered
   # timetables; a temporary timetable brought in at short notice never
