@@ -149,6 +149,8 @@ jobs:
   # operator's page, edits src/_data/busnotices.json if needed, then runs
   # `python3 scripts/bus-watch.py --accept` and commits. The alarm repeats
   # nightly until then. It reads each site's robots.txt first and obeys it.
+  # Since 23 Dec 2026 the script also emails its report to the maintainer,
+  # as the venue watch does.
   #
   # A separate job for the same reasons as the venue watch. Read-only.
   bus-watch:
@@ -162,3 +164,8 @@ jobs:
 
       - name: Read the operators' own pages
         run: python3 scripts/bus-watch.py
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}

@@ -32,6 +32,14 @@ changed or ended, and accepts the new reading:
 
 and commits data/bus-watch.json. The alarm repeats nightly until then.
 
+IT ALSO EMAILS THE REPORT (23 Dec 2026). GitHub's email says only that the
+job failed, and shows the report only to someone signed in to GitHub. So
+when something needs a look, or no page could be read at all, the report is
+sent to the maintainer with the ALERT_ settings that scripts/incident-alert.py
+uses (ALERT_SMTP_USER, ALERT_SMTP_PASS, ALERT_TO, optional ALERT_FROM).
+Without them, or if sending fails, nothing else changes. BUS_WATCH_DRY=1
+prints the email instead of sending it.
+
     python3 scripts/bus-watch.py           compare, as the nightly run does
     python3 scripts/bus-watch.py --show    print tonight's reading, compare nothing
     python3 scripts/bus-watch.py --accept  save tonight's reading as the one accepted
@@ -53,11 +61,15 @@ import html
 import json
 import os
 import re
+import smtplib
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.request
 import urllib.robotparser
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +80,18 @@ UA_NAME = 'largs.scot board'
 UA = {'User-Agent': UA_NAME + ' (+https://largs.scot; hello@largs.scot)'}
 PAUSE = 2.0
 TIMEOUT = 40
+
+# The maintainer's email (23 Dec 2026): the same account and app password as
+# scripts/incident-alert.py.
+SMTP_HOST, SMTP_PORT = 'smtp.fastmail.com', 465
+WHAT_TO_DO = """What to do:
+- Read the operator's page (the link under each line above).
+- If the Buses page needs a notice added, changed or ended, that is src/_data/busnotices.json.
+- Then accept tonight's reading, so the alarm stops: in Terminal, in the largs-org folder, python3 scripts/bus-watch.py --accept, then commit data/bus-watch.json.
+Pasting this email into Claude in the largs.scot project is enough for the change to be written.
+
+This email, and GitHub's, come every night until the new reading is accepted."""
+BLIND = """None of the operators' pages could be read tonight, so nothing was checked. Usually a site was down for a while and tomorrow night's check will be normal. If this comes several nights running, a site may have changed how it is built."""
 
 # McGill's: the routes the Buses page shows, and the places on them.
 MCGILLS_UPDATES = 'https://www.mcgillsbuses.co.uk/service-updates'
@@ -335,6 +359,39 @@ def show(now):
     return out
 
 
+def email(subject, today, report, guide):
+    """Send the night's report to the maintainer. Never raises."""
+    body = ('The nightly check of the bus operators\' own pages, ' + today + ':\n\n'
+            + report + '\n\n' + guide + '\n\n--\n'
+            'Sent by largs.scot\'s nightly check to its maintainer only. Nothing on the site was changed.\n')
+    subject = '[largs.scot] Buses: ' + subject
+    if os.environ.get('BUS_WATCH_DRY'):
+        print('\n----- DRY RUN, not sent -----\nSubject: %s\n\n%s-----' % (subject, body))
+        return
+    user = os.environ.get('ALERT_SMTP_USER', '').strip()
+    pw = ''.join(os.environ.get('ALERT_SMTP_PASS', '').split())
+    to = os.environ.get('ALERT_TO', '').strip()
+    if not (user and pw and to):
+        print('\n(no email sent: ALERT_SMTP_USER, ALERT_SMTP_PASS and ALERT_TO are not all set here)')
+        return
+    sender = os.environ.get('ALERT_FROM', '').strip() or user
+    msg = EmailMessage()
+    msg['Subject'] = subject
+    msg['From'] = 'largs.scot alerts <%s>' % sender
+    msg['To'] = to
+    msg['Date'] = formatdate(localtime=False)
+    msg['Message-ID'] = make_msgid(domain='largs.scot')
+    msg.set_content(body)
+    try:
+        with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=20, context=ssl.create_default_context()) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+        print('\n(the report was emailed to the maintainer)')
+    except Exception as err:
+        code = getattr(err, 'smtp_code', None)
+        print('\n(could not email the report: %s%s)' % (type(err).__name__, ' %s' % code if isinstance(code, int) else ''))
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ''
     if mode not in ('', '--show', '--accept'):
@@ -398,10 +455,16 @@ def main():
             f.write('```\n' + report + '\n```\n')
 
     if attention:
+        first = attention[0].split('\n')[0]
+        if len(first) > 110:
+            first = first[:109].rstrip() + '…'
+        more = len(attention) - 1
+        email(first + (' (and %d more)' % more if more else ''), today, report, WHAT_TO_DO)
         sys.exit(1)
     # One page failing is weather; every page failing means we are blind.
     if not read_any:
         print('\nNo page could be read at all, so nothing was checked.')
+        email("could not read the operators' pages tonight", today, report, BLIND)
         sys.exit(2)
 
 
