@@ -730,8 +730,16 @@
       "title": "The Happy Cafe — New Year musical afternoon",
       "venue": "Largs Bowling Club, Douglas Street",
       "time": "13:00–15:00",
-      "image": "/assets/img/ev-ailn-dementia-cafe.jpg",
+      "image": "/assets/img/ev-happy-cafe.jpg",
       "blurb": "The café reopens after its festive break with a musical afternoon from local entertainer and singing taxi driver Stuart Conway. For people living with dementia, their families, carers and friends. Run by Ayrshire Independent Living Network; to come along, email befriending@ailn.org or call 07771 453192."
+    },
+    {
+      "date": "2027-01-13",
+      "title": "Virtual reality at The Happy Cafe",
+      "venue": "Largs Bowling Club, Douglas Street",
+      "time": "13:00–15:00",
+      "image": "/assets/img/ev-happy-cafe.jpg",
+      "blurb": "A virtual reality afternoon at the café, with VR glasses brought along by Paul Wright. For people living with dementia, their families, carers and friends. Run by Ayrshire Independent Living Network; to come along, email befriending@ailn.org or call 07771 453192."
     },
     {
       "title": "Stuart Mitchell: Life Support",
@@ -1693,7 +1701,7 @@
       "weekday": "wednesday",
       "time": "13:00–15:00",
       "venue": "Largs Bowling Club, Douglas Street",
-      "image": "/assets/img/ev-ailn-dementia-cafe.jpg",
+      "image": "/assets/img/ev-happy-cafe.jpg",
       "blurb": "The dementia wellbeing café at the Bowling Club, named The Happy Cafe by a vote of its guests in November 2026. A warm welcome for people living with dementia, their families, carers and friends: relax, connect and share in a friendly, supportive setting. Run by Ayrshire Independent Living Network with Meeting Centres Scotland, supported by the National Lottery Community Fund. No café on 23 or 30 December; it reopens on 6 January. A free, volunteer-run transport service to and from the café is planned, and AILN hope to start it in December. They are looking for volunteer drivers, café helpers and befrienders: drop in on a Wednesday afternoon, email befriending@ailn.org or call 07771 453192.",
       "contact": {
         "label": "Email befriending@ailn.org",
@@ -1707,7 +1715,10 @@
       "from": "2026-10-28",
       "except": [
         "2026-12-23",
-        "2026-12-30"
+        "2026-12-30",
+        "2027-01-06",
+        "2027-01-13",
+        "2027-03-03"
       ]
     },
     {
