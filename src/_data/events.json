@@ -1786,6 +1786,48 @@
       ]
     },
     {
+      "title": "Largs Archery Club — Tuesday evening",
+      "weekday": "tuesday",
+      "time": "19:00–21:00",
+      "venue": "sportscotland National Centre Inverclyde, Burnside Road",
+      "blurb": "Target archery for new and experienced archers, with the club’s own coaches. These are the club’s booked Tuesdays for the first half of 2027: every week from 12 January to 29 June, except 16 February and 6 April.",
+      "contact": {
+        "label": "Largs Archery Club on Facebook",
+        "url": "https://www.facebook.com/largsarcheryclub"
+      },
+      "image": "/assets/img/logo-largs-archery.png",
+      "org": {
+        "name": "Largs Archery Club",
+        "url": "https://www.facebook.com/largsarcheryclub"
+      },
+      "freq": "weekly",
+      "from": "2027-01-12",
+      "until": "2027-06-29",
+      "except": [
+        "2027-02-16",
+        "2027-04-06"
+      ]
+    },
+    {
+      "title": "Largs Archery Club — Thursday evening",
+      "weekday": "thursday",
+      "time": "19:00–21:00",
+      "venue": "sportscotland National Centre Inverclyde, Burnside Road",
+      "blurb": "A second weekly session while the club runs its new beginners’ class, which starts on 21 January. The club says Thursdays are on until at least 11 March; after that they depend on another beginners’ class or enough archers wanting the hall, and they will be listed here when the club confirms them.",
+      "contact": {
+        "label": "Largs Archery Club on Facebook",
+        "url": "https://www.facebook.com/largsarcheryclub"
+      },
+      "image": "/assets/img/logo-largs-archery.png",
+      "org": {
+        "name": "Largs Archery Club",
+        "url": "https://www.facebook.com/largsarcheryclub"
+      },
+      "freq": "weekly",
+      "from": "2027-01-14",
+      "until": "2027-03-11"
+    },
+    {
       "title": "Largs & District Pipes & Drums — band practice",
       "weekday": "wednesday",
       "time": "19:00–21:00",
