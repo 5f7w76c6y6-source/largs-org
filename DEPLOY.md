@@ -430,6 +430,16 @@ curl -sI https://largs.scot/ | grep -i x-robots-tag
 
 — no output means there is no noindex header and the site is indexable.
 
+**Two deliberate exceptions, from 24 December 2026.** `robots.txt` asks
+every crawler to leave `/api/` alone. Those addresses are data for the
+pages, not pages; two of them answer 503 on purpose when the Pi's feed is
+stale (Google Search Console reported `/api/ships` as a server error);
+and figures a search engine stored would be shown stale. And a page that
+exists but is not launched sets `noindex: true` in its front matter (the
+base layout then prints `<meta name="robots" content="noindex">`)
+together with `excludeFromSitemap: true`. On the water is the first:
+delete both lines from `src/on-the-water.njk` when it gets its tile.
+
 **largs.org is a different site.** It is a dormant fifteen-year-old
 site belonging to someone else, still live and still carrying a
 Wikipedia citation as the Largs community website. If it is ever

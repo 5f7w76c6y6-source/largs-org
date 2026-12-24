@@ -27,6 +27,15 @@
    this, that is three copies of every page as far as a search engine is
    concerned. site.url is the single place the canonical host is set. #}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{#- noindex (24 Dec 2026). For a page that exists but is not launched: set
+    `noindex: true` in its front matter and search engines are asked not to
+    list it, while anyone given the link can still open it. Pair it with
+    `excludeFromSitemap: true` so the sitemap does not invite them in. On
+    the water is the first. A page that does not set it prints nothing
+    here. -#}
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 
 {# ---- What search engines and shared links see -------------------------
    The description falls back through: an explicit `description` in a
