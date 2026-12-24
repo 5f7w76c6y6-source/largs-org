@@ -685,7 +685,7 @@
     {
       "date": "2026-10-31",
       "title": "Community beach clean: Aubery to Largs Yacht Haven",
-      "venue": "Cairnie's Quay, Greenock Road",
+      "venue": "Cairnie's Quay",
       "time": "11:00 onwards",
       "image": "/assets/img/ev-beach-clean-oct.jpg",
       "blurb": "After the storms, Cairnie's Quay Mooring Association are clearing the shore from Aubery to Largs Yacht Haven and everyone is welcome — come for as long as you can from 11am. Gloves and waterproofs recommended; bring your own litter picker if you have one."
@@ -944,7 +944,7 @@
     },
     {"date": "2026-12-17", "title": "Largs Child Loss Support Group: December group session", "venue": "Costa Coffee, Largs", "time": "19:00", "blurb": "The December meeting of Largs Child Loss Support Group, for families who have lost a baby or a child. The organiser asks anyone planning to come to confirm on the group’s Facebook event, so that the right amount of supplies can be brought.", "url": "https://www.facebook.com/largschildlosssupportgroup", "image": "/assets/img/ev-largs-child-loss-group.jpg"},
     {"date": "2026-12-22", "title": "Family Mindfulness and Story Massage Workshop", "venue": "Douglas Park Bowling Club", "time": "13:15–15:00", "image": "/assets/img/ev-calm-centre-story-massage.jpg", "poster": "/assets/img/ev-calm-centre-story-massage-full.jpg", "blurb": "A little bit of Christmas calm from Calm Centre Therapies. Families learn to give and receive a simple Story Massage, to bring about a feeling of safety, security, warmth and relaxation. The suggested donation per family is £5/10. Contact Aly on 07867 520442.", "url": "https://www.calmcentretherapies.co.uk"},
-    {"date": "2027-01-01", "title": "New Year’s Day community beach clean and litter pick", "venue": "Cairnie’s Quay, Greenock Road", "time": "11:00", "image": "/assets/img/ev-beach-clean-new-year.jpg", "poster": "/assets/img/ev-beach-clean-new-year-full.jpg", "blurb": "Start the year with a wee bit of fresh air: a community beach clean and litter pick along the shoreline from the marina to the Aubery. Meet at Cairnie’s Quay at 11am. Everyone is welcome. Wrap up warm, and bring gloves and a litter picker if you have one."}
+    {"date": "2027-01-01", "title": "New Year’s Day community beach clean and litter pick", "venue": "Cairnie’s Quay", "time": "11:00", "image": "/assets/img/ev-beach-clean-new-year.jpg", "poster": "/assets/img/ev-beach-clean-new-year-full.jpg", "blurb": "Start the year with a wee bit of fresh air: a community beach clean and litter pick along the shoreline from the marina to the Aubery. Meet at Cairnie’s Quay at 11am. Everyone is welcome. Wrap up warm, and bring gloves and a litter picker if you have one."}
   ],
   "regulars": [
     {
