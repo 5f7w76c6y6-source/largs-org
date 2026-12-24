@@ -28,12 +28,30 @@ bucket_name = "largs-fuel"
 # outages in twenty-six hours, all on the token mint, all from scheduled
 # Cloudflare egress. The code stays as a fallback and a record of what was
 # learned; nothing schedules it.
-# [triggers]
+#
+# IT WAS NOT REALLY OFF UNTIL 24 DECEMBER 2026. In August the [triggers]
+# block below was only commented out, and that leaves a deployed schedule
+# running: Cloudflare removes cron triggers when `crons` is an EMPTY LIST,
+# or when they are deleted in the dashboard (Workers & Pages > largs-fuel >
+# Settings > Trigger events), and not when the setting is merely absent. The
+# dashboard still said "Runs every 5 minutes" on 24 December. This Worker
+# had been writing corridor.json beside the Pi: during each 20-hourly full
+# re-read it put a half-built list over the Pi's snapshot on every
+# five-minute mark, so /api/fuel said "rebuilding the station list" most of
+# the time and builds listed only the forecourts the walk had reached. The
+# schedule was deleted in the dashboard that morning.
+#
+# So `crons = []` below is deliberate. Do not comment it out again.
+#
+# TWO POLLERS MUST NEVER WRITE corridor.json AT ONCE. To use this Worker as
+# the fallback, stop largs-fuel.timer on the Pi first, then put the schedule
+# back as  crons = ["*/5 * * * *"]  and deploy.
 # Every five minutes. The fair use policy requires that what is shown to the
 # public does not differ materially from the register, and names five minutes
 # as the standard for anything promoting fuel retail opportunities. Each tick
 # is small: today's increment is normally one batch of a few dozen records.
-# crons = ["*/5 * * * *"]
+[triggers]
+crons = []
 
 [observability]
 enabled = true

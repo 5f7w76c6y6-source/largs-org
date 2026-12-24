@@ -149,7 +149,17 @@ five minutes and pushing to `/api/fuel-ingest`. Its script and env file
 are deliberately NOT in this repo: the credentials sit beside the code
 in `/etc/largs-fuel.env`, and state in `/var/lib/largs-fuel/`. The
 Cloudflare Worker that used to do this was retired after four 403
-outages in twenty-six hours, always on the token mint.
+outages in twenty-six hours, always on the token mint. **Its schedule was
+not really off until 24 December 2026.** Commenting `[triggers]` out of
+`worker/fuel/wrangler.toml` left the deployed five-minute schedule
+running (Cloudflare removes a cron only for `crons = []`, or by hand in
+the dashboard), and the Worker was found still writing `corridor.json`
+beside the Pi. During each of its 20-hourly full re-reads `/api/fuel`
+said "rebuilding the station list" most of the time and builds listed
+only the forecourts its walk had reached. The schedule was deleted in
+the dashboard and the config now says `crons = []`. Two pollers must
+never write `corridor.json` at once: to use the Worker as the fallback,
+stop `largs-fuel.timer` on the Pi first.
 
 **largs-ships** (Pi, `pi/ships.py`, `pi/largs-ships.service`) — vessels
 in the Largs Channel, from 25 September 2026. Holds one WebSocket to
@@ -331,6 +341,11 @@ transfer, re-enter the secrets on the repository's new home.
   and body it carries. 401 or 403 means the SPEN key was rolled or
   revoked; re-run `npx wrangler@4.125.0 secret put SPEN_API_KEY` in
   `worker-power/` and redeploy.
+- Fuel page flips between prices and "Prices unavailable just now", or
+  lists only a few forecourts → something other than the Pi is writing
+  `corridor.json`. In the Cloudflare dashboard, Workers & Pages →
+  `largs-fuel` → Settings → Trigger events must say "No cron triggers
+  configured". Found and fixed 24 December 2026.
 - Overhead tile stale → `systemctl status largs-overhead` on the Pi;
   the usual cause is a missing or empty `/etc/largs-overhead.key`
   after a rebuild.
