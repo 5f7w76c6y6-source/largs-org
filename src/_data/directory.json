@@ -1228,6 +1228,15 @@
             "url": "https://www.facebook.com/profile.php?id=100088981650638"
           },
           "phone": "07530 507026"
+        },
+        {
+          "name": "Help at home: Ayrshire Independent Living Network’s directory",
+          "blurb": "Ayrshire Independent Living Network helps people set up their own small businesses to support others in their own homes, and keeps a directory of them. AILN say the workers in it are PVG-checked and insured, and that a few cover Largs. The help on offer includes housework, companionship, meal preparation, personal care, social support, DIY and gardening. Each sets their own charges and you deal with them directly. For the directory, see AILN’s website or call their Micro Enterprise Team on 01294 475685, option 5. The directory itself says that being listed does not mean AILN has accredited a provider, so ask to see their checks and references yourself.",
+          "logo": "/assets/img/logo-ailn.png",
+          "checked": "2026-12-24",
+          "where": "Across Ayrshire",
+          "phone": "01294 475685",
+          "url": "https://ailn.org/cayr-local-micro-enterprise-directory/"
         }
       ]
     },
