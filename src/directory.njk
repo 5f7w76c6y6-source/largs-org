@@ -84,11 +84,8 @@ eleventyComputed:
          arrives in paragraphs and is kept as written (Largs Town Twinning
          Association, 24 Sep 2026). #}
       {% if item.blurb %}{% if item.blurb is string %}<p>{{ item.blurb }}</p>{% else %}{% for para in item.blurb %}<p>{{ para }}</p>{% endfor %}{% endif %}{% endif %}
-      {# One line for how to reach them: where · phone · site. The heading
-         is a link too, but a large underlined heading reads as decoration;
-         the arrowed link is the affordance the page has already taught.
-         It shows the destination rather than the word "website", which
-         stays honest when the only site a group has is a Facebook page. #}
+      {# One line for where they are and how to phone them. The website has
+         its own arrowed line below. #}
       {% if item.where or item.phone %}
       <p class="directory-meta">
         {%- if item.where %}{{ item.where }}{% endif -%}
@@ -99,18 +96,30 @@ eleventyComputed:
         {%- if item.phone %}{% set phones = [item.phone] if item.phone is string else item.phone %}{% for ph in phones %}{% if not loop.first %} · {% endif %}<a href="tel:{{ ph | replace(" ", "") }}">{{ ph }}</a>{% endfor %}{% endif -%}
       </p>
       {% endif %}
+      {# THE WEBSITE, ON ITS OWN ARROWED LINE (24 Dec 2026). The heading is a
+         link too, but a large underlined heading reads as decoration, above
+         all to older readers; the arrowed link is the affordance the page
+         has already taught, and Local offers already works this way. Plain
+         words rather than the address: "Their website", or "Their Facebook
+         page" when a Facebook page is the only site a group has, so the
+         words stay honest. An entry may set `urlLabel` for words of its own
+         ("See AILN's directories"). The line is left out when one of the
+         entry's second links already goes to the same address, so nothing
+         is printed twice (Largs Thai Massage's "Book online"). #}
       {# A second link, for groups whose Facebook page is where things
          actually happen. The main url stays the one that works without a
          login; this is additive, and the label says what it is so nobody
          clicks into a login wall by surprise. #}
       {# `social` is one {label, url} or a list of them — Largs SWI asked for
          both its institute page and the local women's group (19 Sep 2026). #}
-      {% if item.social %}
-      {% set socials = [item.social] if item.social.url else item.social %}
+      {% set socials = ([item.social] if item.social.url else item.social) if item.social else [] %}
+      {% set host = item.url.split("/")[2] if item.url else "" %}
+      {% if item.url and not (("|" + item.url + "|") in ("|" + (socials | join("|", "url")) + "|")) %}
+      <p class="directory-social"><a href="{{ item.url }}" rel="noopener">{{ item.urlLabel or ("Their Facebook page" if "facebook.com" in host else ("Their Instagram" if "instagram.com" in host else "Their website")) }} →</a></p>
+      {% endif %}
       {% for s in socials %}
       <p class="directory-social"><a href="{{ s.url }}" rel="noopener">{{ s.label }} →</a></p>
       {% endfor %}
-      {% endif %}
       {% if item.note %}<p class="directory-note">{{ item.note }}</p>{% endif %}
       </div>
     </div>
